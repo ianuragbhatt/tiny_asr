@@ -1,0 +1,6 @@
+module CTinyASR {
+  header "../../../../vendor/tinyasr/include/tinyasr.h"
+  header "../../../../vendor/tinyasr/include/tinylid.h"
+  link "tinyasr"
+  export *
+}

@@ -2,9 +2,9 @@
 # Call the engine from Swift, without Python in the program. Python only unpacks the models here. Run ./setup.sh first.
 set -eu
 cd "$(dirname "$0")"
-root=$(cd ../.. && pwd)
+root=$(cd ../../.. && pwd)
 mkdir -p build
-(cd "$root/vendor/tinyasr" && cargo rustc --release --features c-api --crate-type staticlib --target-dir "$root/examples/swift/build/rust")
+(cd "$root/vendor/tinyasr" && cargo rustc --release --features c-api --crate-type staticlib --target-dir "$root/laptop/examples/swift/build/rust")
 uv run --project "$root" python -c '
 from pathlib import Path
 from tiny_asr.models import fetch

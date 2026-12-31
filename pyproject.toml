@@ -33,12 +33,16 @@ dev = [
 requires = ["uv_build>=0.9"]
 build-backend = "uv_build"
 
+[tool.uv.build-backend]
+module-root = "laptop/src"
+
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "laptop/tests"]
 pythonpath = ["bench"]
 
 [tool.ruff]
 line-length = 120
+src = [".", "laptop/src"]
 extend-exclude = ["vendor", "training/work"]
 
 [tool.ruff.lint]

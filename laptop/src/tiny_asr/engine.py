@@ -15,7 +15,7 @@ RATE = 16_000
 # (github.com/dkaraush/tinyasr/issues/107).
 LEAD_IN = 0.5
 _SUFFIX = "dylib" if sys.platform == "darwin" else "so"
-LIBRARY = Path(__file__).parents[2] / f"vendor/tinyasr/target/release/libtinyasr.{_SUFFIX}"
+LIBRARY = Path(__file__).parents[3] / f"vendor/tinyasr/target/release/libtinyasr.{_SUFFIX}"
 
 _FLOATS = np.ctypeslib.ndpointer(np.float32, flags="C_CONTIGUOUS")
 _SIGNATURES = {
