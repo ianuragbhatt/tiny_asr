@@ -92,7 +92,7 @@ Known limits:
 - A MUCS narrator can be in train, dev and the blind test, because the ids name tutorials and not people.
 - The IndicVoices dev part takes one in five speakers of its `valid` files, because 512 of 514 of them also train.
 - No clip was listened to.
-- The labels have no punctuation yet.
+- The labels have no punctuation yet, see [Labels](#labels).
 - The Vaani benchmark is not downloaded, so its texts are not filtered. Do that before Vaani is scored or trained on.
 
 ## MUCS shares text with the blind test
@@ -110,7 +110,7 @@ English words can be in Latin letters or in Devanagari. In the MUCS training tex
 [labels.py](../../training/labels.py) applies it.
 
 - Hindi words are in Devanagari, English words in lowercase Latin letters.
-- It removes punctuation. The model must keep writing it (decided on 2026-12-31). Method in a small test, not proven: the published model transcribes the training clips, and only its punctuation is copied into the labels.
+- It removes punctuation. The model must keep writing it (decided on 2026-12-31). [punctuate.py](../../training/punctuate.py) copies the marks of the published model into the labels ([experiment 006](../experiments/006-punctuation.md)). It is not used on the full data yet.
 - A clip whose text cannot be trusted is dropped. On 2026-12-31 this was 8.99% of the 52,825 MUCS training clips and 4.00% of the 445,160 IndicVoices training clips (`to_label()` run on each transcript).
 - Known limit: some English words stay in Devanagari.
 - SPRING-INX text is not seen yet. Check 100 changed words of it before use.

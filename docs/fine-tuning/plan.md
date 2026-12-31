@@ -61,7 +61,7 @@ At about 2.3 s for each step ([experiment 005](../experiments/005-training-setup
 
 - The Hindi start weights are rebuilt from a 4-bit model, and we quantize again.
 - We found no open meeting data in mixed Hindi and English.
-- The label rule removes punctuation, and the model must keep it. A way to add it to the labels is in a small test, and the first trial run waits for it. The published model writes it in 96% to 100% of its Hindi benchmark outputs (field `output` of `bench/data/runs/*.hi.jsonl`, `fleurs-en` not counted). We expect, but have not proven, that training on these labels removes it from the output.
+- The label rule removes punctuation, and the model must keep it. A way to add it to the labels works by eye ([experiment 006](../experiments/006-punctuation.md)). It is not used on the full data yet, and the first trial run waits for it. The published model writes it in 96% to 100% of its Hindi benchmark outputs (field `output` of `bench/data/runs/*.hi.jsonl`, `fleurs-en` not counted). We expect, but have not proven, that training on these labels removes it from the output.
 - The word lists for English words can change a word wrongly, and some English words stay in Devanagari.
 - We do not know if TinyASR's own training data contains the MUCS tutorials.
 - With detection, a mixed sentence may go to the English model, which does badly on it (71.7% WER on `mucs`).
@@ -70,3 +70,4 @@ At about 2.3 s for each step ([experiment 005](../experiments/005-training-setup
 
 1. Train the Hindi package only, and keep the English one?
 2. Arabic unchanged?
+3. Add punctuation to the full data as tested, with `.` as the full stop and English in lowercase?

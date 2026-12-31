@@ -48,7 +48,7 @@ done
 
 `./run.sh NAME MIX DEV [END_STEP] [MAX_DURATION]` starts a new experiment in `work/exp/NAME`.
 
-Name a run after its page in [the experiment log](../docs/experiments/README.md): run `006-first-trial` belongs to page `006-...`. Two runs of one page end in `-a` and `-b`. `smoke` is only the setup test. Upload each run that ended to Hugging Face under its name, or write on its page: ``Not uploaded: `NAME`: reason.`` [`hub.json`](hub.json) names the repository and the folder of the runs. The step count starts at 1000, so an `END_STEP` of 1200 trains 200 steps. `MAX_DURATION` is the seconds of audio in one step.
+Name a run after its page in [the experiment log](../docs/experiments/README.md): run `007-first-trial` belongs to page `007-...`. Two runs of one page end in `-a` and `-b`. `smoke` is only the setup test. Upload each run that ended to Hugging Face under its name, or write on its page: ``Not uploaded: `NAME`: reason.`` [`hub.json`](hub.json) names the repository and the folder of the runs. The step count starts at 1000, so an `END_STEP` of 1200 trains 200 steps. `MAX_DURATION` is the seconds of audio in one step.
 
 Settings for `container.sh`: `WORK` (work folder), `IMAGE` (container image), `NAME` (container name).
 
@@ -89,6 +89,12 @@ uv run --no-sync python training/prepare_data.py            # or name a set: muc
 
 The result goes to `training/work/prepared/SET/`, see [the data page](../docs/fine-tuning/data.md#prepared-clips). SPRING-INX cannot be prepared yet.
 
+To add punctuation to the labels, run this for each file. Use `en` for AMI. Keep `OUT.jsonl` in the folder of the input, so that the audio paths still work. It is not used on the full data yet, see [experiment 006](../docs/experiments/006-punctuation.md).
+
+```sh
+uv run --no-sync python training/punctuate.py training/work/prepared/mucs/train.jsonl hi training/work/prepared/mucs/OUT.jsonl
+```
+
 ## Use your own data
 
 1. Write one JSON line for each clip: `{"audio": "clip.wav", "text": "..."}`. Write English words in Latin letters. Audio is 16 kHz mono, 0.5 to 30 seconds. A relative path starts at the folder of the JSON file.
@@ -108,6 +114,7 @@ Keep the files under `training/work/`, so that the container can see them. Read 
 | `fetch_data.py` | Downloads the training speech at fixed versions |
 | `labels.py`, `labels_*.txt` | The writing rule for training labels, and its word lists |
 | `prepare_data.py` | Turns the downloaded sets into training clips |
+| `punctuate.py` | Copies the punctuation of the published model into the labels |
 | `smoke_data.py` | Makes the tiny test data from FLEURS |
 | `hub.json` | The Hugging Face repository and the folder of the runs |
 | `export.py` | Turns a checkpoint into a model file for the engine |
