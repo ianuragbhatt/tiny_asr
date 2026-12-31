@@ -1,0 +1,28 @@
+[project]
+name = "tiny-asr"
+version = "0.1.0"
+description = "Local speech to text on the command line, using Telegram's TinyASR models"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "huggingface-hub>=1.0",
+    "mlx-audio>=0.6.13",
+    "numpy>=2.0",
+    "onnxruntime>=1.20",
+    "sounddevice>=0.5",
+]
+
+[project.scripts]
+stt = "tiny_asr.cli:main"
+
+[dependency-groups]
+dev = [
+    "jiwer>=4.0",
+    "pytest>=8",
+    "soundfile>=0.14.0",
+    "whisper-normalizer>=0.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.9"]
+build-backend = "uv_build"
