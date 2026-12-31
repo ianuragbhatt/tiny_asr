@@ -3,6 +3,8 @@ name = "tiny-asr"
 version = "0.1.0"
 description = "Fine-tune and measure the TinyASR models for Hindi and Hindi-English meeting speech"
 readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
     "huggingface-hub>=1.0",

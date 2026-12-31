@@ -9,7 +9,7 @@ The goal is fewer errors on meeting conversation, with a small model that we can
 - **There is no fine-tuned model yet.**
 - The scores of the shipped models are measured. They are the starting point.
 - Training steps have run on tiny data. No checkpoint has been saved or exported.
-- Licence of this project: not chosen yet.
+- Licence of this project: [Apache 2.0](LICENSE).
 
 ## Starting scores
 
@@ -67,7 +67,11 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md). It says which checks to run, where new 
 
 ## Licence
 
-Not chosen yet. Ask before you reuse or contribute code.
+The [Apache License 2.0](LICENSE) covers the code in this repository and our own models. No model is published yet.
+
+Data sets keep their own licences. These can limit what you may do with a model that is trained on them. See [data.md](docs/fine-tuning/data.md).
+
+The patches in `training/patches/` change [k2](https://github.com/k2-fsa/k2), [icefall](https://github.com/k2-fsa/icefall) and the training scripts of [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR). All three use Apache 2.0. The original code in the patches belongs to its authors.
 
 ## Try a model on your laptop
 

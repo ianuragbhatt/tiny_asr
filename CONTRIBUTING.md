@@ -58,4 +58,4 @@ Copy the template in [docs/experiments/README.md](docs/experiments/README.md) an
 
 ## Licence
 
-Not chosen yet. Ask before you reuse or contribute code.
+This project uses the [Apache License 2.0](LICENSE). Your contributions come under the same licence. Data sets keep their own licences: see [the licence section](README.md#licence).

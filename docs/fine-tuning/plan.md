@@ -7,7 +7,7 @@ The order of work. Steps and design points are proposals unless this page says t
 | Step | Work | Done when | State |
 |---|---|---|---|
 | 1 | Finish the training setup | A short run trains, saves and exports | Not started |
-| 2 | Docs and experiment log | A new developer can follow them | Done, except the licence |
+| 2 | Docs and experiment log | A new developer can follow them | Done |
 | 3 | Choose training speech and check licences | Each set has a licence that allows publishing | Not started |
 | 4 | Prepare the speech | No test clip is in it | Not started |
 | 5 | Small trials, one per DGX Spark | One setting beats the baselines | Not started |
@@ -18,6 +18,7 @@ The order of work. Steps and design points are proposals unless this page says t
 
 - Publish the model and measure it on official public benchmarks.
 - The project is completely open source.
+- The licence is [Apache 2.0](../../LICENSE) (decided 2026-12-31). Data sets keep their own licences.
 - A private check with a few real meetings, recorded with everyone's agreement. These recordings are never used for training and never published.
 
 ## Design (proposed, not confirmed)
@@ -67,4 +68,3 @@ At about 2.1 s for each step ([experiment 003](../experiments/003-smoke-training
 3. Arabic unchanged?
 4. May MUCS training data be used, given the share-alike question?
 5. Accept the terms of the gated datasets (IndicVoices, Vaani)?
-6. Which licence does this project use?

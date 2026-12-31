@@ -14,7 +14,7 @@ As of 2026-12-31. **There is no fine-tuned model yet.**
 | Save and export | Not done |
 | Setup scripts in `training/` | Not proven end to end |
 | Training data | Not chosen |
-| Licence of this project | Not chosen yet |
+| Licence of this project | [Apache 2.0](../../LICENSE) |
 
 ## Pages
 
