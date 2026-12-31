@@ -128,6 +128,29 @@ So 74 of the 175 added errors are spelling signs.
 
 **A possible source, inferred and not proven.** The labels may spell differently from the published model. In clips of the mix where both texts have the same neighbour words and the published model writes `कि`, the label writes `की` in 1,281 of 2,915 cases in SPRING-INX, 315 of 5,605 in IndicVoices and 24 of 2,355 in MUCS. A fix of the labels is being tested.
 
+## Extra test: averaging `b` with the published weights
+
+**This test is not a trial.** It was not planned before the trials, and it was made after the result of `b` was seen. It does not start the full training. No training ran.
+
+**Question.** Does averaging the fine-tuned weights with the published ones, a known way to keep old skills, help?
+
+**Method.** Each weight is `published * (1 - w) + b * w`, from `init.pt` and `checkpoint-1500.pt` of `b`. The one-time script `training/work/trials/blend/blend.py` (not in Git) did this. Then came the export with `all=8`, `heldout.py run training/work/exp/blend-b-SHARE` and `heldout.py judge blend-b-0.5 blend-b-0.75`.
+
+**Result.** Change from the published model, forgiving WER, in points (95% interval):
+
+| Set | w 0.5 | w 0.75 | `b` alone (w 1) |
+|---|---|---|---|
+| MUCS | -3.5 | -3.3 | -3.5 |
+| IndicVoices | -2.4 | -3.0 | -2.9 |
+| SPRING-INX | -1.9 | -1.7 | -1.2 |
+| AMI | -4.5 | -5.5 | -5.6 |
+| FLEURS | +0.1 (-0.4 to +0.7) | +0.8 (+0.1 to +1.4) | +1.7 (+0.8 to +2.5) |
+| Average of the first four | -3.1 (-3.7 to -2.6) | -3.4 (-4.0 to -2.8) | -3.3 (-4.0 to -2.7) |
+
+Both averaged models pass every item of the rule.
+
+**Limits.** Two shares were tried on the same held-out clips, so the numbers are a little too good. Neither model was measured on the benchmark sets.
+
 ## Next step
 
 Run `c` started with rate 0.0005 on 2027-01-01 at 00:57, on the computer that ran `a`. The choice was made after the result of `a` and before the result of `b`. `a` failed the rule, so 0.009 was out. The other proposed rate was taken, so that the GPU did not wait. Judge `c`.

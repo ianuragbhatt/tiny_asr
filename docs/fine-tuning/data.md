@@ -126,6 +126,7 @@ English words can be in Latin letters or in Devanagari. In the MUCS training tex
 - Hindi words are in Devanagari, English words in lowercase Latin letters.
 - It removes punctuation. The model must keep writing it (decided on 2026-12-31). [punctuate.py](../../training/punctuate.py) copies the marks of the published model into the labels ([experiment 006](../experiments/006-punctuation.md)). It ran on the train and dev parts of all four sets. It writes `PART.marked.jsonl` beside each input (decided on 2026-12-31, `.` as the full stop, English in lowercase).
 - A clip whose text cannot be trusted is dropped. On 2026-12-31 this was 8.99% of the 52,825 MUCS training clips and 4.00% of the 445,160 IndicVoices training clips (`to_label()` run on each transcript).
+- [respell.py](../../training/respell.py) then takes the spelling of the published model where only confusable signs differ, and writes `train.spelled.jsonl` ([experiment 008](../experiments/008-label-spelling.md)). No training run has used these files.
 - Known limit: some English words stay in Devanagari.
 - For IndicVoices it reads `unsanitized_normalized`, such as `टाइम [time]`. For all sets it also uses the word lists `training/labels_*.txt`.
 

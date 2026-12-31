@@ -112,6 +112,12 @@ For SPRING-INX and MUCS, name the output `FILE.marked.jsonl`. Then drop the clip
 uv run --no-sync python training/prepare_spring.py FILE.marked.jsonl
 ```
 
+To repair the spelling of the labels with the published model, run this. It writes `train.spelled.jsonl` beside each input, see [experiment 008](../docs/experiments/008-label-spelling.md). No training run has used these files.
+
+```sh
+uv run --no-sync python training/respell.py training/work/prepared/spring/train.filtered.jsonl
+```
+
 ## Use your own data
 
 1. Write one JSON line for each clip: `{"audio": "clip.wav", "text": "..."}`. Write English words in Latin letters. Audio is 16 kHz mono, 0.5 to 30 seconds. A relative path starts at the folder of the JSON file.
@@ -133,6 +139,7 @@ Keep the files under `training/work/`, so that the container can see them. Read 
 | `prepare_data.py` | Turns the downloaded sets into training clips |
 | `prepare_spring.py` | Reads SPRING-INX for `prepare_data.py` |
 | `punctuate.py` | Copies the punctuation of the published model into the labels |
+| `respell.py` | Takes the spelling of the published model into the labels |
 | `smoke_data.py` | Makes the tiny test data from FLEURS |
 | `hub.json` | The Hugging Face repository and the folder of the runs |
 | `finetune.py`, `trial.sh` | A fine-tuning run from the published weights |
