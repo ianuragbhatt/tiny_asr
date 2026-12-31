@@ -1,6 +1,6 @@
 # 006. Punctuation for the training labels
 
-Date: 2026-12-31. Status: done. The method works by eye. It is not used on the full data yet.
+Date: 2026-12-31. Status: done. The method works by eye. The run on the full data is going on.
 
 ## Question
 
@@ -10,7 +10,7 @@ The training labels have no punctuation, and the fine-tuned model must keep writ
 
 - [punctuate.py](../../training/punctuate.py): the published model transcribes each clip. Its words are aligned with the label, and only its marks are copied. The marks are `.`, `,` and `?`. Each label ends with `.` or `?`. If the model heard fewer than half of the label words, the label gets only a full stop at the end.
 - The full stop is `.`, not `।`. In the Hindi benchmark outputs of the published model (`bench/data/runs/*.hi.jsonl`), no output has `।`.
-- Clips from the training parts of MUCS, IndicVoices and AMI, see [data.md](../fine-tuning/data.md#prepared-clips). Code as of commit `b088860`, plus `punctuate.py`, not yet committed then.
+- Clips from the training parts of MUCS, IndicVoices and AMI, see [data.md](../fine-tuning/data.md#prepared-clips). Code as of commit `4930625`, plus `punctuate.py`, not yet committed then.
 - Processor only, 5 workers with 4 threads each.
 
 ## Command
@@ -49,6 +49,10 @@ These are clips where marks were copied (`verdicts.py`). The known faults are mi
 
 Nothing stopped the test. The faults are listed above.
 
+**Full run.** The IndicVoices training clips are split over two DGX Sparks, 214,982 and 171,824 clips. Both gave the same model output on 40 of 40 clips. The first start on the second computer failed: the Hugging Face cache holds links, and `rsync -a` copied only the links. Fix: `rsync -aL`.
+
+Progress on 2026-12-31 (`training/work/punctuate.log`): MUCS and AMI are done. In AMI train, marks were copied in 69,872 of 85,969 clips. In IndicVoices dev, in 1,065 of 1,153. Both halves of IndicVoices train still run.
+
 ## Retro
 
 **Expected and happened.** We expected to add marks without a change of the words. The words stayed the same. The marks are not always right.
@@ -59,4 +63,4 @@ Nothing stopped the test. The faults are listed above.
 
 ## Next step
 
-Decide whether to run it on the full data, with `.` as the full stop and English in lowercase. Then check the output of a trained model for punctuation.
+Approved on 2026-12-31: the run on the full data, with `.` as the full stop and English in lowercase. It is running, estimated at about 3.3 hours. Then check the output of a trained model for punctuation.

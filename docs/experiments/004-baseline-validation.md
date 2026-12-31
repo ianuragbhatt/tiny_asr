@@ -77,7 +77,7 @@ So on these sets, most of the exact gap between the two models is spelling and s
 
 Only FLEURS comes close. We score every clip of open copies of these sets.
 
-**7. A repeat gives the same outputs.** We ran all 12 runs again with the code of commit `cf84d41` on the same DGX Spark. `cmp` showed that every output file is byte for byte the same as in the first run.
+**7. A repeat gives the same outputs.** We ran all 12 runs again with the code of commit `31d6071` on the same DGX Spark. `cmp` showed that every output file is byte for byte the same as in the first run.
 
 ## Conclusion
 

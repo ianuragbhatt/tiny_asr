@@ -14,7 +14,7 @@ As of 2026-12-31. **There is no fine-tuned model yet.**
 | Save | A short test run saved checkpoints, [experiment 005](../experiments/005-training-setup.md) |
 | Export | A test checkpoint exported and ran in `stt` |
 | Setup scripts in `training/` | Ran to the end. A run in an empty folder did not finish |
-| Training data | Three of four sets prepared, [data.md](data.md#prepared-clips) |
+| Training data | All sets downloaded, three of four prepared, [data.md](data.md#prepared-clips) |
 | Licence | Code: [Apache 2.0](../../LICENSE). Published models: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
 ## Pages

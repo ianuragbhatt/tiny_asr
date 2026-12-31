@@ -87,9 +87,9 @@ The sets and their licences are in [the data page](../docs/fine-tuning/data.md#c
 uv run --no-sync python training/prepare_data.py            # or name a set: mucs, ami, indicvoices
 ```
 
-The result goes to `training/work/prepared/SET/`, see [the data page](../docs/fine-tuning/data.md#prepared-clips). SPRING-INX cannot be prepared yet.
+The result goes to `training/work/prepared/SET/`, see [the data page](../docs/fine-tuning/data.md#prepared-clips). The preparation of SPRING-INX is in progress.
 
-To add punctuation to the labels, run this for each file. Use `en` for AMI. Keep `OUT.jsonl` in the folder of the input, so that the audio paths still work. It is not used on the full data yet, see [experiment 006](../docs/experiments/006-punctuation.md).
+To add punctuation to the labels, run this for each file. Use `en` for AMI. Keep `OUT.jsonl` in the folder of the input, so that the audio paths still work. The run on the full data is going on, see [experiment 006](../docs/experiments/006-punctuation.md).
 
 ```sh
 uv run --no-sync python training/punctuate.py training/work/prepared/mucs/train.jsonl hi training/work/prepared/mucs/OUT.jsonl

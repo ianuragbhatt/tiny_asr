@@ -1,6 +1,6 @@
 # Training data
 
-The sets of the first mix are chosen. On 2026-12-31, three of the four are downloaded and prepared. SPRING-INX is still downloading and is not prepared. No training run has used the clips.
+The sets of the first mix are chosen. On 2026-12-31, all four are downloaded and three are prepared. The preparation of SPRING-INX is in progress. No training run has used the clips.
 
 ## Rules
 
@@ -110,7 +110,7 @@ English words can be in Latin letters or in Devanagari. In the MUCS training tex
 [labels.py](../../training/labels.py) applies it.
 
 - Hindi words are in Devanagari, English words in lowercase Latin letters.
-- It removes punctuation. The model must keep writing it (decided on 2026-12-31). [punctuate.py](../../training/punctuate.py) copies the marks of the published model into the labels ([experiment 006](../experiments/006-punctuation.md)). It is not used on the full data yet.
+- It removes punctuation. The model must keep writing it (decided on 2026-12-31). [punctuate.py](../../training/punctuate.py) copies the marks of the published model into the labels ([experiment 006](../experiments/006-punctuation.md)). It is now running on the train and dev parts of MUCS, AMI and IndicVoices. It writes `PART.marked.jsonl` beside each input (decided on 2026-12-31, `.` as the full stop, English in lowercase).
 - A clip whose text cannot be trusted is dropped. On 2026-12-31 this was 8.99% of the 52,825 MUCS training clips and 4.00% of the 445,160 IndicVoices training clips (`to_label()` run on each transcript).
 - Known limit: some English words stay in Devanagari.
 - SPRING-INX text is not seen yet. Check 100 changed words of it before use.
