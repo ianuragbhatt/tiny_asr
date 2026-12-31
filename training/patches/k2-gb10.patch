@@ -1,0 +1,22 @@
+diff --git a/cmake/select_compute_arch.cmake b/cmake/select_compute_arch.cmake
+index ffa2c4a..e360f2f 100644
+--- a/cmake/select_compute_arch.cmake
++++ b/cmake/select_compute_arch.cmake
+@@ -156,7 +156,7 @@ function(CUDA_DETECT_INSTALLED_GPUS OUT_VARIABLE)
+     string(REGEX MATCHALL "[0-9]+\\.[0-9]+" compute_capabilities "${compute_capabilities}")
+ 
+     if(run_result EQUAL 0)
+-      string(REPLACE "2.1" "2.1(2.0)" compute_capabilities "${compute_capabilities}")
++      string(REGEX REPLACE "(^|;| )2\\.1(;| |$)" "\\12.1(2.0)\\2" compute_capabilities "${compute_capabilities}")
+       set(CUDA_GPU_DETECT_OUTPUT ${compute_capabilities}
+         CACHE INTERNAL "Returned GPU architectures from detect_gpus tool" FORCE)
+     endif()
+@@ -219,7 +219,7 @@ function(CUDA_SELECT_NVCC_ARCH_FLAGS out_variable)
+       set(add_ptx TRUE)
+       set(arch_name ${CMAKE_MATCH_1})
+     endif()
+-    if(arch_name MATCHES "^([0-9]\\.[0-9](\\([0-9]\\.[0-9]\\))?)$")
++    if(arch_name MATCHES "^([0-9]+\\.[0-9](\\([0-9]+\\.[0-9]\\))?)$")
+       set(arch_bin ${CMAKE_MATCH_1})
+       set(arch_ptx ${arch_bin})
+     else()

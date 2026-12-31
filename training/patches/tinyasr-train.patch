@@ -1,0 +1,61 @@
+--- a/train/support/tdt/nemo_tdt/utils/cuda_utils/gpu_rnnt_kernel.py
++++ b/train/support/tdt/nemo_tdt/utils/cuda_utils/gpu_rnnt_kernel.py
+@@ -398,8 +398,10 @@
+             # clamp gradient (if needed)
+             if clamp > 0.0:
+                 g = grads[col * alphabet_size + idx]
+-                g = min(g, clamp)
+-                g = max(g, -clamp)
++                if g > clamp:
++                    g = clamp
++                if g < -clamp:
++                    g = -clamp
+                 grads[col * alphabet_size + idx] = g
+ 
+             # update internal index through the thread_buffer;
+@@ -876,8 +878,10 @@
+             # clamp gradient (if needed)
+             if clamp > 0.0:
+                 g = grads[col * alphabet_size + idx]
+-                g = min(g, clamp)
+-                g = max(g, -clamp)
++                if g > clamp:
++                    g = clamp
++                if g < -clamp:
++                    g = -clamp
+                 grads[col * alphabet_size + idx] = g
+ 
+             # update internal index through the thread_buffer;
+@@ -1430,8 +1434,10 @@
+             # clamp gradient (if needed)
+             if clamp > 0.0:
+                 g = label_grads[col * alphabet_size + idx]
+-                g = min(g, clamp)
+-                g = max(g, -clamp)
++                if g > clamp:
++                    g = clamp
++                if g < -clamp:
++                    g = -clamp
+                 label_grads[col * alphabet_size + idx] = g
+ 
+             # update internal index through the thread_buffer;
+--- a/train/zapformer_v10/train.py
++++ b/train/zapformer_v10/train.py
+@@ -75,6 +75,7 @@
+ 
+ import torch.multiprocessing as mp
+ import torch.nn as nn
++torch.backends.cudnn.enabled = False
+ from asr_datamodule import LibriSpeechAsrDataModule
+ from attention_decoder import AttentionDecoderModel
+ from decoder import Decoder
+--- a/train/support/export_tzf.py
++++ b/train/support/export_tzf.py
+@@ -6,6 +6,7 @@
+ n_tensors x (u16 name_len, name, u8 ndim, ndim x u32 dims, pad to 4, f32 data), then the token table:
+ u32 n_tokens, n_tokens x (u16 len, utf-8 piece). Config values that are lists are stored as name.0, name.1, ...
+ """
++import os
+ import struct
+ import sys
+ 

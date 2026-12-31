@@ -1,0 +1,25 @@
+# Runs inside NVIDIA's vLLM image (see container.sh). The image already has PyTorch, NumPy, Numba and more, built for
+# this GPU. The overrides below keep uv from installing second copies that would hide them.
+[project]
+name = "tiny-asr-training"
+version = "0"
+requires-python = "==3.12.*"
+dependencies = [
+    "kaldialign",
+    "lhotse==2.0.1",
+    "num2words",
+    "nvidia-nvvm==13.0.88", # the newest compiler library that NVIDIA driver 580 accepts
+    "pycantonese",
+    "pypinyin",
+    "tensorboard",
+]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'linux' and platform_machine == 'aarch64'"]
+override-dependencies = [
+    "torch; sys_platform == 'never'",
+    "torchaudio; sys_platform == 'never'",
+    "numpy; sys_platform == 'never'",
+    "numba; sys_platform == 'never'",
+]

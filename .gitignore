@@ -4,3 +4,5 @@ __pycache__/
 .pytest_cache/
 bench/data/
 examples/swift/build/
+training/work/
+.local-notes/
