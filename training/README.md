@@ -72,6 +72,17 @@ uv run python training/checks/compare_export.py training/work/exp/published/hi-m
 TINYASR_MODELS=training/work/exp/smoke uv run python training/checks/smoke_wer.py             # error rate on the smoke clips
 ```
 
+## Trial runs
+
+From `training/`. `make_mix.py` picks the clips, and each share is a number of hours. `trial.sh` starts a run in the background, or goes on with one that stopped. [Experiment 007](../docs/experiments/007-first-trial.md) has all commands and the rule for "better".
+
+```sh
+./container.sh .venv/bin/python make_mix.py work/trials/mix mucs/train.filtered.jsonl=70 ami/train.marked.jsonl=38
+./trial.sh 007-first-trial-a 0.0045 1500 work/trials/mix
+```
+
+Compare a model with the published one from the main folder, with `training/checks/heldout.py` (`choose`, `run MODEL`, `judge NAME`).
+
 ## Get the training speech
 
 Run this from the main folder. It downloads about 115 GB to `training/work/data/`, and it is safe to stop and run again.
@@ -124,6 +135,9 @@ Keep the files under `training/work/`, so that the container can see them. Read 
 | `punctuate.py` | Copies the punctuation of the published model into the labels |
 | `smoke_data.py` | Makes the tiny test data from FLEURS |
 | `hub.json` | The Hugging Face repository and the folder of the runs |
+| `finetune.py`, `trial.sh` | A fine-tuning run from the published weights |
+| `make_mix.py` | Picks and joins the clips of a run |
+| `checks/heldout.py` | Scores on held-out clips, and the rule for "better" |
 | `export.py` | Turns a checkpoint into a model file for the engine |
 | `model-card.md` | The model card of [the Hugging Face repository](https://huggingface.co/ianuragbhatt/tiny-asr-hindi-english) |
 | `pyproject.toml`, `uv.lock` | Packages that the image lacks |

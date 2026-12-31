@@ -10,6 +10,7 @@ Each experiment or training run has one page. Failures count as much as successe
 | [004](004-baseline-validation.md) | 2026-12-31 | Are the baselines right? | Scores are repeatable. Word counting is correct |
 | [005](005-training-setup.md) | 2026-12-31 | Training setup from end to end | Done. Trains, saves, exports and runs in `stt`. No improvement shown |
 | [006](006-punctuation.md) | 2026-12-31 | Punctuation for the training labels | Works by eye. Running on the full data |
+| [007](007-first-trial.md) | 2026-12-31 | First trial runs | Running. No result yet |
 
 ## Page template
 

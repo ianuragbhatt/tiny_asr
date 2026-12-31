@@ -10,7 +10,7 @@ The order of work. Steps and design points are proposals unless this page says t
 | 2 | Docs and experiment log | A new developer can follow them | Done |
 | 3 | Choose training speech and check licences | Each set has a licence that allows publishing | Done: sets chosen and downloaded ([data.md](data.md)) |
 | 4 | Prepare the speech | No test clip is in it | In progress: four sets prepared ([data.md](data.md#prepared-clips)) |
-| 5 | Small trials, one per DGX Spark | One setting beats the baselines | In preparation. No trial run yet |
+| 5 | Small trials, one per DGX Spark | One setting beats the baselines | Running, no result yet ([007](../experiments/007-first-trial.md)) |
 | 6 | Full training | Starts after approval | Not started |
 | 7 | Final public and private tests, then publish | The model passes the marks below | Not started |
 
@@ -42,7 +42,7 @@ Rejected: the `en-es-it-pt` package with all text in Latin letters. It loses Hin
 
 Forgiving score, see [bench/README.md](../../bench/README.md#scoring).
 
-- **Trials (step 5).**
+- **Trials (step 5).** The trials are judged on held-out clips by the rule in [experiment 007](../experiments/007-first-trial.md#the-rule-for-better). The benchmark marks here stay proposed.
   - Mixed speech (`mucs`, `hi`) clearly below 14.9%.
   - Each Hindi set no worse than its baseline.
   - English through the Hindi model (`fleurs-en`, `hi`) no worse than 14.0%.
