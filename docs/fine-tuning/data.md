@@ -1,6 +1,6 @@
 # Training data
 
-The sets of the first mix are chosen. On 2026-12-31, all four are downloaded and three are prepared. The preparation of SPRING-INX is in progress. No training run has used the clips.
+The sets of the first mix are chosen. On 2026-12-31, all four are downloaded and prepared. No training run has used the clips.
 
 ## Rules
 
@@ -52,7 +52,7 @@ All facts were read on 2026-12-31. "Gated" means that you accept terms before do
 
 Notes:
 
-- **SPRING-INX.** Monologues and conversations. The [paper](https://arxiv.org/abs/2310.14654) set a guideline that about 10% of the conversation speech is mixed with English, and says that 8 kHz audio was raised to 16 kHz. Three sample recordings are 16 kHz mono, one is a talk of two people. The transcripts were not seen. The [Tamil recipe](community.md#tamil-with-english) dropped about 25,000 broken clips.
+- **SPRING-INX.** Monologues and conversations. The [paper](https://arxiv.org/abs/2310.14654) set a guideline that about 10% of the conversation speech is mixed with English, and says that 8 kHz audio was raised to 16 kHz. Three sample recordings are 16 kHz mono, one is a talk of two people. The [Tamil recipe](community.md#tamil-with-english) dropped about 25,000 broken clips.
 - **IndicVoices.** Over all languages: 76% extempore, 15% conversation, 8% read (its card). The column `text` has English words in Devanagari. The column `unsanitized_normalized` also gives the English word in brackets.
 - **Vaani.** Use the transcription part, not the main set. The benchmark is another dataset, [Vaani-Benchmark-V1.0](https://huggingface.co/datasets/ARTPARK-IISc/Vaani-Benchmark-V1.0). Never train on it, and check for shared clips.
 - **MUCS.** Tutorials, close to the `mucs` test set.
@@ -76,6 +76,7 @@ We searched for an open Hindi and English meeting corpus and found none. That do
 | MUCS | 45,899 | 83.26 | 2,814 | 4.92 | 97.57 |
 | AMI | 85,969 | 75.45 | 10,708 | 8.73 | 77.89 |
 | IndicVoices | 386,806 | 737.99 | 1,153 | 1.96 | 819.36 |
+| SPRING-INX | 157,466 | 366.67 | 958 | 2.04 | 508.82 |
 
 The last column counts all clips that went in. Clips and hours out were counted from the `jsonl` files. The last column and the drops below are from the run of the script.
 
@@ -86,11 +87,25 @@ Main drops in the training parts, in clips:
 | MUCS | 2,098 | 4,750 | 0 | 0 |
 | AMI | 18 | 2 | 21,968 | 538 |
 | IndicVoices | 2,051 | 16,960 | 17,616 | 21,671 |
+| SPRING-INX | 135 | 2,517 | 541 | 0 |
+
+**SPRING-INX** has its own reader, [prepare_spring.py](../../training/prepare_spring.py). The counts are from `training/work/spring-test/prepare2.log`. The archives stay in `training/work/data/spring/`, and the script unpacks them again.
+
+- Release R2 mostly repeats R1 under other names. 58,455 clips were dropped as copies. So the set gives about 369 hours, not the 509.6 hours of its publisher.
+- Other drops in train: 7 longer than 30 s, 49 with text too long for the audio, 1 silent.
+- 96.0 of the 368.7 hours are 8 kHz speech (field `band`). They are kept, because calls sound like that.
+- Label against the published model, on a sample of 6,188 clips before the last label fixes: pooled error rate 25.3% (`training/work/spring-test/`).
+- Clear misspellings are corrected, hesitations are left out of the labels, and clips where "may" is probably a misspelled Hindi word are dropped (in the "label rule" count).
+- A filter drops clips whose label lacks speech: 4 or more words in a row that the published model hears. On a sample of 6,034 clips it dropped 277, which is 0.95 of 17.68 h. It has not run on the full set.
 
 Known limits:
 
+- SPRING-INX names no speakers, so a speaker can be in both parts. The text has many misspellings.
 - A MUCS narrator can be in train, dev and the blind test, because the ids name tutorials and not people.
 - The IndicVoices dev part takes one in five speakers of its `valid` files, because 512 of 514 of them also train.
+- In some MUCS tutorials the text belongs to a neighbouring clip. Punctuation marked a clip `end only` when the published model heard fewer than half of its words: 346 of 2,814 dev clips (0.67 of 4.92 h) and 3,424 of 45,899 train clips (5.97 of 83.26 h), in the field `marks` of `*.marked.jsonl`. Some of these clips are only hard. In a check of the dev part, 73 of the 346 fit a neighbour's audio clearly better (2 of 300 other clips). The trials leave out the `end only` clips of MUCS.
+- The MUCS benchmark does not have this fault. A one-time check of `bench/data/runs/mucs.hi.jsonl` with `bench/score.py` found 1 of 314 badly scored clips whose text fits a neighbour better, and without it the forgiving rate stays at 14.9%.
+- The trials use a part of the data: half of IndicVoices train and a random part of SPRING-INX. The exact mix is not set yet. SPRING-INX keeps its `end only` clips and has its own filter, see above.
 - No clip was listened to.
 - The labels have no punctuation yet, see [Labels](#labels).
 - The Vaani benchmark is not downloaded, so its texts are not filtered. Do that before Vaani is scored or trained on.
@@ -113,7 +128,6 @@ English words can be in Latin letters or in Devanagari. In the MUCS training tex
 - It removes punctuation. The model must keep writing it (decided on 2026-12-31). [punctuate.py](../../training/punctuate.py) copies the marks of the published model into the labels ([experiment 006](../experiments/006-punctuation.md)). It is now running on the train and dev parts of MUCS, AMI and IndicVoices. It writes `PART.marked.jsonl` beside each input (decided on 2026-12-31, `.` as the full stop, English in lowercase).
 - A clip whose text cannot be trusted is dropped. On 2026-12-31 this was 8.99% of the 52,825 MUCS training clips and 4.00% of the 445,160 IndicVoices training clips (`to_label()` run on each transcript).
 - Known limit: some English words stay in Devanagari.
-- SPRING-INX text is not seen yet. Check 100 changed words of it before use.
 - For IndicVoices it reads `unsanitized_normalized`, such as `टाइम [time]`. For all sets it also uses the word lists `training/labels_*.txt`.
 
 The training text has almost no sentence marks. In the first row group of one training file of each set, the count of clips with any of `. , ? ! । ; :` was 0.0% for IndicVoices, 2.0% for MUCS (colons and semicolons) and 3.0% for AMI.

@@ -5,6 +5,7 @@
 
 Each set goes to training/work/prepared/SET/: train.jsonl, dev.jsonl and their 16 kHz mono WAV files.
 The dev part comes from the set's own held-out split. No speaker or recording is in both parts.
+SPRING-INX is not in parquet files and has its own reader and rules, see prepare_spring.py.
 """
 
 import io
@@ -127,6 +128,12 @@ def samples(data: bytes) -> np.ndarray:
     return pcm if rate == RATE else resample_poly(pcm, RATE, rate)
 
 
+def write_part(file: Path, rows: list[dict]) -> None:
+    if len({row["id"] for row in rows}) != len(rows):
+        sys.exit(f"{file}: two clips have the same id")
+    file.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows))
+
+
 def prepare_file(
     file: Path, name: str, layout: Layout, out: Path, other_part: set, benchmark: frozenset[str], label_of: Callable
 ) -> tuple[list[dict], Counter]:
@@ -185,11 +192,7 @@ def prepare(
             excluded = held_out if part == "train" else left
             fixed = (repeat(value) for value in (name, layout, out, excluded, benchmark, label_of))
             done = list(pool.map(prepare_file, files, *fixed))
-            rows = [row for file_rows, _ in done for row in file_rows]
-            if len({row["id"] for row in rows}) != len(rows):
-                sys.exit(f"{name} {part}: two clips have the same id")
-            text = "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
-            (out / f"{part}.jsonl").write_text(text)
+            write_part(out / f"{part}.jsonl", [row for file_rows, _ in done for row in file_rows])
             totals[part] = sum((counts for _, counts in done), Counter())
     return totals
 
@@ -209,18 +212,25 @@ def show(name: str, part: str, counts: Counter) -> None:
 
 
 def main(names: list[str]) -> None:
+    import prepare_spring  # it uses this file
+
+    known = [*SETS, "spring"]
     for name in names:
-        if name not in SETS:
-            sys.exit(f"No layout for {name}. Known sets: {', '.join(SETS)}")
+        if name not in known:
+            sys.exit(f"No layout for {name}. Known sets: {', '.join(known)}")
         if not whole(name):
             sys.exit(f"{name} is not downloaded whole")
-    names = names or [name for name in SETS if whole(name)]
+    names = names or [name for name in known if whole(name)]
     if not names:
         sys.exit("No set is downloaded whole")
     benchmark = benchmark_texts()
     print(f"{len(benchmark)} benchmark texts", flush=True)
     for name in names:
-        totals = prepare(name, SETS[name], WORK / "data" / name, WORK / "prepared" / name, benchmark)
+        data, out = WORK / "data" / name, WORK / "prepared" / name
+        if name == "spring":
+            totals = prepare_spring.prepare(data, out, benchmark)
+        else:
+            totals = prepare(name, SETS[name], data, out, benchmark)
         for part, counts in totals.items():
             show(name, part, counts)
 

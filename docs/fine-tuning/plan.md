@@ -9,7 +9,7 @@ The order of work. Steps and design points are proposals unless this page says t
 | 1 | Finish the training setup | A short run trains, saves and exports | Done ([005](../experiments/005-training-setup.md)). A setup in an empty folder is not proven |
 | 2 | Docs and experiment log | A new developer can follow them | Done |
 | 3 | Choose training speech and check licences | Each set has a licence that allows publishing | Done: sets chosen and downloaded ([data.md](data.md)) |
-| 4 | Prepare the speech | No test clip is in it | In progress: MUCS, AMI and IndicVoices prepared ([data.md](data.md#prepared-clips)) |
+| 4 | Prepare the speech | No test clip is in it | In progress: four sets prepared ([data.md](data.md#prepared-clips)) |
 | 5 | Small trials, one per DGX Spark | One setting beats the baselines | In preparation. No trial run yet |
 | 6 | Full training | Starts after approval | Not started |
 | 7 | Final public and private tests, then publish | The model passes the marks below | Not started |
@@ -26,7 +26,7 @@ The order of work. Steps and design points are proposals unless this page says t
   - The terms of IndicVoices, Vaani-transcription-part and Vaani-Benchmark-V1.0 are accepted.
   - Three trials of about 1,500 steps with different learning rates, as separate runs on two DGX Sparks, named `007-first-trial-a`, `-b` and `-c`.
   - The full training of 10,000 steps starts only if a trial beats the published model on held-out clips and still writes punctuation. Otherwise the work stops until the maintainer decides.
-  - The trials use all four sets. SPRING-INX is left out if its check shows poor quality.
+  - The trials use all four sets. SPRING-INX is left out if its check shows poor quality. It was judged good enough.
   - Only the Hindi package is trained. English and Arabic stay as published.
 - A private check with a few real meetings, recorded with everyone's agreement. These recordings are never used for training and never published.
 

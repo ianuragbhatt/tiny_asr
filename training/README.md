@@ -84,15 +84,21 @@ uv run python training/fetch_data.py        # or one set: spring, indicvoices, m
 The sets and their licences are in [the data page](../docs/fine-tuning/data.md#chosen-sets). Then prepare the clips. The command takes every set that is downloaded whole, or the sets that you name. It needs the benchmark sets of [bench/](../bench/README.md).
 
 ```sh
-uv run --no-sync python training/prepare_data.py            # or name a set: mucs, ami, indicvoices
+uv run --no-sync python training/prepare_data.py            # or name a set: mucs, ami, indicvoices, spring
 ```
 
-The result goes to `training/work/prepared/SET/`, see [the data page](../docs/fine-tuning/data.md#prepared-clips). The preparation of SPRING-INX is in progress.
+The result goes to `training/work/prepared/SET/`, see [the data page](../docs/fine-tuning/data.md#prepared-clips). Name `spring` for SPRING-INX, which has its own reader in `prepare_spring.py`.
 
 To add punctuation to the labels, run this for each file. Use `en` for AMI. Keep `OUT.jsonl` in the folder of the input, so that the audio paths still work. The run on the full data is going on, see [experiment 006](../docs/experiments/006-punctuation.md).
 
 ```sh
 uv run --no-sync python training/punctuate.py training/work/prepared/mucs/train.jsonl hi training/work/prepared/mucs/OUT.jsonl
+```
+
+For SPRING-INX, name the output `FILE.marked.jsonl`. Then drop the clips whose label lacks speech. This writes `FILE.filtered.jsonl`. It has not run on the full set.
+
+```sh
+uv run --no-sync python training/prepare_spring.py FILE.marked.jsonl
 ```
 
 ## Use your own data
@@ -114,6 +120,7 @@ Keep the files under `training/work/`, so that the container can see them. Read 
 | `fetch_data.py` | Downloads the training speech at fixed versions |
 | `labels.py`, `labels_*.txt` | The writing rule for training labels, and its word lists |
 | `prepare_data.py` | Turns the downloaded sets into training clips |
+| `prepare_spring.py` | Reads SPRING-INX for `prepare_data.py` |
 | `punctuate.py` | Copies the punctuation of the published model into the labels |
 | `smoke_data.py` | Makes the tiny test data from FLEURS |
 | `hub.json` | The Hugging Face repository and the folder of the runs |
