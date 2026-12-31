@@ -45,7 +45,7 @@ Both models got the same clips, with the language given.
 - Without that, the mixed rows are 24.5% against 46.0% (Hindi) and 36.0% against 44.8% (Arabic).
 - This does not affect the decision, but it is easier to read: TinyASR kept 76% of the English words in the Hindi clips in English letters. NVIDIA kept 0%, or 4% with automatic language detection.
 - The three TinyASR language models total about 97 MB. NVIDIA's model is 1.3 GB.
-- The comparison script was a one-off and is not in this repository.
+- The comparison script was a one-off and is not in this repository. Later [public benchmarks](../bench/README.md) use a saved scorer and more clips, so do not compare their numbers with these.
 
 ## TinyASR alone
 
@@ -109,7 +109,9 @@ Test: 50 Hindi words that the model often got wrong, on 100 FLEURS clips, spelli
 
 ## Fine-tuning
 
-Possible, but not tried. Try hint words and score a real meeting first.
+A Hindi and English fine-tune is planned. Training steps have run on a DGX Spark with tiny data. There is no fine-tuned model yet. See [fine-tuning/](fine-tuning/README.md).
+
+Try hint words and score a real meeting too: they may be enough for some uses.
 
 - The [official scripts](https://huggingface.co/TelegramMessenger/TinyASR/blob/main/train/README.md) need Linux and an NVIDIA graphics card. This Mac cannot run them.
 - The Hindi checkpoint is rebuilt from the small shipped model, so training needs `--partial-init`.

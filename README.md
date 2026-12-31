@@ -2,6 +2,22 @@
 
 Speech to text on your Mac's command line, with Telegram's [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) models. Audio never leaves the computer. By default it follows a conversation that moves between Hindi, English and Arabic.
 
+## Status
+
+- The `stt` tool works with the shipped TinyASR models.
+- A fine-tune for Hindi and English meetings is planned. **There is no fine-tuned model yet.** See [docs/fine-tuning/](docs/fine-tuning/README.md).
+- Licence of this project: not chosen yet.
+
+Word error rate of the shipped Hindi and English models on public sets, lower is better. "Forgiving" accepts spelling variants and a word in the other script.
+
+| Speech | Model | Forgiving WER | Exact WER |
+|---|---|---|---|
+| Hindi mixed with English (MUCS 2021 blind) | `hi` | 14.9% | 19.4% |
+| Hindi (FLEURS) | `hi` | 7.5% | 12.2% |
+| English (FLEURS) | `en` | 6.8% | 7.4% |
+
+All sets, scoring rules and limits are in [bench/README.md](bench/README.md).
+
 ## Set up
 
 You need an Apple Silicon Mac, [uv](https://docs.astral.sh/uv/), Rust (`cargo`) and `ffmpeg`.
@@ -9,6 +25,8 @@ You need an Apple Silicon Mac, [uv](https://docs.astral.sh/uv/), Rust (`cargo`) 
 ```sh
 ./setup.sh
 ```
+
+On Linux, `setup.sh` and the benchmarks ran on a DGX Spark. The `stt` command and the microphone were not tried there. The microphone needs PortAudio. `--speakers` needs Apple Silicon.
 
 The script downloads the engine source at a fixed commit, builds it, and installs the Python packages. The first run of each language downloads its model (about 30 to 38 MB).
 
@@ -44,25 +62,36 @@ A change of language with no pause stays in one piece, and one model hears both.
 ## Check the accuracy
 
 ```sh
-uv run python bench/fleurs.py single hi            # also en, ar
+uv run python bench/public.py fetch                # public sets, about 1.9 GB
+uv run python bench/public.py run fleurs-hi hi     # one set, one setting
+uv run python bench/public.py score
+uv run python bench/fleurs.py single hi            # small check; also en, ar
 uv run python bench/fleurs.py conversation 0.5     # turns 0.5 seconds apart
-uv run python bench/speakers.py                    # who is speaking; add "live" for the microphone settings
 uv run python bench/fleurs.py turns                # language detection on short turns
+uv run python bench/speakers.py                    # who is speaking; add "live" for the microphone settings
 uv run pytest
 ```
 
-The benchmark downloads about 190 MB of human recordings (FLEURS) on its first run.
-
-## What we learned
-
-[docs/learnings.md](docs/learnings.md) has the test results, why we chose these models, and what is not tested yet.
+See [bench/README.md](bench/README.md). What the tests showed and why we chose these models is in [docs/learnings.md](docs/learnings.md).
 
 ## Where things are
 
-- `src/tiny_asr/engine.py` calls the engine's C API.
-- `src/tiny_asr/conversation.py` cuts speech and picks languages. `PAUSE` and `UNSURE` are the two settings to tune.
-- `src/tiny_asr/speakers.py` tells speakers apart.
-- `src/tiny_asr/models.py` maps languages to model files, at a fixed revision.
-- `src/tiny_asr/audio.py` reads files and the microphone.
-- `src/tiny_asr/cli.py` is the `stt` command.
-- `examples/swift/run.sh` calls the engine from a Swift program.
+| Path | What it holds |
+|---|---|
+| `src/tiny_asr/` | The `stt` tool |
+| `tests/` | Tests |
+| `bench/` | Accuracy checks and [public benchmarks](bench/README.md) |
+| `training/` | [Training setup](training/README.md) for a DGX Spark |
+| `examples/swift/` | Calls the engine from a Swift program (`run.sh`) |
+| `docs/` | [All documentation](docs/README.md) |
+
+In `src/tiny_asr/`:
+
+- `engine.py` calls the engine's C API.
+- `conversation.py` cuts speech and picks languages. `PAUSE` and `UNSURE` are the two settings to tune.
+- `speakers.py` tells speakers apart.
+- `models.py` maps languages to model files, at a fixed revision.
+- `audio.py` reads files and the microphone.
+- `cli.py` is the `stt` command.
+
+To change something, read [CONTRIBUTING.md](CONTRIBUTING.md).

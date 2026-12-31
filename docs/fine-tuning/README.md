@@ -1,0 +1,25 @@
+# Fine-tuning TinyASR for Hindi and English meetings
+
+The goal is fewer errors on Hindi and English meeting conversation, with a small model that we can publish and measure on public benchmarks.
+
+## Status
+
+As of 2026-12-31. **There is no fine-tuned model yet.**
+
+| Item | State |
+|---|---|
+| Public baselines | Measured, [experiment 001](../experiments/001-public-baselines.md). Vaani is not scored |
+| Training stack on a DGX Spark | Worked by hand, [experiment 002](../experiments/002-spark-build.md) |
+| Training steps | Run on tiny data, learning not shown, [experiment 003](../experiments/003-smoke-training.md) |
+| Save and export | Not done |
+| Setup scripts in `training/` | Not proven end to end |
+| Training data | Not chosen |
+| Licence of this project | Not chosen yet |
+
+## Pages
+
+- [plan.md](plan.md): the seven steps and the open decisions.
+- [data.md](data.md): training data, licences and rules.
+- [model.md](model.md): the base model, the trainer and the export.
+- [community.md](community.md): recipes from other people.
+- [../../training/README.md](../../training/README.md): how to set up and run.
