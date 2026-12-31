@@ -53,6 +53,10 @@ uv run pytest
 
 The benchmark downloads about 190 MB of human recordings (FLEURS) on its first run.
 
+## What we learned
+
+[docs/learnings.md](docs/learnings.md) has the test results, why we chose these models, and what is not tested yet.
+
 ## Where things are
 
 - `src/tiny_asr/engine.py` calls the engine's C API.

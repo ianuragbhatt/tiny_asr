@@ -1,0 +1,117 @@
+# What we learned
+
+Tested on 31 December 2026, on an Apple M4 Pro with 24 GB of memory. "WER" is the share of words that are wrong, missed or added. Lower is better.
+
+## Decision
+
+Use TinyASR for the text and NVIDIA Nemotron 3 Diarization for the speakers.
+
+- TinyASR made fewer errors than NVIDIA's speech model on Arabic and on both kinds of mixed speech. Hindi and English were ties.
+- TinyASR writes English words inside Hindi in English letters. NVIDIA's model does not.
+- TinyASR is smaller and faster.
+
+Look at this again if a recording of real use gives a different result. No test so far used a real conversation.
+
+## Which command to use
+
+| Situation | Command |
+|---|---|
+| Hindi, English and Arabic in one conversation | `stt mic` or `stt file talk.mp3` |
+| Several people | add `--speakers` |
+| One language, or Hindi with some English words | `-l hi` |
+| Mostly Arabic with some English words | `-l ar` |
+
+Name the language when you know it. On the mixed Arabic clips, WER was 36.0% with `-l ar` and 40.0% with detection.
+
+## TinyASR against NVIDIA Nemotron 3.5 ASR (0.6B)
+
+Both models got the same clips, with the language given.
+
+| Test | Clips | TinyASR | NVIDIA |
+|---|---|---|---|
+| Hindi, read | 40 | 9.0% | 9.5% |
+| English, read | 40 | 8.6% | 8.8% |
+| Arabic, read | 40 | 5.2% | 7.2% |
+| Hindi mixed with English | 80 | 20.4% | 23.5% |
+| Arabic mixed with English | 33 | 34.5% | 41.5% |
+
+- These scores forgive Hindi and Arabic spelling differences. The mixed rows compare words by a rough sound key, so the same word in another script is not an error.
+- Without that, the mixed rows are 24.5% against 46.0% (Hindi) and 36.0% against 44.8% (Arabic).
+- TinyASR kept 76% of the English words in the Hindi clips in English letters. NVIDIA kept 0%, or 4% with automatic language detection.
+- The three TinyASR language models total about 97 MB. NVIDIA's model is 1.3 GB.
+- The comparison script was a one-off and is not in this repository.
+- We did not try NVIDIA's 30B model. We judged it too heavy for this Mac.
+
+## TinyASR alone
+
+| Language | Clips | Our WER | Published WER |
+|---|---|---|---|
+| Arabic | 106 | 4.6% | 5.0% |
+| Hindi | 100 | 10.6% | 10.4% |
+| English | 147 | 9.7% | 7.8% |
+
+Our clips and text clean-up differ from the publisher's. Some English references lack words that the speaker says, which adds false errors.
+
+## Conversations that change language
+
+150 clips joined into conversations. The same clips one by one, with the language given, score 9.1%.
+
+| Silence between turns | WER | WER with `--speakers` |
+|---|---|---|
+| 0.5 s | 10.7% | 11.3% |
+| 0.3 s | 15.2% | not measured |
+| 0.2 s | 31.9% | 14.5% |
+
+- **The detector's score is not a confidence.** Many right answers score low. A cutoff of 0.7 replaced right answers with the previous language. The cutoff is now 0.1 (`UNSURE`).
+- **Join neighbours in the same language before transcribing a file.** Separate pieces scored about 2 points worse.
+- **Fast hand-overs fail because two languages land in one piece.** Cutting at speaker changes fixes most of it.
+- The settings were tuned on these clips, so expect somewhat worse results on other audio.
+
+## Dropped words
+
+The engine sometimes drops words ([issue 107](https://github.com/dkaraush/tinyasr/issues/107)). Two workarounds are in `engine.py`:
+
+- 0.5 s of silence goes before every recording. On clips that start right on speech, missed words fell from 49 to 27 in English and from 68 to 50 in Hindi.
+- An empty result is tried once more with beam 1. One very quiet clip needed this.
+
+It can still lose a clause. Remove the workarounds when the issue is fixed, after you run the benchmark again.
+
+## Speakers
+
+- 16 conversations of 4 people: the tool found 4 speakers every time.
+- On 8 of them, all speech went to the right person. On 8 harder ones, it was 96% for files and 94% live. Only the first 8 are in `bench/speakers.py`.
+- 75 clips of one person: one speaker every time.
+- NVIDIA's demo with 8 computer voices: 6 found.
+- When voices overlap, only the clearest one is written.
+
+## Speed and memory
+
+For a 10-minute file:
+
+| Mode | Time | Peak memory |
+|---|---|---|
+| One language | 4.3 s | not measured |
+| Three languages | 8.4 to 8.7 s | about 830 MB |
+| Three languages with speakers | 9.0 s | about 2.3 GB |
+
+Smaller audio chunks did not lower the memory use.
+
+## Choices we made
+
+- **We build the official engine and call its C API.** The `tinyasr` package on PyPI is an independent project. When we checked, it was older than the engine's change to one language per run.
+- **The engine and both sets of model files are fixed at known versions.** Run the benchmarks before you change one.
+
+## Test audio
+
+- [FLEURS](https://huggingface.co/datasets/google/fleurs): people reading sentences. NVIDIA lists it in its training data. The joined conversations are built from it.
+- [MUCS Hinglish](https://huggingface.co/datasets/dianavdavidson/mucs-hinglish-blindtest): Hindi with English words, mostly software tutorials in the samples we read.
+- [Arabic-English](https://huggingface.co/datasets/MohamedRashad/arabic-english-code-switching): casual Arabic with English words. It reads like Egyptian dialect.
+
+We do not know if either model was trained on the two mixed sets.
+
+## Not tested yet
+
+- A real conversation, with interruptions and people talking over each other
+- Noisy rooms and phone calls
+- Gulf and other Arabic dialects
+- Accuracy on the microphone. It works, but nobody has scored it.
