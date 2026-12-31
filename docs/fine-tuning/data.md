@@ -1,6 +1,6 @@
 # Training data
 
-The sets of the first mix are chosen. On 2026-12-31, all four are downloaded and prepared, and punctuation is in the labels. The first [trial runs](../experiments/007-first-trial.md) use a part of the clips.
+The sets of the first mix are chosen. On 2026-12-31, all four are downloaded and prepared, and punctuation is in the labels. The first [trial runs](../experiments/007-first-trial.md) used a part of the clips.
 
 ## Rules
 

@@ -50,6 +50,12 @@ done
 
 Name a run after its page in [the experiment log](../docs/experiments/README.md): run `007-first-trial` belongs to page `007-...`. Two runs of one page end in `-a` and `-b`. `smoke` is only the setup test. Upload each run that ended to Hugging Face under its name, or write on its page: ``Not uploaded: `NAME`: reason.`` [`hub.json`](hub.json) names the repository and the folder of the runs. The step count starts at 1000, so an `END_STEP` of 1200 trains 200 steps. `MAX_DURATION` is the seconds of audio in one step.
 
+Pack an ended run before the upload. It writes `work/hub/NAME` with the small model, the log and the checkpoint. It removes folder paths, the computer's name and the optimizer. `1500` is the step of the checkpoint.
+
+```sh
+./container.sh .venv/bin/python pack_run.py NAME 1500
+```
+
 Settings for `container.sh`: `WORK` (work folder), `IMAGE` (container image), `NAME` (container name).
 
 ## Export a model
@@ -146,6 +152,7 @@ Keep the files under `training/work/`, so that the container can see them. Read 
 | `make_mix.py` | Picks and joins the clips of a run |
 | `checks/heldout.py` | Scores on held-out clips, and the rule for "better" |
 | `export.py` | Turns a checkpoint into a model file for the engine |
+| `pack_run.py` | Packs an ended run for Hugging Face, without private details |
 | `model-card.md` | The model card of [the Hugging Face repository](https://huggingface.co/ianuragbhatt/tiny-asr-hindi-english) |
 | `pyproject.toml`, `uv.lock` | Packages that the image lacks |
 | `checks/hindi_model.py` | Loads the Hindi model in the trainer, for the other checks |

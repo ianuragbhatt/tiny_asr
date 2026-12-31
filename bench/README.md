@@ -73,7 +73,7 @@ Shipped models, nothing fine-tuned, measured on a DGX Spark on 2026-12-31. WER i
 | `fleurs-en` | `hi,en,ar` | 14,509 | 7.2% | 7.8% |
 | `fleurs-en` | `hi` | 14,509 | 14.0% | 14.6% |
 
-[Experiment 001](../docs/experiments/001-public-baselines.md) says what these scores show.
+[Experiment 001](../docs/experiments/001-public-baselines.md) says what these scores show. The scores of the fine-tuned trial models are on [experiment 007](../docs/experiments/007-first-trial.md#public-benchmarks).
 
 ## Limits
 

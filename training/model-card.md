@@ -15,58 +15,73 @@ tags:
 
 # TinyASR for Hindi and Hindi-English meetings
 
-**There is no fine-tuned model here yet.** This repository will hold the models and checkpoints of a fine-tune of [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) for Hindi and mixed Hindi-English meeting speech.
+**These are experimental models. None is recommended.** They come from three short fine-tuning runs of [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) for Hindi and mixed Hindi-English speech. None of them passes our rule for "better than the published model".
 
-Code, plan and experiment log: [github.com/ianuragbhatt/tiny_asr](https://github.com/ianuragbhatt/tiny_asr)
+In short: they are better on Hindi-English software tutorials and worse on read Hindi.
 
-## Scores to beat
+Code, plan and experiment log: [github.com/ianuragbhatt/tiny_asr](https://github.com/ianuragbhatt/tiny_asr). The full record of these runs is [experiment 007](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/007-first-trial.md).
 
-Word error rate of the published Hindi model `hi-mr-ur`, before any fine-tuning. Lower is better.
+## Files
 
-| Test set | Exact | Forgiving |
+| Folder | Highest learning rate |
+|---|---|
+| `007-first-trial-a` | 0.0045 |
+| `007-first-trial-b` | 0.0015 |
+| `007-first-trial-c` | 0.0005 |
+
+Each folder has:
+
+- `hi-mr-ur.tzf.gz`: the small model for the TinyASR engine, 8 bits, 54 to 57 MB.
+- `checkpoint-1500.pt`: the weights and settings after 1,500 steps, without the optimizer. A run cannot resume from it.
+- `run.log`: the training log.
+
+## Scores
+
+Word error rate in percent, forgiving / exact. Lower is better. All at 8 bits with the setting `hi`. "Published" is the Hindi model `hi-mr-ur` before fine-tuning. "Forgiving" accepts Hindi spelling variants and an English word written in Hindi letters. The data versions and rules are in [the benchmark page](https://github.com/ianuragbhatt/tiny_asr/blob/main/bench/README.md).
+
+| Test set | Published | `a` | `b` | `c` |
+|---|---|---|---|---|
+| MUCS 2021 blind test, Hindi with English | 14.9 / 19.4 | 12.4 / 15.4 | 12.1 / 15.1 | 11.9 / 14.8 |
+| FLEURS Hindi, read | 7.5 / 12.2 | 10.8 / 19.7 | 9.1 / 17.6 | 8.5 / 16.5 |
+| Common Voice Hindi, read | 9.1 / 15.3 | 14.2 / 25.9 | 11.2 / 22.8 | 9.8 / 20.8 |
+| Kathbath Hindi | 7.1 / 12.6 | 10.1 / 19.2 | 8.2 / 17.1 | 7.5 / 16.2 |
+
+The MUCS training data and the MUCS test are both Spoken Tutorial recordings, with no shared talk. A loose one-time check found 87 test clips with a text that is also in the training data. Without them the gain stays: 15.1 published, 12.5, 12.3 and 12.1 (forgiving).
+
+One finding, not a file here: averaging the weights of `b` with the published weights kept the MUCS gain and lost 0.3 points or less on read Hindi (forgiving). It was not planned before the runs. See [experiment 007](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/007-first-trial.md#extra-test-averaging-b-with-the-published-weights).
+
+## Training data
+
+136,390 clips, about 249 hours with pauses. Half of the clips are joined into pieces of 10 to 28 seconds. Test clips of the benchmarks are not training clips, but some texts occur in both, see above.
+
+| Set | Hours used | Licence |
 |---|---|---|
-| MUCS 2021 blind test, Hindi with English | 19.4% | 14.9% |
-| FLEURS Hindi | 12.2% | 7.5% |
-| Common Voice Hindi | 15.3% | 9.1% |
-| Kathbath Hindi | 12.6% | 7.1% |
+| [IndicVoices Hindi](https://huggingface.co/datasets/ai4bharat/IndicVoices) | 92.8 | CC BY 4.0 |
+| [MUCS 2021 Hindi-English](https://www.openslr.org/104/) | 60.8 | CC BY-SA 4.0 |
+| [SPRING-INX Hindi](https://asr.iitm.ac.in/dataset) | 56.0 | CC BY 4.0 |
+| [AMI, headset part](https://huggingface.co/datasets/edinburghcstr/ami) | 39.1 | CC BY 4.0 |
 
-"Forgiving" accepts Hindi spelling variants and an English word written in Hindi letters. The data versions and rules are in [the benchmark page](https://github.com/ianuragbhatt/tiny_asr/blob/main/bench/README.md). [Experiment 001](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/001-public-baselines.md) holds the first measurement.
+The punctuation in the labels was copied from the output of the published model.
 
 ## Known limits
 
-- None of the test sets above has real meetings.
+- No test on real meetings.
+- The models write fewer numbers as digits. Numbers come out as words more often.
+- Only an 8-bit model file is given. A 4-bit export was not measured.
+- `fleurs-en` and the setting `hi,en,ar` were not measured.
 - The forgiving score also accepts a few wrong words. See [experiment 004](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/004-baseline-validation.md).
-- The model is not trained yet.
 
-## Planned training data
+## How to use
 
-These sets are planned. None of them is used in a model yet.
-
-| Set | Licence |
-|---|---|
-| [SPRING-INX Hindi](https://asr.iitm.ac.in/dataset) | CC BY 4.0 |
-| [IndicVoices Hindi](https://huggingface.co/datasets/ai4bharat/IndicVoices) | CC BY 4.0 |
-| [MUCS 2021 Hindi-English](https://www.openslr.org/104/) | CC BY-SA 4.0 |
-| [AMI, headset part](https://huggingface.co/datasets/edinburghcstr/ami) | CC BY 4.0 |
-
-## What will be here
-
-- `RUN/hi-mr-ur.tzf.gz`: the small model for the TinyASR engine.
-- `RUN/checkpoint-STEP.pt`: the training checkpoints, to start from or to repeat the work.
-- The scores of each run on the test sets above.
-
-Each run has the name of its page in [the experiment log](https://github.com/ianuragbhatt/tiny_asr/tree/main/docs/experiments).
-
-## How to use a model
-
-There is no model to use yet. When there is one, put `hi-mr-ur.tzf.gz` in a folder and name it in `TINYASR_MODELS`:
+Set up [the code repository](https://github.com/ianuragbhatt/tiny_asr/blob/main/laptop/README.md) first. Then download one model and name its folder in `TINYASR_MODELS`:
 
 ```sh
-TINYASR_MODELS=FOLDER uv run stt file talk.mp3 -l hi
+hf download ianuragbhatt/tiny-asr-hindi-english 007-first-trial-c/hi-mr-ur.tzf.gz --local-dir models
+TINYASR_MODELS=$PWD/models/007-first-trial-c uv run stt file talk.mp3 -l hi
 ```
 
-Run it from the code repository. See [the laptop page](https://github.com/ianuragbhatt/tiny_asr/blob/main/laptop/README.md).
+`c` is in the example because it loses the least on read Hindi of the three. That is not a recommendation.
 
 ## Licence
 
-Our models here use [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), because one planned training set has a share-alike licence. The base model TinyASR uses [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0), and so does our code. Data sets keep their own licences.
+Our models here use [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), because one training set has a share-alike licence. The base model TinyASR uses [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0), and so does our code. Data sets keep their own licences.

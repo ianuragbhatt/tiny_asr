@@ -1,6 +1,6 @@
 # 007. First trial runs
 
-Date: 2026-12-31. Status: running. Runs `a` and `b` fail the rule.
+Date: 2026-12-31. Status: done. No run passes the rule.
 
 ## Question
 
@@ -87,32 +87,35 @@ The average of the first four sets is 17.5% forgiving and 22.0% exact. Marks: F1
 
 ## Result
 
-**Runs `a` and `b` are not better than the published model** (`heldout.py judge RUN-8bit`). Both pass every item of the rule except item 3: FLEURS may rise by 1.0 point at most. The limit stays as committed. The full training does not start on `a` or `b`. Run `c` decides.
+**None of the three runs is better than the published model** (`heldout.py judge RUN-8bit`). Each passes every item of the rule except item 3: FLEURS may rise by 1.0 point at most. The full training does not start. Nothing is trained until the maintainer decides what follows.
+
+**Run `c` fails by about two words.** On FLEURS it makes 354 errors in 4,443 words, against 308 for the published model. That is +1.035 points (the screen shows `+1.0%`). `c` counts as failed: the limit was already raised once before the trials, and a second change after a result would make the rule worthless.
 
 Forgiving WER, and the change from the published model in points (95% interval):
 
-| Set | Clips | `a`, rate 0.0045 | `b`, rate 0.0015 |
+| Set | Clips | `a`, rate 0.0045 | `b`, rate 0.0015 | `c`, rate 0.0005 |
+|---|---|---|---|---|
+| MUCS | 1,050 to 1,051 | 12.6%, -3.0 (-4.6 to -1.5) | 12.1%, -3.5 (-5.2 to -2.0) | 12.2%, -3.2 (-4.9 to -1.7) |
+| IndicVoices | 959 | 14.5%, -1.6 (-3.0 to -0.6) | 13.2%, -2.9 (-4.0 to -1.9) | 13.7%, -2.4 (-3.2 to -1.6) |
+| SPRING-INX | 834 | 23.2%, -0.3 (-1.3 to +0.6) | 22.3%, -1.2 (-2.2 to -0.3) | 21.8%, -1.8 (-2.7 to -1.0) |
+| AMI | 1,153 | 14.8%, -4.4 (-6.2 to -2.8) | 13.6%, -5.6 (-7.1 to -4.1) | 13.5%, -5.7 (-7.3 to -4.1) |
+| FLEURS | 204 | 10.9%, +3.9 (+2.9 to +4.9) | 8.6%, +1.7 (+0.8 to +2.5) | 8.0%, +1.0 (+0.3 to +1.7) |
+| IndicVoices, joined | 198 | 14.7%, -3.3 (-4.9 to -1.8) | 13.6%, -4.4 (-6.1 to -2.9) | 14.0%, -4.0 (-5.6 to -2.5) |
+| Average of the first four | | -2.4 (-3.1 to -1.7) | -3.3 (-4.0 to -2.7) | -3.3 (-3.9 to -2.7) |
+
+| Other measure | `a` | `b` | `c` |
 |---|---|---|---|
-| MUCS | 1,051 | 12.6%, -3.0 (-4.6 to -1.5) | 12.1%, -3.5 (-5.2 to -2.0) |
-| IndicVoices | 959 | 14.5%, -1.6 (-3.0 to -0.6) | 13.2%, -2.9 (-4.0 to -1.9) |
-| SPRING-INX | 834 | 23.2%, -0.3 (-1.3 to +0.6) | 22.3%, -1.2 (-2.2 to -0.3) |
-| AMI | 1,153 | 14.8%, -4.4 (-6.2 to -2.8) | 13.6%, -5.6 (-7.1 to -4.1) |
-| FLEURS | 204 | 10.9%, +3.9 (+2.9 to +4.9) | 8.6%, +1.7 (+0.8 to +2.5) |
-| IndicVoices, joined | 198 | 14.7%, -3.3 (-4.9 to -1.8) | 13.6%, -4.4 (-6.1 to -2.9) |
-| Average of the first four | | -2.4 (-3.1 to -1.7) | -3.3 (-4.0 to -2.7) |
+| F1 of `.`, `,`, `?` | 0.97, 0.72, 0.74 | 0.97, 0.74, 0.73 | 0.97, 0.76, 0.70 |
+| Outputs with a digit, IndicVoices (published 91) | 25 | 38 | 50 |
+| Outputs with a digit, AMI (published 47) | 1 | 1 | 5 |
 
-| Other measure | `a` | `b` |
-|---|---|---|
-| F1 of `.`, `,`, `?` | 0.97, 0.72, 0.74 | 0.97, 0.74, 0.73 |
-| Outputs with a digit, IndicVoices (published 91) | 25 | 38 |
-| Outputs with a digit, AMI (published 47) | 1 | 1 |
-
-FLEURS got worse in every fine-tuned model judged so far: the 100-step test +0.8, `b` +1.7, `a` +3.9.
+FLEURS got worse in every fine-tuned model. A one-time count of the exact change in points: the average of `b` and the published model (w 0.5, below) +0.135, the 100-step test +0.833, `c` +1.035, `b` +1.688. `a` is +3.9.
 
 Validation loss, one check every 250 steps from step 0 (`work/exp/RUN/run.log`):
 
 - `a`: 0.1643, 0.1216, 0.1255, 0.1306, 0.1299, 0.1212.
 - `b`: 0.1645, 0.1201, 0.1196, 0.1167, 0.1167, 0.1092.
+- `c`: 0.1646, 0.1274, 0.1202, 0.1130, 0.1127, 0.1091.
 
 **Kinds of errors on FLEURS.** A one-time count with `bench/score.py`, forgiving, on the 204 clips (4,443 words):
 
@@ -149,8 +152,44 @@ So 74 of the 175 added errors are spelling signs.
 
 Both averaged models pass every item of the rule.
 
-**Limits.** Two shares were tried on the same held-out clips, so the numbers are a little too good. Neither model was measured on the benchmark sets.
+**Limits.** Two shares were tried on the same held-out clips, so the numbers are a little too good. Only w 0.5 was measured on the benchmark sets, see [below](#public-benchmarks).
+
+## Public benchmarks
+
+Measured once, after the trials. These scores were not used to choose. Word error rate in percent, forgiving / exact, all at 8 bits with the setting `hi` (`bench/public.py score` on `bench/data/runs/`, see [the benchmark page](../../bench/README.md)). Set `TINYASR_MODELS` to the folder of the model for each column.
+
+| Set | Published | `a` | `b` | `c` | Average of `b` and published (w 0.5) |
+|---|---|---|---|---|---|
+| MUCS, Hindi with English | 14.9 / 19.4 | 12.4 / 15.4 | 12.1 / 15.1 | 11.9 / 14.8 | 12.1 / 15.1 |
+| FLEURS Hindi | 7.5 / 12.2 | 10.8 / 19.7 | 9.1 / 17.6 | 8.5 / 16.5 | 7.8 / 14.2 |
+| Common Voice Hindi | 9.1 / 15.3 | 14.2 / 25.9 | 11.2 / 22.8 | 9.8 / 20.8 | 9.1 / 17.3 |
+| Kathbath Hindi | 7.1 / 12.6 | 10.1 / 19.2 | 8.2 / 17.1 | 7.5 / 16.2 | 7.0 / 14.2 |
+
+- Each trial is better on MUCS and worse on the three sets of read Hindi. A lower rate loses less.
+- The average keeps the MUCS gain and stays within 0.3 points on read Hindi (forgiving).
+- Exact WER is worse on read Hindi for every new model. A likely part of the cause, not measured: they write English words in Latin letters.
+- A one-time loose check found 87 MUCS benchmark clips with a text that is also in the training mix (stock phrases). Without them MUCS is 15.1 published, then 12.5, 12.3, 12.1 and 12.3. MUCS training and test clips are both Spoken Tutorial recordings, with no shared talk.
+- Not measured: `fleurs-en`, the setting `hi,en,ar`, a 4-bit export, Vaani and real meetings.
+
+## Retro
+
+**Expected and happened.** We expected a rate that beats the published model on every item. All three runs lower the average of MUCS, IndicVoices, SPRING-INX and AMI by 2.4 to 3.3 points. All three fail the FLEURS limit.
+
+**What went well.** The rule was committed before the first start.
+
+**What went wrong.** The FLEURS limit of the rule was changed after a test run made to prepare the trials. The sloppy spelling in the labels was seen only after run `a`. Logs of the preparation tests were deleted too early.
+
+**What cost time.** To prepare and punctuate the data (22:00 to 00:40). One label fault in MUCS and one in SPRING-INX, both found only by reading. Each trial took 61 to 63 minutes (`run.log`).
+
+**The next run changes.** Proposed, if the maintainer agrees: the labels of [experiment 008](008-label-spelling.md), and averaging as a planned step.
 
 ## Next step
 
-Run `c` started with rate 0.0005 on 2027-01-01 at 00:57, on the computer that ran `a`. The choice was made after the result of `a` and before the result of `b`. `a` failed the rule, so 0.009 was out. The other proposed rate was taken, so that the GPU did not wait. Judge `c`.
+Run `c` started with rate 0.0005 on 2027-01-01 at 00:57, on the computer that ran `a`. The choice was made after the result of `a` and before the result of `b`. `a` failed the rule, so 0.009 was out. The other proposed rate was taken, so that the GPU did not wait.
+
+No run passes, so the maintainer decides. Open questions:
+
+- Does a run with the repaired labels of [experiment 008](008-label-spelling.md) keep FLEURS within the limit? This is not tested.
+- Should averaging with the published weights be a planned step, with a rule that is fixed before the result? The test above was not planned.
+- Is the rule the right one for this goal? A change now would come after the results.
+- Or does the work stop with the published model?
