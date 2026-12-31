@@ -133,6 +133,8 @@ Trained models and checkpoints will go to [ianuragbhatt/tiny-asr-hindi-english](
 
 Not uploaded: `smoke`: it only proves the setup.
 
+The checkpoints of this run were deleted on 2026-12-31, before `checkpoint-200.pt` was exported. The log, the settings and the exported model from step 100 stay in `training/work/exp/`. `run.sh` makes such a run again.
+
 ## Retro
 
 **Expected and happened.** We expected setup, training, saving, export and a test in `stt`. All of these happened, on tiny data. The model did not clearly improve. A setup in an empty folder did not finish.
@@ -151,4 +153,4 @@ Not uploaded: `smoke`: it only proves the setup.
 
 ## Next step
 
-Choose the training speech and check its licences, step 3 of the [plan](../fine-tuning/plan.md). Still open: a setup in an empty folder, and an export of `checkpoint-200.pt`.
+Choose the training speech and check its licences, step 3 of the [plan](../fine-tuning/plan.md). Still open: a setup in an empty folder.
