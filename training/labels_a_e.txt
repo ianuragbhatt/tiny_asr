@@ -1,0 +1,421 @@
+# English words that Hindi transcripts write in Devanagari: the English word, then its Devanagari spellings.
+# "_" joins the parts of one entry. A word without spellings is one that annotators may write, such as "cheque".
+# The line "=" lists Hindi words that stay as they are.
+# Source: annotations of IndicVoices Hindi by AI4Bharat, CC BY 4.0, https://huggingface.co/datasets/ai4bharat/IndicVoices
+# (version c96f9088f138cf89d419da7e8e643e1f05c00a87). Changed: counted, checked by hand, computer words added.
+= पनीर आधार पापा मम्मी मम्मा पाकिस्तान चीन जापान अमेरिका लंदन दुबई सिंगापुर पेरिस फ्रांस इंग्लैंड श्रीलंका बिरयानी लीची अलमारी डोसा नान चौक चालान रिक्शा गिलास सोयाबीन राशन रासन भेज और है
+ac एसी
+access एक्सेस ऐक्सेस
+accident एक्सीडेंट
+account अकाउंट एकाउंट
+acid एसिड
+active एक्टिव
+activity एक्टिविटी
+actually एक्चुअली
+add ऐड
+address एड्रेस एड्रैस
+adjust एडजस्ट
+admission एडमिशन एडमीसन एडमिसन
+admit एडमिट
+advance एडवांस
+afternoon आफ्टरनून
+agency एजेंसी
+agent एजेंट
+air एयर
+airtel एयरटेल
+ajio अजियो
+album एल्बम
+align अलाइन
+all ऑल
+amazon अमेजन अमेजॉन
+ambulance एंबुलेंस
+amino एमिनो
+amount अमाउंट एमाउंट
+and एंड
+animate एनीमेट एनिमेट
+animation एनीमेशन
+app एप ऐप ऍप
+apple एप्पल
+application एप्लीकेशन एप्लिकेशन
+april अप्रैल
+area एरिया
+argument आर्ग्युमेंट आर्गुमेंट आर्ग्यूमेंट
+arguments आर्ग्यूमेंट्स आर्ग्युमेंट्स आर्गुमेंट्स
+arithmetic अरिथ्मेटिक
+army आर्मी
+arrange अरेंज
+arrangement अरेंजमेंट
+array अरै ऐरे
+arrays अरैज
+arrow एरो ऐरो
+arrows एर्रोस
+art आर्ट
+assign असाइन
+assignment असाइनमेंट
+asterisk ऐस्टरिक
+attributes ऐट्रिब्यूट्स एट्रीब्यूट्स
+august अगस्त
+auto ऑटो आटो
+available अवेलेबल अवलेबल
+axis एक्सिस
+baby बेबी
+back बैक
+background बैकग्राउंड
+backslash बैकस्लैश
+backup बैकअप
+badminton बैडमिंटन
+bag बैग बेग
+balance बैलेंस
+ball बॉल
+band बैंड
+bandwidth बैंडविड्थ
+bank बैंक बेंक
+banking बैंकिंग
+basic बेसिक
+basket
+batch बैच
+bathroom बाथरूम
+battery बैटरी
+batting बैटिंग
+bear बियर
+beauty ब्यूटी
+bed बेड
+begin बिगिन
+bench बेंच
+benefit बेनिफिट
+best बेस्ट
+better बेटर
+big बिग
+bike बाइक
+biking बाइकिंग
+bill बिल
+binary बाइनरी
+biometric बायोमेट्रिक
+biometrics बायोमेट्रिक्स
+birthday बड्डे
+biscuit बिस्किट
+black ब्लैक ब्लेक
+bleach ब्लीच
+block ब्लाक ब्लॉक
+blocks ब्लॉक्स
+blog ब्लॉग
+blood ब्लड
+blouse ब्लाउज
+blue ब्लू ब्ल्यू
+board बोर्ड
+body बॉडी
+bolero बोलेरो
+bollywood बॉलीवुड
+bond बॉंड बांड
+bonds बांड्स बॉन्ड्स
+bonus बोनस
+book बुक
+booking बुकिंग
+books बुक्स
+border बॉर्डर
+bottle बॉटल
+boundary बाउंड्री
+box बॉक्स
+boxes बॉक्सेस
+boy बॉय
+bracket ब्रैकेट ब्रेकेट
+brackets ब्रैकेट्स
+brake
+branch ब्रांच
+brand ब्रांड
+branded ब्रांडेड
+break ब्रेक
+bridge ब्रिज
+broadband ब्रॉडबैंड
+brochure ब्रोशर
+brown ब्राउन
+browse ब्राउज
+browser ब्राउजर
+brush ब्रश ब्रस
+budget बजट
+building बिल्डिंग
+bulb बल्ब बलब
+bullet बुलेट
+burger बर्गर
+business बिजनेस बिजनस
+busy बिजी
+butter बटर
+button बटन
+cab कैब
+cable केबल
+cake केक
+call कॉल
+calling कॉलिंग
+camera कैमरा
+camp कैंप
+campus कैंपस
+cancel कैंसिल
+canvas कैनवास
+capital कैपिटल
+caption कैप्शन
+capture कैप्चर
+car कार
+card कार्ड
+care केयर
+career करियर
+carrom कैरम
+cart कार्ट
+cases केसेस
+cash कैश कैस
+cd सीडी
+celebrate सेलिब्रेट
+celldesigner सेलडिज़ाइनर
+cement सीमेंट सिमेंट
+center सेंटर
+certificate सर्टिफिकेट
+chain चेन
+chair चेयर
+chance चांस
+change चेंज
+channel चैनल
+character कैरेक्टर
+charge चार्ज
+charger चार्जर
+charges चार्जेस चार्जेज
+charging चार्जिंग
+chart चार्ट
+charts चार्ट्स
+check चेक
+checkbox चेकबॉक्स चैकबॉक्स
+checking चेकिंग
+checkup चेकअप
+chef
+chemical केमिकल
+cheque
+chess चेस
+chicken चिकन
+china चाइना
+chocolate चॉकलेट
+choice चॉइस
+church चर्च
+cinema सिनेमा
+civil सिविल
+claim क्लेम
+class क्लास
+classes क्लासेस
+classical क्लासिकल
+clear क्लियर
+click क्लिक
+clinic क्लीनिक क्लिनिक
+close क्लोज
+club क्लब
+coach कोच
+coaching कोचिंग
+code कोड
+coding कोडिंग
+coefficient कोअफिशन्ट कोअफिशंट
+coffee कॉफी
+coil कॉइल
+cold कोल्ड
+college कॉलेज
+colon कोलन
+colony कॉलोनी
+color कलर
+colors कलर्स
+column कॉलम
+columns कॉलम्स
+comedy कॉमेडी
+comfortable कंफर्टेबल
+comma कॉमा
+command कमांड
+commands कमांड्स
+commas कॉमास
+comment कमेंट
+comments कमेंट्स
+commit कमिट
+company कंपनी
+comparison कंपेरिजन
+compilation कंपाइलेशन
+compile कंपाइल
+complaint कंप्लेंट
+complete कंप्लीट
+complex कॉम्प्लेक्स
+computer कंप्यूटर कंप्युटर
+concession कन्सेशन
+condition कंडीशन कंडिशन
+conditional कंडिशनल कंडीशनल
+conditions कंडीशंस
+configuration कॉंफिगरेशन
+configure कंफिगर कॉंफिगर
+confirm कंफर्म
+conformation कांफॉर्मेशन
+connect कनेक्ट
+connection कनेक्शन
+console कंसोल
+constraints कंस्ट्रेंट्स
+construct कन्स्ट्रक्ट
+content कंटेंट
+contents कंटेंट्स
+context कॉंटैक्स्ट
+continue कंटिन्यू
+continuous कंटीन्यूअस
+control कंट्रोल
+conversion कन्वर्जन
+cooker कुकर कूकर
+cookie कुकी
+cookies कुकीज
+cooking कुकिंग
+cooler कूलर
+copy कॉपी कापी कांपी
+copy_paste कॉपीपेस्ट
+corona कोरोना
+corporation कॉर्पोरेशन
+cost कॉस्ट
+costly कॉस्टली
+cotton कॉटन
+count काउंट
+counter काउंटर
+country कंट्री
+course कोर्स
+court कोर्ट
+cover कवर
+coverage कवरेज
+covid कोविड
+cowin कोविन
+cream क्रीम
+credit क्रेडिट
+cricket क्रिकेट किरकेट किर्केट
+crime क्राइम
+croma क्रोमा
+cube क्यूब
+culture कल्चर
+curly कर्ली
+current करंट करेंट
+cursor कर्सर
+curve कर्व
+customer कस्टमर कश्टमर
+cutter कटर
+cutting कटिंग
+cycle साइकिल साइकल सइकिल
+cylinder सिलेंडर सिलिंडर
+daily डेली
+dairy डेयरी डेरी
+dance डांस डान्स
+dash डैश
+data डेटा डाटा
+database डेटाबेस
+databases डेटाबेसेस
+datatype डेटाटाइप
+date डेट
+day डे
+death डेथ
+december दिसंबर
+decide डिसाइड
+decorate डेकोरेट
+decoration डेकोरेशन
+default डिफॉल्ट
+defined डिफाइंड
+degree डिग्री
+delete डिलीट
+deliver डिलीवर
+delivery डिलीवरी डिलेवरी डिलिवरी
+demand डिमांड
+demo डेमो
+dengue डेंगू
+depend डिपेंड
+dereference डीरेफरेंस
+derived डिराइव्ड
+deselect डीसेलेक्ट
+design डिजाइन डिजाईन
+designer डिजाइनर
+desktop डेस्कटॉप
+detail डीटेल डिटेल
+details डिटेल्स
+development डेवलपमेंट
+device डिवाइस
+devices
+diagram डायग्राम
+dialog डायलॉग
+diamond डायमंड डाइमंड
+diesel डीजल
+digilocker डिजिलॉकर
+digital डिजिटल
+digitize डिजिटाइज
+dimensional डाइमेंशनल
+dining डाइनिंग
+dinner डिनर
+direct डायरेक्ट
+directory डाइरेक्टरी डिरेक्टरी डायरेक्टरी
+discount डिस्काउंट
+discrete डिस्क्रीट
+discuss डिस्कस
+dish डिश
+display डिस्प्ले
+distribution डिस्ट्रीब्यूशन
+district डिस्ट्रिक डिस्ट्रिक्ट डिस्टिक
+disturb डिस्टर्ब
+divide डिवाइड
+doctor डॉक्टर डाक्टर
+doctors डॉक्टर्स
+document डॉक्यूमेंट डॉक्युमेंट डाकुमेंट
+documents डॉक्युमेंट्स
+dollar डॉलर
+done डन
+dot डॉट डोट
+dots डॉट्स
+double डबल
+double_click डबलक्लिक
+down डाउन
+download डाउनलोड डाउनलोड़
+drag ड्रैग
+drawing ड्राइंग ड्राॅइंग ड्रॉइंग
+dress ड्रेस
+drink ड्रिंक
+drive ड्राइव
+driver ड्राइवर ड्राईवर
+driving ड्राइविंग
+drone ड्रोन
+drop ड्राप ड्रॉप
+dropdown ड्रॉपडाउन ड्रापडाउन
+duplicate डुप्लिकेट डुब्लिकेट
+duty ड्यूटी
+echo एको
+edit एडिट
+edition एडिशन
+editor एडिटर
+education एजुकेशन
+effect इफेक्ट
+electric इलेक्ट्रिक
+electronic इलेक्ट्रॉनिक
+element एलिमेंट एलीमेंट
+elements एलिमेंट्स एलीमेंट्स
+email ईमेल
+emergency इमरजेंसी इमरजेन्सी
+enable इनेबल
+encrypt एंक्रिप्ट
+encrypted एंक्रिप्टेड
+end
+energy एनर्जी
+engine इंजन
+engineer इंजीनियर
+engineering इंजीनियरिंग
+english इंग्लिश इंग्लिस
+enjoy इंजॉय एंजॉय
+enter एंटर
+entry एंट्री
+environment एन्वाइरन्मन्ट
+equal इक्वल
+equals इक्वल्स
+equation इक्वेशन
+equations इक्वेशन्स
+eraser इरेज़र
+error एरर
+errors एरर्स
+exam एग्जाम इग्जाम इक्जाम
+exclamation एक्सक्लेमेशन
+execute एक्जीक्यूट एक्सिक्यूट
+execution एक्जीक्यूशन
+exercise एक्सरसाइज
+experience एक्सपीरिएन्स
+expiry एक्सपाइरी
+export एक्सपोर्ट
+express एक्सप्रेस
+expression एक्सप्रेशन
+extension एक्सटेंशन
+extra एक्स्ट्रा
+extract एक्स्ट्रैक्ट एक्सट्रैक्ट

@@ -8,8 +8,8 @@ The order of work. Steps and design points are proposals unless this page says t
 |---|---|---|---|
 | 1 | Finish the training setup | A short run trains, saves and exports | Done ([005](../experiments/005-training-setup.md)). A setup in an empty folder is not proven |
 | 2 | Docs and experiment log | A new developer can follow them | Done |
-| 3 | Choose training speech and check licences | Each set has a licence that allows publishing | Not started |
-| 4 | Prepare the speech | No test clip is in it | Not started |
+| 3 | Choose training speech and check licences | Each set has a licence that allows publishing | In progress: sets chosen, SPRING-INX still downloading ([data.md](data.md)) |
+| 4 | Prepare the speech | No test clip is in it | In progress: MUCS, AMI and IndicVoices prepared ([data.md](data.md#prepared-clips)) |
 | 5 | Small trials, one per DGX Spark | One setting beats the baselines | Not started |
 | 6 | Full training | Starts after approval | Not started |
 | 7 | Final public and private tests, then publish | The model passes the marks below | Not started |
@@ -18,14 +18,19 @@ The order of work. Steps and design points are proposals unless this page says t
 
 - Publish the model and measure it on official public benchmarks.
 - The project is completely open source.
-- The licence is [Apache 2.0](../../LICENSE) (decided 2026-12-31). Data sets keep their own licences.
+- The code is [Apache 2.0](../../LICENSE). Data sets keep their own licences. Decided on 2026-12-31:
+  - MUCS training data may be used, so published models use [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+  - The first mix is SPRING-INX Hindi, IndicVoices Hindi, MUCS and the headset part of AMI. Vaani is kept for later. The shares of the mix are not decided.
+  - Training labels always write English words in Latin letters.
+  - The fine-tuned model must keep writing punctuation.
+  - The terms of IndicVoices, Vaani-transcription-part and Vaani-Benchmark-V1.0 are accepted.
 - A private check with a few real meetings, recorded with everyone's agreement. These recordings are never used for training and never published.
 
 ## Design (proposed, not confirmed)
 
 - Train only the Hindi package (`hi-mr-ur`), mostly on Hindi and mixed speech with a small share of English, all under the code `hi`.
 - Keep the English package and language detection. Drop the English package only if the new model is as good on English.
-- Write Hindi in Devanagari and English words in Latin letters.
+- Write Hindi in Devanagari.
 - Arabic keeps its own model and is not part of this work.
 
 Rejected: the `en-es-it-pt` package with all text in Latin letters. It loses Hindi script.
@@ -56,15 +61,12 @@ At about 2.3 s for each step ([experiment 005](../experiments/005-training-setup
 
 - The Hindi start weights are rebuilt from a 4-bit model, and we quantize again.
 - We found no open meeting data in mixed Hindi and English.
-- Training labels may not agree on the script of English words.
-- Share-alike licences may reach the trained model.
+- The label rule removes punctuation, and the model must keep it. A way to add it to the labels is in a small test, and the first trial run waits for it. The published model writes it in 96% to 100% of its Hindi benchmark outputs (field `output` of `bench/data/runs/*.hi.jsonl`, `fleurs-en` not counted). We expect, but have not proven, that training on these labels removes it from the output.
+- The word lists for English words can change a word wrongly, and some English words stay in Devanagari.
 - We do not know if TinyASR's own training data contains the MUCS tutorials.
 - With detection, a mixed sentence may go to the English model, which does badly on it (71.7% WER on `mucs`).
 
 ## Open decisions
 
 1. Train the Hindi package only, and keep the English one?
-2. English words in Latin letters, or either script?
-3. Arabic unchanged?
-4. May MUCS training data be used, given the share-alike question?
-5. Accept the terms of the gated datasets (IndicVoices, Vaani)?
+2. Arabic unchanged?

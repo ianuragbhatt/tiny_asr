@@ -1,12 +1,14 @@
 # Training data
 
-No set is chosen and no training data is prepared. This page lists candidates and rules.
+The sets of the first mix are chosen. On 2026-12-31, three of the four are downloaded and prepared. SPRING-INX is still downloading and is not prepared. No training run has used the clips.
 
 ## Rules
 
 - **No test clip in training data.** Drop any training clip whose text appears in a [benchmark set](../../bench/README.md). Match on speaker too, where speaker IDs can be compared.
 - Judge a model on audio from another source than its training data.
 - Check the licence of each set before use. A published model needs data that allows it.
+- Write English words in Latin letters in every training label.
+- From MUCS, drop every training clip whose text is equal to the text of a clip in the `mucs` blind test, see [below](#mucs-shares-text-with-the-blind-test).
 - Keep recordings and large files out of Git.
 - Never train on the private meeting recordings.
 
@@ -14,30 +16,104 @@ No set is chosen and no training data is prepared. This page lists candidates an
 
 The official `prepare_cuts.py` reads JSON lines with `audio` and `text`, and optionally `id`, `start` and `duration`. Audio is 16 kHz mono. A clip is 0.5 to 30 seconds by default. A data mix needs at least two files. Commands are in [training/README.md](../../training/README.md#use-your-own-data).
 
+## Chosen sets
+
+| Set | Part | Licence |
+|---|---|---|
+| SPRING-INX Hindi | R1 and R2 | CC BY 4.0 |
+| IndicVoices | `hindi/` | CC BY 4.0 |
+| MUCS | all files in `data/` | CC BY-SA 4.0 |
+| AMI | `ihm/` train and validation, not test | CC BY 4.0 |
+
+Vaani is kept for later. The shares of the mix are not decided.
+
+Get them from the main folder. Versions and sizes are in [fetch_data.py](../../training/fetch_data.py). The files go to `training/work/data/`, which Git ignores.
+
+```sh
+uv run python training/fetch_data.py
+```
+
 ## Candidates
 
-Gate and licence are from the Hugging Face API, read on 2026-12-31. "Gated" means that you accept terms before download. Audio quality was not checked.
+All facts were read on 2026-12-31. "Gated" means that you accept terms before download. The terms of IndicVoices and of the two Vaani sets are accepted. Hours and sizes come from the publisher or the file list.
 
-| Set | Gated | Licence | Note |
-|---|---|---|---|
-| [ai4bharat/IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices) | yes | CC BY 4.0 | Indian speech, mostly spontaneous. English words are in Devanagari in the sample that we read |
-| [dianavdavidson/MUCS-Hinglish](https://huggingface.co/datasets/dianavdavidson/MUCS-Hinglish) | no | CC BY 4.0 stated, but see the [MUCS conflict](../../bench/README.md#sets) | Tutorials. Close to the `mucs` test set |
-| [ai4bharat/Kathbath](https://huggingface.co/datasets/ai4bharat/Kathbath) | yes | CC BY 4.0 | |
-| [ai4bharat/Lahaja](https://huggingface.co/datasets/ai4bharat/Lahaja) | yes | MIT | Test split |
-| [ai4bharat/Svarah](https://huggingface.co/datasets/ai4bharat/Svarah) | yes | none listed | |
-| [ai4bharat/IndicCMix](https://huggingface.co/datasets/ai4bharat/IndicCMix) | yes | MIT | Another author left it out: its audio is synthetic English |
-| [ARTPARK-IISc/Vaani](https://huggingface.co/datasets/ARTPARK-IISc/Vaani) | yes | CC BY 4.0 | The training set. The benchmark is another dataset, [Vaani-Benchmark-V1.0](https://huggingface.co/datasets/ARTPARK-IISc/Vaani-Benchmark-V1.0). Never train on the benchmark, and check for shared clips |
-| [google/fleurs](https://huggingface.co/datasets/google/fleurs) train | no | CC BY 4.0 | Small. Read speech |
-| [edinburghcstr/ami](https://huggingface.co/datasets/edinburghcstr/ami) | no | CC BY 4.0 | English meetings, about 100 hours |
+| Set | Hindi or useful speech | Download | Gated | Licence |
+|---|---|---|---|---|
+| [SPRING-INX](https://asr.iitm.ac.in/dataset) Hindi (IIT Madras) | 509.6 h | 26.8 GB (R1), 13.8 GB (R2) | no | CC BY 4.0 |
+| [ai4bharat/IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices) | 445,160 training clips, hours not found | 49.8 GB | yes | CC BY 4.0 |
+| [ARTPARK-IISc/Vaani-transcription-part](https://huggingface.co/datasets/ARTPARK-IISc/Vaani-transcription-part) | 1,003.78 h transcribed | 114.9 GB | yes | CC BY 4.0 |
+| [dianavdavidson/MUCS-Hinglish](https://huggingface.co/datasets/dianavdavidson/MUCS-Hinglish) | 89.86 h, 52,825 clips | 10 GB | no | CC BY-SA 4.0 ([OpenSLR 104](https://www.openslr.org/104/)), the copy states CC BY 4.0 |
+| [edinburghcstr/ami](https://huggingface.co/datasets/edinburghcstr/ami) headset part `ihm/` | 108,502 training clips, English meetings | 15.2 GB | no | CC BY 4.0 |
+| [ai4bharat/Kathbath](https://huggingface.co/datasets/ai4bharat/Kathbath) | not compared | not compared | yes | CC BY 4.0 (the card also puts CC0 on the packaging) |
+| [ai4bharat/Lahaja](https://huggingface.co/datasets/ai4bharat/Lahaja) | test split | not compared | yes | MIT |
+| [ai4bharat/Svarah](https://huggingface.co/datasets/ai4bharat/Svarah) | not compared | not compared | yes | none listed |
+| [ai4bharat/IndicCMix](https://huggingface.co/datasets/ai4bharat/IndicCMix) | not compared | not compared | yes | MIT |
+| [google/fleurs](https://huggingface.co/datasets/google/fleurs) train | small, read speech | not compared | no | CC BY 4.0 |
+
+Notes:
+
+- **SPRING-INX.** Monologues and conversations. The [paper](https://arxiv.org/abs/2310.14654) set a guideline that about 10% of the conversation speech is mixed with English, and says that 8 kHz audio was raised to 16 kHz. Three sample recordings are 16 kHz mono, one is a talk of two people. The transcripts were not seen. The [Tamil recipe](community.md#tamil-with-english) dropped about 25,000 broken clips.
+- **IndicVoices.** Over all languages: 76% extempore, 15% conversation, 8% read (its card). The column `text` has English words in Devanagari. The column `unsanitized_normalized` also gives the English word in brackets.
+- **Vaani.** Use the transcription part, not the main set. The benchmark is another dataset, [Vaani-Benchmark-V1.0](https://huggingface.co/datasets/ARTPARK-IISc/Vaani-Benchmark-V1.0). Never train on it, and check for shared clips.
+- **MUCS.** Tutorials, close to the `mucs` test set.
+- **Kathbath.** Its test set is one of our benchmarks.
+- **IndicCMix.** Another author left it out: its audio is synthetic English.
 
 Also seen:
 
 - [hindi-duplex-conversations-3k-hours](https://huggingface.co/datasets/latentvoice/hindi-duplex-conversations-3k-hours): two-speaker conversations, fully synthetic.
 - [DISPLACE](https://arxiv.org/abs/2303.00830): far-field Indian code-mixed speech. We found no access terms.
-- Ruled out: [HiACC](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12329218/) (non-commercial), and ungated copies of gated sets that state no licence.
+- Ruled out: [sonexis-ai/hinglish-code-switched-conversations-v1](https://huggingface.co/datasets/sonexis-ai/hinglish-code-switched-conversations-v1) (CC BY-NC 4.0; our code and models allow commercial use), [HiACC](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12329218/) (non-commercial), and ungated copies of gated sets that state no licence.
 
 We searched for an open Hindi and English meeting corpus and found none. That does not show that none exists.
 
-## Open problem: labels
+## Prepared clips
 
-English words can be in Latin letters or in Devanagari. MUCS uses mostly Latin, but not always. IndicVoices used Devanagari in the sample. The labels need one rule before training. The proposal is Latin letters, with a hand check of relabelled samples.
+[prepare_data.py](../../training/prepare_data.py) holds the rules: no benchmark text, no speaker or recording in both parts, the label rule, 0.5 to 30 seconds, no silent audio. It writes `train.jsonl`, `dev.jsonl` and 16 kHz mono WAV files to `training/work/prepared/SET/`.
+
+| Set | Train clips | Train hours | Dev clips | Dev hours | Hours before |
+|---|---|---|---|---|---|
+| MUCS | 45,899 | 83.26 | 2,814 | 4.92 | 97.57 |
+| AMI | 85,969 | 75.45 | 10,708 | 8.73 | 77.89 |
+| IndicVoices | 386,806 | 737.99 | 1,153 | 1.96 | 819.36 |
+
+The last column counts all clips that went in. Clips and hours out were counted from the `jsonl` files. The last column and the drops below are from the run of the script.
+
+Main drops in the training parts, in clips:
+
+| Set | Benchmark text | Label rule | Under 0.5 s | Speaker or recording of the dev part |
+|---|---|---|---|---|
+| MUCS | 2,098 | 4,750 | 0 | 0 |
+| AMI | 18 | 2 | 21,968 | 538 |
+| IndicVoices | 2,051 | 16,960 | 17,616 | 21,671 |
+
+Known limits:
+
+- A MUCS narrator can be in train, dev and the blind test, because the ids name tutorials and not people.
+- The IndicVoices dev part takes one in five speakers of its `valid` files, because 512 of 514 of them also train.
+- No clip was listened to.
+- The labels have no punctuation yet.
+- The Vaani benchmark is not downloaded, so its texts are not filtered. Do that before Vaani is scored or trained on.
+
+## MUCS shares text with the blind test
+
+185 of the 4,026 blind test clips (4.6%) have a text that is also in the MUCS training clips. 125 of them have six words or more. The texts were compared after `words()` of [bench/score.py](../../bench/score.py). Speakers were not compared. The script drops 2,098 training clips for benchmark text, because it also compares the text after the label rule.
+
+## Share-alike
+
+[Creative Commons](https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/) says that a publicly shared model that follows the share-alike condition uses the same licence as the original works. They call their reading of this condition cautious. Whether the law requires it is not settled. It matters for MUCS. So our published models use CC BY-SA 4.0 (decided on 2026-12-31, see the [plan](plan.md#decided)). The code stays Apache 2.0.
+
+## Labels
+
+English words can be in Latin letters or in Devanagari. In the MUCS training text, 25.3% of the words are in Latin letters, and 84.1% of the clips use both scripts. The rule is Latin letters (decided on 2026-12-31).
+
+[labels.py](../../training/labels.py) applies it.
+
+- Hindi words are in Devanagari, English words in lowercase Latin letters.
+- It removes punctuation. The model must keep writing it (decided on 2026-12-31). Method in a small test, not proven: the published model transcribes the training clips, and only its punctuation is copied into the labels.
+- A clip whose text cannot be trusted is dropped. On 2026-12-31 this was 8.99% of the 52,825 MUCS training clips and 4.00% of the 445,160 IndicVoices training clips (`to_label()` run on each transcript).
+- Known limit: some English words stay in Devanagari.
+- SPRING-INX text is not seen yet. Check 100 changed words of it before use.
+- For IndicVoices it reads `unsanitized_normalized`, such as `टाइम [time]`. For all sets it also uses the word lists `training/labels_*.txt`.
+
+The training text has almost no sentence marks. In the first row group of one training file of each set, the count of clips with any of `. , ? ! । ; :` was 0.0% for IndicVoices, 2.0% for MUCS (colons and semicolons) and 3.0% for AMI.

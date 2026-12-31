@@ -72,9 +72,26 @@ uv run python training/checks/compare_export.py training/work/exp/published/hi-m
 TINYASR_MODELS=training/work/exp/smoke uv run python training/checks/smoke_wer.py             # error rate on the smoke clips
 ```
 
+## Get the training speech
+
+Run this from the main folder. It downloads about 115 GB to `training/work/data/`, and it is safe to stop and run again.
+
+```sh
+uv run hf auth login                        # once, after you accept the terms of IndicVoices on its page
+uv run python training/fetch_data.py        # or one set: spring, indicvoices, mucs, ami
+```
+
+The sets and their licences are in [the data page](../docs/fine-tuning/data.md#chosen-sets). Then prepare the clips. The command takes every set that is downloaded whole, or the sets that you name. It needs the benchmark sets of [bench/](../bench/README.md).
+
+```sh
+uv run --no-sync python training/prepare_data.py            # or name a set: mucs, ami, indicvoices
+```
+
+The result goes to `training/work/prepared/SET/`, see [the data page](../docs/fine-tuning/data.md#prepared-clips). SPRING-INX cannot be prepared yet.
+
 ## Use your own data
 
-1. Write one JSON line for each clip: `{"audio": "clip.wav", "text": "..."}`. Audio is 16 kHz mono, 0.5 to 30 seconds. A relative path starts at the folder of the JSON file.
+1. Write one JSON line for each clip: `{"audio": "clip.wav", "text": "..."}`. Write English words in Latin letters. Audio is 16 kHz mono, 0.5 to 30 seconds. A relative path starts at the folder of the JSON file.
 2. Make the cuts with `prepare_cuts.py --input FILE.jsonl --lang hi --out-cuts FILE.jsonl.gz`, as above.
 3. Write a mix file with at least two cut files and their shares: `{"/path/a.jsonl.gz": 0.5, "/path/b.jsonl.gz": 0.5}`.
 
@@ -88,6 +105,9 @@ Keep the files under `training/work/`, so that the container can see them. Read 
 | `container.sh` | Runs a command inside the image |
 | `run.sh` | Starts a training run |
 | `recipe.json` | Trainer settings for the Hindi model |
+| `fetch_data.py` | Downloads the training speech at fixed versions |
+| `labels.py`, `labels_*.txt` | The writing rule for training labels, and its word lists |
+| `prepare_data.py` | Turns the downloaded sets into training clips |
 | `smoke_data.py` | Makes the tiny test data from FLEURS |
 | `hub.json` | The Hugging Face repository and the folder of the runs |
 | `export.py` | Turns a checkpoint into a model file for the engine |

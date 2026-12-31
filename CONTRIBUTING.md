@@ -24,7 +24,7 @@ The tests with speech in `laptop/tests/test_stt.py` use the macOS `say` command.
 |---|---|
 | Training script, patch or check | `training/`, with its row in `training/README.md` |
 | Benchmark or scorer | `bench/`, with its section in `bench/README.md` |
-| Test of a scorer | `tests/` |
+| Test of a scorer or of data preparation | `tests/` |
 | Experiment or training run | `docs/experiments/NNN-name.md` |
 | Fine-tuning plan and decisions | `docs/fine-tuning/plan.md` |
 | Lesson that matters for the fine-tune | `docs/learnings.md` |
@@ -58,4 +58,4 @@ Copy the template in [docs/experiments/README.md](docs/experiments/README.md) an
 
 ## Licence
 
-This project uses the [Apache License 2.0](LICENSE). Your contributions come under the same licence. Data sets keep their own licences: see [the licence section](README.md#licence).
+The code uses the [Apache License 2.0](LICENSE). Your contributions come under the same licence. Published models use [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Data sets keep their own licences: see [the licence section](README.md#licence).

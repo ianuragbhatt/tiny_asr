@@ -1,0 +1,414 @@
+# English words that Hindi transcripts write in Devanagari: the English word, then its Devanagari spellings.
+# "_" joins the parts of one entry. A word without spellings is one that annotators may write, such as "cheque".
+# The line "=" lists Hindi words that stay as they are.
+# Source: annotations of IndicVoices Hindi by AI4Bharat, CC BY 4.0, https://huggingface.co/datasets/ai4bharat/IndicVoices
+# (version c96f9088f138cf89d419da7e8e643e1f05c00a87). Changed: counted, checked by hand, computer words added.
+quality क्वालिटी क्वालटी क्वाल्टी क्वालेटी क्वॉलिटी
+quantity क्वांटिटी
+query क्वेरी
+question क्वेशन
+quintal कुंटल क्विंटल
+quotes कोट्स क्वोट्स
+race रेस
+rack रैक
+radio रेडियो
+raid
+railway रेलवे
+ram रैम
+range रेंज
+rate रेट
+rating रेटिंग
+reading रीडिंग
+ready रेडी
+readymade रेडीमेड
+reason रीजन
+receive रिसीव
+recharge रिचार्ज
+recipe रेसिपी
+record रिकॉर्ड रिकार्ड
+records रिकार्डस
+red रेड
+redirect रिडाइरेक्ट
+redirection रिडाइरेक्शन
+reels रील्स
+reference रेफरेंस रेफरेन्स
+refresh रिफ्रेश
+refund रिफंड
+register रजिस्टर
+registration रजिस्ट्रेशन रजिस्ट्रैशन
+regular रेगुलर
+regulator रेगुलेटर
+related रिलेटेड
+relational रिलेशनल
+relative रिलेटिव
+reliance रिलायंस रिलायन्स
+remote रिमोट
+render रेंडर
+rent रेंट
+repair रिपेयर
+repeat रिपीट
+report रिपोर्ट
+reporting रिपोर्टिंग
+repository रिपॉजिटरी रेपॉजिटरी रेपॉसिटरी
+request रिक्वेस्ट
+resend रिसेंड
+reserve रिजर्व
+residue रेसीड्यू रेज़िडियु
+residues रेसीड्यूज
+resize रीसाइज
+resolution रेज़ोल्यूशन
+response रेस्पॉन्स
+restaurant रेस्टोरेंट रेश्टोरेंट रेस्टुरेंट
+result रिजल्ट
+return रिटर्न रिटन
+reverse रिवर्स
+revision रिवीजन
+ribbons रिबंस
+right राईट राइट
+right_click राइटक्लिक
+ring रिंग
+risk रिस्क
+rm आरएम
+road रोड
+room रूम
+rotate रोटेट
+rotation रोटेशन
+route रूट
+rows रोव्स
+royal रॉयल
+rule रूल
+run रन
+running रनिंग
+runtime रनटाइम
+rupees रुपीज
+safe सेफ
+safety सेफ्टी
+salary सैलरी
+sales सेल्स
+sample सेंपल सैंपल
+samsung सैमसंग समसंग
+sandwich सैंडविच
+sauce सॉस
+scalar स्केलर
+scale स्केल
+scan स्कैन इस्कैन
+scheme स्कीम इस्कीम
+scholarship इस्कॉलरसिप इस्कॉलरशिप
+school स्कूल इस्कूल
+science साइंस
+scilab साइलैब साईलैब
+scope स्कोप
+screen स्क्रीन
+script स्क्रिप्ट
+scroll स्क्रोल
+search सर्च
+season सीजन
+seat सीट
+seater सीटर
+second सेकेंड सेकंड
+seconds सेकंड्स
+section सेक्शन
+sections सेक्शन्स
+sector सेक्टर
+select सलेक्ट सेलेक्ट
+selfie सेल्फी
+selling सेलिंग
+semicolon सेमीकोलन सेमीकॉलन
+send सेंड
+sensor सेंसर
+september सितंबर
+serial सीरियल
+server सर्वर
+service सर्विस
+services सर्विसेज
+servicing सर्विसिंग
+session सेशन
+sessions सेशन्स
+set सेट
+setting सेटिंग
+settings सेटिंग्स
+setup सेटअप
+seven सेवेन
+sh एसएच
+shades शेड्स
+shape शेप
+share शेयर सेयर
+sharp शार्प
+shebang शीबैंग
+sheet शीट
+sheets शीट्स
+shift शिफ्ट
+shirt शर्ट
+shoes शूज
+shoot
+shooting शूटिंग
+shop शॉप
+shopclues शॉपक्लूज
+shopping शॉपिंग
+shortcut शॉर्टकट
+shorts शॉर्ट्स
+shot शॉट
+show शो
+showroom शोरूम सोरूम
+side साइड
+sign साइन
+signal सिग्नल
+signals सिग्नल्स
+sim सिम
+simple सिंपल
+simulation सिम्युलेशन
+singer सिंगर
+single सिंगल
+sir सर
+site साइट
+six सिक्स
+sixty सिक्स्टी
+size साइज
+sketch स्केच
+skill
+slash स्लैश
+slide स्लाइड
+slides स्लाइड्स
+slow स्लो
+smart स्मार्ट
+smartphone स्मार्टफोन
+snapdeal स्नैपडील
+social सोशल सोसल
+sofa सोफा
+software सॉफ्टवेयर
+softwares सॉफ्टवेयर्स
+solution सॉल्यूशन
+solver सॉल्वर
+something समथिंग
+song सॉंग
+sorry सॉरी
+sound साउंड
+source सोर्स
+south साउथ
+space स्पेस
+spaces स्पेसेस
+special स्पेशल
+species स्पीशीज़
+speed स्पीड
+spoken स्पोकन
+sport स्पोर्ट
+sports स्पोर्ट्स
+spray स्प्रे
+square स्क्वेर स्क्वायर
+stadium स्टेडियम
+staff स्टाफ इस्टाफ
+stage स्टेज
+stand स्टैंड इस्टैंड
+star स्टार इस्टार
+start स्टार्ट इस्टार्ट
+starting इस्टार्टिंग
+state स्टेट इस्टेट
+statement स्टेटमेंट
+statements स्टेटमेंट्स
+states
+station स्टेशन इस्टेसन इस्टेशन
+status स्टेटस
+steel इस्टील
+stem स्टेम
+step स्टेप
+steps स्टेप्स
+stereo स्टीरियो
+stipend स्टाइपेंड
+stock स्टॉक
+store स्टोर इस्टोर
+street स्ट्रीट
+string स्ट्रिंग
+structure स्ट्रक्चर
+student स्टूडेंट
+style स्टाइल इश्टाइल
+styles स्टाइल्स
+styling स्टाइलिंग
+subfield सबफिल्ड
+subject सब्जेक्ट
+submenu सबमेन्यू सबमैन्यू सबमेनू
+submersible समरसेबुल
+submit सब्मिट सबमिट
+subroutine सबरूटीन
+subshell सबशेल
+substring सबस्ट्रिंग
+subtract सब्ट्रैक्ट
+subtraction सब्ट्रैक्शन
+sugar शुगर
+suggest सजेस्ट
+suit सूट
+sunday संडे
+super सुपर
+supply सप्लाई
+support सपोर्ट
+surface सर्फेस
+surname सरनेम
+sweater स्वेटर
+swimming स्विमिंग
+switch स्विच
+syllabus सिलेबस
+symbol सिंबल
+syntax सिंटेक्स सिंटैक्स
+system सिस्टम
+systems सिस्टम्स
+tab टैब टेब
+table टेबल टेबुल
+tables टेबल्स
+tablet टैबलेट
+tabs टैब्स
+tabular टैब्यूलर
+tag टैग
+tags टैग्स
+talk टॉक
+talkies टॉकीज
+tasty टेस्टी
+tax टैक्स
+teacher टीचर
+teachers टीचर्स
+team टीम
+technology टेक्नोलॉजी टेक्नोलोजी टेक्नोलाॅजी
+television टेलीविजन
+temperature टेंपरेचर टैम्परेचर
+temple टेंपल
+tempo टेंपू
+ten टेन
+tennis टेनिस
+tension टेंशन टेन्सन टेंसन टेन्शन
+tent टेंट
+tenth टेंथ
+terminal टर्मिनल
+text टेक्स्ट टैक्स्ट
+than दैन
+thank थैंक
+theater थिएटर
+third थर्ड
+thirty थर्टी
+thousand थाउजेंड
+three थ्री
+through थ्रू
+ticket टिकट टिकेट
+tiffin टिफिन
+tight टाइट
+tiles टाइल्स
+time टाइम टैम
+timing टाइमिंग
+tip टिप
+title टाइटल
+tokyo टोकियो
+toll टोल
+tool टूल
+toolbar टूलबार
+tools टूल्स
+top टॉप
+total टोटल
+touch टच
+tour टूर
+tourist टूरिस्ट
+tournament टूर्नामेंट
+track ट्रैक
+tracking ट्रैकिंग
+tractor ट्रैक्टर टैक्टर टलेक्टर ट्रेक्टर
+traffic ट्रैफिक
+train ट्रेन
+training ट्रेनिंग
+transfer ट्रांसफर
+transport ट्रांसपोर्ट
+transpose ट्रांसपोज
+travel ट्रैवल ट्रेवल
+treatment ट्रीटमेंट
+trekking
+trip ट्रिप
+triple ट्रिपल
+tripping ट्रिपिंग
+trophy ट्रॉफी
+truck ट्रक
+true ट्रू
+try ट्राई
+tube ट्यूब
+tutorial ट्यूटोरियल
+tutorials ट्यूटोरियल्स
+tux टक्स
+tv टीवी
+twelfth ट्वेल्थ
+twenty ट्वेंटी
+type टाइप
+typing टाइपिंग
+ubuntu उबंटु उबंटू ऊबंटु
+ultrasound अल्ट्रासाउंड
+uncheck अनचेक अनचैक
+uncle अंकल
+undamped अनडैम्प्ड
+under अंडर
+underscore अंडरस्कोर
+undo अंडू अनडू
+unique यूनिक
+university यूनिवर्सिटी
+unknown अननोन
+unset अनसेट
+update अपडेट
+upload अपलोड
+uploaded अपलोडेड
+uppercase अपरकेस
+urban अर्बन
+urea यूरिया
+urgent अर्जेंट
+use यूज
+user यूजर
+username यूजरनेम
+users यूजर्स
+value वेल्यू वैल्यू
+values वैल्यूज वेल्यूज वेल्यूस
+variable वेरिएबल वैरिएबल
+variables वेरिएबल्स वैरिएबल्स
+variety वेराइटी
+vector वेक्टर
+vectors वेक्टर्स
+veg वेज
+version वर्जन
+vertical वर्टिकल
+video वीडियो विडियो बीडियो
+view व्यू
+virus वायरस
+visit विजिट
+vivo वीवो विवो
+volleyball वॉलीबॉल
+voltage वोल्टेज
+vote वोट भोट
+voter वोटर
+wallet वॉलेट
+ward वार्ड
+washing वासिंग
+water वाटर
+watt
+wc डब्ल्यूसी
+web वेब
+webpage वेबपेज
+website वेबसाइट
+wedding वेडिंग
+welcome वेलकम
+welding वेल्डिंग
+western वेस्टर्न
+whatsapp वाट्सअप व्हाट्सएप
+wheeler व्हीलर
+white वाइट व्हाइट
+wholesale होलसेल
+wicket विकेट
+width विड्थ
+wife वाइफ
+window विंडो
+windows विंडोज
+wire वायर
+wiring वायरिंग वाइरिंग
+word वर्ड
+work वर्क
+worker वर्कर
+working वर्किंग
+workpiece वर्कपीस
+world वर्ल्ड
+writer राइटर
+writing राइटिंग
+yes यस येस
+youtube यूट्यूब यूटूब
+zero जीरो
+zeros जीरोज
+zomato जोमेटो
+zoom जूम

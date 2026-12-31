@@ -9,7 +9,7 @@ The goal is fewer errors on meeting conversation, with a small model that we can
 - **There is no fine-tuned model yet.**
 - The scores of the shipped models are measured. They are the starting point.
 - A short run on tiny data saved checkpoints. It does not show learning. A trained checkpoint exported and ran in `stt`. No improvement is shown ([experiment 005](docs/experiments/005-training-setup.md)).
-- Licence of this project: [Apache 2.0](LICENSE).
+- Licence: [Apache 2.0](LICENSE) for the code, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) for published models.
 
 ## Starting scores
 
@@ -27,7 +27,7 @@ All sets, scoring rules and limits are in [bench/README.md](bench/README.md).
 
 | Step | What happens | State | Read |
 |---|---|---|---|
-| Data | Choose speech with a licence that allows publishing | Not chosen | [data.md](docs/fine-tuning/data.md) |
+| Data | Choose speech with a licence that allows publishing | Three of four sets prepared | [data.md](docs/fine-tuning/data.md) |
 | Train | Fine-tune the Hindi model on a DGX Spark | A short test run works. Setup in an empty folder not finished | [training/](training/README.md) |
 | Measure | Score the model on public benchmarks | Starting scores measured | [bench/](bench/README.md) |
 | Export | Write the model in the format of the engine | Works in a test, also in `stt` | [model.md](docs/fine-tuning/model.md#export) |
@@ -67,7 +67,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md). It says which checks to run, where new 
 
 ## Licence
 
-The [Apache License 2.0](LICENSE) covers the code in this repository and our own models. No model is published yet.
+The [Apache License 2.0](LICENSE) covers the code in this repository. Our published models use [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), because one training set (MUCS) has a share-alike licence. No model is published yet.
 
 Data sets keep their own licences. These can limit what you may do with a model that is trained on them. See [data.md](docs/fine-tuning/data.md).
 

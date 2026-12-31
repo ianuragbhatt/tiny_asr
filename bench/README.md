@@ -41,9 +41,9 @@ Audio goes to `bench/data/`. Each run goes to `bench/data/runs/`, one JSON line 
 
 Licences were read from the Hugging Face API on 2026-12-31.
 
-**MUCS licence conflict.** The original publisher, [OpenSLR 104](https://www.openslr.org/104/), states CC BY-SA 4.0. The copy that we download states CC BY 4.0. We follow OpenSLR. It is not settled whether share-alike reaches a model trained on MUCS data.
+**MUCS licence conflict.** The original publisher, [OpenSLR 104](https://www.openslr.org/104/), states CC BY-SA 4.0. The copy that we download states CC BY 4.0. We follow OpenSLR. It is not settled whether share-alike reaches a model trained on MUCS data. Our published models use CC BY-SA 4.0.
 
-**Vaani.** [ARTPARK-IISc/Vaani-Benchmark-V1.0](https://huggingface.co/datasets/ARTPARK-IISc/Vaani-Benchmark-V1.0), folder `data/hindi`, is an approved benchmark (CC BY 4.0, gated). It is not the `ARTPARK-IISc/Vaani` training set. It is not scored, because its terms are not accepted yet. `public.py` does not include it.
+**Vaani.** [ARTPARK-IISc/Vaani-Benchmark-V1.0](https://huggingface.co/datasets/ARTPARK-IISc/Vaani-Benchmark-V1.0), folder `data/hindi`, is an approved benchmark (CC BY 4.0, gated). It is not the `ARTPARK-IISc/Vaani` training set. It is not scored yet. Its terms are accepted. `public.py` does not include it.
 
 The `vistaar-hi-*` sets are open copies of test sets from [Vistaar](https://arxiv.org/abs/2305.15386), the Hindi benchmark group of AI4Bharat.
 

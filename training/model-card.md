@@ -1,5 +1,5 @@
 ---
-license: apache-2.0
+license: cc-by-sa-4.0
 language:
 - hi
 - en
@@ -36,7 +36,18 @@ Word error rate of the published Hindi model `hi-mr-ur`, before any fine-tuning.
 
 - None of the test sets above has real meetings.
 - The forgiving score also accepts a few wrong words. See [experiment 004](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/004-baseline-validation.md).
-- The training data is not chosen yet.
+- The model is not trained yet.
+
+## Planned training data
+
+These sets are planned. None of them is used in a model yet.
+
+| Set | Licence |
+|---|---|
+| [SPRING-INX Hindi](https://asr.iitm.ac.in/dataset) | CC BY 4.0 |
+| [IndicVoices Hindi](https://huggingface.co/datasets/ai4bharat/IndicVoices) | CC BY 4.0 |
+| [MUCS 2021 Hindi-English](https://www.openslr.org/104/) | CC BY-SA 4.0 |
+| [AMI, headset part](https://huggingface.co/datasets/edinburghcstr/ami) | CC BY 4.0 |
 
 ## What will be here
 
@@ -58,4 +69,4 @@ Run it from the code repository. See [the laptop page](https://github.com/ianura
 
 ## Licence
 
-The code and our own models use [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0), as the base model does. Data sets keep their own licences, which can limit what you may do with a trained model.
+Our models here use [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), because one planned training set has a share-alike licence. The base model TinyASR uses [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0), and so does our code. Data sets keep their own licences.
