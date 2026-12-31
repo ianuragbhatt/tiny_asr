@@ -2,12 +2,18 @@
 
 Tested on 31 December 2026, on an Apple M4 Pro with 24 GB of memory. "WER" is the share of words that are wrong, missed or added. Lower is better.
 
+## Goal
+
+Transcribe meetings for a meetings app. People speak Hindi, English and Arabic in the same conversation.
+
+- **Accuracy matters most.** It means the right words are captured. An English word in Hindi or Arabic script is not an error.
+- **It must be fast,** so only small models are considered. Larger models were ruled out before any test (see "Models we did not test").
+
 ## Decision
 
 Use TinyASR for the text and NVIDIA Nemotron 3 Diarization for the speakers.
 
-- TinyASR made fewer errors than NVIDIA's speech model on Arabic and on both kinds of mixed speech. Hindi and English were ties.
-- TinyASR writes English words inside Hindi in English letters. NVIDIA's model does not.
+- TinyASR made fewer errors than NVIDIA's small speech model on Arabic and on both kinds of mixed speech. Hindi and English were ties.
 - TinyASR is smaller and faster.
 
 Look at this again if a recording of real use gives a different result. No test so far used a real conversation.
@@ -21,7 +27,7 @@ Look at this again if a recording of real use gives a different result. No test 
 | One language, or Hindi with some English words | `-l hi` |
 | Mostly Arabic with some English words | `-l ar` |
 
-Name the language when you know it. On the mixed Arabic clips, WER was 36.0% with `-l ar` and 40.0% with detection.
+Name the language when you know it. On the mixed Arabic clips, WER was 34.5% with `-l ar` and 38.1% with detection.
 
 ## TinyASR against NVIDIA Nemotron 3.5 ASR (0.6B)
 
@@ -37,10 +43,9 @@ Both models got the same clips, with the language given.
 
 - These scores forgive Hindi and Arabic spelling differences. The mixed rows compare words by a rough sound key, so the same word in another script is not an error.
 - Without that, the mixed rows are 24.5% against 46.0% (Hindi) and 36.0% against 44.8% (Arabic).
-- TinyASR kept 76% of the English words in the Hindi clips in English letters. NVIDIA kept 0%, or 4% with automatic language detection.
+- This does not affect the decision, but it is easier to read: TinyASR kept 76% of the English words in the Hindi clips in English letters. NVIDIA kept 0%, or 4% with automatic language detection.
 - The three TinyASR language models total about 97 MB. NVIDIA's model is 1.3 GB.
 - The comparison script was a one-off and is not in this repository.
-- We did not try NVIDIA's 30B model. We judged it too heavy for this Mac.
 
 ## TinyASR alone
 
@@ -84,6 +89,17 @@ It can still lose a clause. Remove the workarounds when the issue is fixed, afte
 - NVIDIA's demo with 8 computer voices: 6 found.
 - When voices overlap, only the clearest one is written.
 
+## Models we did not test
+
+| Model | Download | Note |
+|---|---|---|
+| Whisper large-v3 (MLX, 16-bit) | 3.1 GB | covers all three languages |
+| Qwen3-ASR 1.7B (MLX, 8-bit) | 2.5 GB | covers all three languages |
+| Cohere Transcribe 2.0 (MLX, 8-bit) | 2.6 GB | Arabic and English, no Hindi |
+| NVIDIA Nemotron 3.5 Transcribe 30B | 20.4 GB plus 1.7 GB for audio | too large for a Mac with 24 GB |
+
+They may be more accurate. We did not measure that, because the app needs small, fast models.
+
 ## Speed and memory
 
 For a 10-minute file:
@@ -95,6 +111,14 @@ For a 10-minute file:
 | Three languages with speakers | 9.0 s | about 2.3 GB |
 
 Smaller audio chunks did not lower the memory use.
+
+## For the meetings app
+
+- **Live text comes at each pause.** With `--speakers` it comes about one second later.
+- **Memory is the main cost of speakers.** An option is live text without speakers, then speakers after the meeting.
+- **Let people choose the main language of the meeting.** This helps most for Arabic.
+- **Check the platform first.** The TinyASR engine supports mobile, desktop and browser. The speaker model here is the MLX version, which needs Apple Silicon. Other versions exist (ONNX, Core ML, GGUF), and we have not tried them.
+- **Licenses.** TinyASR is Apache 2.0. The model card of Nemotron 3 Diarization allows commercial use.
 
 ## Choices we made
 
@@ -110,6 +134,8 @@ Smaller audio chunks did not lower the memory use.
 We do not know if either model was trained on the two mixed sets.
 
 ## Not tested yet
+
+The next step is one real meeting of 2 to 5 minutes, scored by hand.
 
 - A real conversation, with interruptions and people talking over each other
 - Noisy rooms and phone calls
