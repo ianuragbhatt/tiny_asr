@@ -6,7 +6,6 @@ import subprocess
 from collections.abc import Iterator
 
 import numpy as np
-import sounddevice
 
 from .engine import RATE
 
@@ -22,6 +21,8 @@ def read_file(path: str) -> np.ndarray:
 
 def microphone() -> Iterator[np.ndarray]:
     """Chunks from the default microphone until Ctrl+C. Sound heard before Ctrl+C is still given out."""
+    import sounddevice  # imported here because a server without PortAudio can still read files
+
     chunks: queue.SimpleQueue[np.ndarray | None] = queue.SimpleQueue()
     signal.signal(signal.SIGINT, lambda *_: chunks.put(None))
     with sounddevice.InputStream(

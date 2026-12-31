@@ -49,7 +49,9 @@ def main(live: bool) -> None:
         right += max(sum(shared[i, p[i]] for i in range(4)) for p in itertools.permutations(range(8), 4))
         total += shared.sum()
         counts.append(int((shared.sum(0) > 0).sum()))
-    print(f"{'live' if live else 'file'}: {right / total:.1%} of speech given to the right speaker; found {counts}, true 4")
+    print(
+        f"{'live' if live else 'file'}: {right / total:.1%} of speech given to the right speaker; found {counts}, true 4"
+    )
 
 
 if __name__ == "__main__":

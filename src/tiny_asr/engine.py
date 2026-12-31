@@ -2,6 +2,7 @@
 
 import ctypes as C
 import json
+import sys
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -13,7 +14,8 @@ RATE = 16_000
 # Silence put before every recording. Without it the engine drops words when the audio starts right on speech
 # (github.com/dkaraush/tinyasr/issues/107).
 LEAD_IN = 0.5
-LIBRARY = Path(__file__).parents[2] / "vendor/tinyasr/target/release/libtinyasr.dylib"
+_SUFFIX = "dylib" if sys.platform == "darwin" else "so"
+LIBRARY = Path(__file__).parents[2] / f"vendor/tinyasr/target/release/libtinyasr.{_SUFFIX}"
 
 _FLOATS = np.ctypeslib.ndpointer(np.float32, flags="C_CONTIGUOUS")
 _SIGNATURES = {
@@ -65,9 +67,7 @@ class Recognizer:
         self._lib = _open_library()
         self._error = C.create_string_buffer(512)
         asr, vad = fetch(f"{pack_for(lang)}.tzf"), fetch("silero_vad.onnx")
-        self._models = self._check(
-            self._lib.tinyasr_load(asr, len(asr), vad, len(vad), self._error, len(self._error))
-        )
+        self._models = self._check(self._lib.tinyasr_load(asr, len(asr), vad, len(vad), self._error, len(self._error)))
         self._lib.tinyasr_set_threads(self._models, threads)
         if paragraphs:
             para = fetch("tinypar.tpar")
@@ -89,9 +89,7 @@ class Recognizer:
     def _decode(self, pcm: np.ndarray, beam: int) -> list[dict]:
         lib, words = self._lib, []
         pcm = np.concatenate([np.zeros(int(LEAD_IN * RATE), np.float32), pcm])
-        job = self._check(
-            lib.tinyasr_file_new(self._models, self.lang.encode(), beam, self._error, len(self._error))
-        )
+        job = self._check(lib.tinyasr_file_new(self._models, self.lang.encode(), beam, self._error, len(self._error)))
         try:
             lib.tinyasr_file_push(job, pcm, len(pcm))
             lib.tinyasr_file_finish(job)
@@ -132,7 +130,5 @@ class LanguageDetector:
     def detect(self, pcm: np.ndarray) -> tuple[str, float] | None:
         """The language and its probability among the candidates, or None when there is no speech."""
         code, probability = C.create_string_buffer(32), C.c_float()
-        found = self._lib.tinylid_detect(
-            self._lid, pcm, len(pcm), self._langs, code, len(code), C.byref(probability)
-        )
+        found = self._lib.tinylid_detect(self._lid, pcm, len(pcm), self._langs, code, len(code), C.byref(probability))
         return (code.value.decode(), probability.value) if found == 1 else None

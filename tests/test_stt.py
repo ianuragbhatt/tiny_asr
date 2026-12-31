@@ -1,10 +1,12 @@
-"""Run the real engine on speech from the macOS voices."""
+"""Run the real engine. The tests with speech use the macOS voices, so they skip on other systems."""
 
 import json
 import os
+import shutil
 import signal
 import subprocess
 import sys
+import types
 
 import numpy as np
 import pytest
@@ -22,6 +24,8 @@ EXPECTED = {"en": "meeting is on Friday", "hi": "आज मौसम बहु�
 
 @pytest.fixture(scope="session")
 def spoken(tmp_path_factory):
+    if not shutil.which("say"):
+        pytest.skip("needs the macOS voices")
     folder = tmp_path_factory.mktemp("speech")
     for lang, (voice, text) in LINES.items():
         subprocess.run(["say", "-v", voice, "-o", folder / f"{lang}.aiff", text], check=True)
@@ -89,7 +93,7 @@ def test_ctrl_c_ends_the_microphone_and_keeps_the_last_sound(monkeypatch):
         def __exit__(self, *_):
             pass
 
-    monkeypatch.setattr(audio.sounddevice, "InputStream", FakeMicrophone)
+    monkeypatch.setitem(sys.modules, "sounddevice", types.SimpleNamespace(InputStream=FakeMicrophone))
     before = signal.getsignal(signal.SIGINT)
     try:
         assert sum(len(chunk) for chunk in audio.microphone()) == 1600
@@ -97,11 +101,13 @@ def test_ctrl_c_ends_the_microphone_and_keeps_the_last_sound(monkeypatch):
         signal.signal(signal.SIGINT, before)
 
 
+@pytest.mark.skipif(sys.platform != "darwin", reason="speaker labels need Apple Silicon")
 def test_silence_gives_no_text(monkeypatch, capsys):
     monkeypatch.setattr(cli, "read_file", lambda _: np.zeros(3 * RATE, np.float32))
     assert run(monkeypatch, capsys, "file", "x", "--speakers") == ""
 
 
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
 @pytest.mark.parametrize("args", [["x.wav", "-l", "hi,xx"], ["missing.wav", "-l", "en"]])
 def test_bad_input_ends_with_an_error_message(monkeypatch, capsys, args):
     with pytest.raises(SystemExit) as stopped:

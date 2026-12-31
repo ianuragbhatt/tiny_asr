@@ -108,14 +108,12 @@ def conversation(gap: str = "0.5", speakers: str = "") -> None:
     for i in range(0, len(turns), 6):
         group = turns[i : i + 6]
         references.append(" ".join(text for _, _, text in group))
-        alone.append(
-            " ".join(normal(join_words(talk.transcribe(Piece(0, pcm, lang))), lang) for lang, pcm, _ in group)
-        )
+        alone.append(" ".join(normal(join_words(talk.transcribe(Piece(0, pcm, lang))), lang) for lang, pcm, _ in group))
         recording = np.concatenate([part for _, pcm, _ in group for part in (pcm, silence)])
         pieces = merge_neighbours(speech_pieces([recording], talk, bool(speakers), live=False), recording)
         together.append(" ".join(normal(join_words(talk.transcribe(p)), p.lang) for p in pieces))
     print(
-        f"{len(turns)} turns, {gap} s apart{", speakers told apart" if speakers else ""}: WER {jiwer.wer(references, together):.1%} as a conversation, "
+        f"{len(turns)} turns, {gap} s apart{', speakers told apart' if speakers else ''}: WER {jiwer.wer(references, together):.1%} as a conversation, "
         f"{jiwer.wer(references, alone):.1%} one by one with the language given"
     )
 

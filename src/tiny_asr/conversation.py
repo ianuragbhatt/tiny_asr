@@ -83,7 +83,9 @@ class Conversation:
 
     def transcribe(self, piece: Piece, beam: int = 4) -> list[dict]:
         words = self._recognizers[piece.lang].transcribe(piece.pcm, beam)
-        return [w | {"start": round(w["start"] + piece.start, 2), "end": round(w["end"] + piece.start, 2)} for w in words]
+        return [
+            w | {"start": round(w["start"] + piece.start, 2), "end": round(w["end"] + piece.start, 2)} for w in words
+        ]
 
 
 def merge_neighbours(pieces: Iterable[Piece], recording: np.ndarray) -> list[Piece]:
