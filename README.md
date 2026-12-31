@@ -1,12 +1,17 @@
 # tiny-asr
 
-Speech to text on your Mac's command line, with Telegram's [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) models. Audio never leaves the computer. By default it follows a conversation that moves between Hindi, English and Arabic.
+Fine-tune Telegram's [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) speech model for Hindi and Hindi-English meetings, on a DGX Spark. This repository holds the training setup, the benchmarks and the experiment log.
+
+The goal is fewer errors on meeting conversation, with a small model that we can publish and measure on public benchmarks.
 
 ## Status
 
-- The `stt` tool works with the shipped TinyASR models.
-- A fine-tune for Hindi and English meetings is planned. **There is no fine-tuned model yet.** See [docs/fine-tuning/](docs/fine-tuning/README.md).
+- **There is no fine-tuned model yet.**
+- The scores of the shipped models are measured. They are the starting point.
+- Training steps have run on tiny data. No checkpoint has been saved or exported.
 - Licence of this project: not chosen yet.
+
+## Starting scores
 
 Word error rate of the shipped Hindi and English models on public sets, lower is better. "Forgiving" accepts spelling variants and a word in the other script.
 
@@ -18,80 +23,52 @@ Word error rate of the shipped Hindi and English models on public sets, lower is
 
 All sets, scoring rules and limits are in [bench/README.md](bench/README.md).
 
-## Set up
+## How the work goes
 
-You need an Apple Silicon Mac, [uv](https://docs.astral.sh/uv/), Rust (`cargo`) and `ffmpeg`.
+| Step | What happens | State | Read |
+|---|---|---|---|
+| Data | Choose speech with a licence that allows publishing | Not chosen | [data.md](docs/fine-tuning/data.md) |
+| Train | Fine-tune the Hindi model on a DGX Spark | Setup scripts not proven end to end | [training/](training/README.md) |
+| Measure | Score the model on public benchmarks | Starting scores measured | [bench/](bench/README.md) |
+| Export | Write the model in the format of the engine | Not done | [model.md](docs/fine-tuning/model.md#export) |
 
-```sh
-./setup.sh
-```
-
-On Linux, `setup.sh` and the benchmarks ran on a DGX Spark. The `stt` command and the microphone were not tried there. The microphone needs PortAudio. `--speakers` needs Apple Silicon.
-
-The script downloads the engine source at a fixed commit, builds it, and installs the Python packages. The first run of each language downloads its model (about 30 to 38 MB).
-
-## Use
-
-```sh
-uv run stt file talk.mp3               # Hindi, English and Arabic, detected at each pause
-uv run stt mic                         # the same, live from the microphone; Ctrl+C stops
-uv run stt file talk.mp3 --speakers    # also say who speaks: Speaker 1, Speaker 2, up to eight
-uv run stt mic --speakers              # the same, live; text comes about a second later
-uv run stt file talk.mp3 -l hi         # one language: fewer errors when you know it
-uv run stt mic -l en                   # one language live, with a draft while you speak
-uv run stt file talk.mp3 --json        # words with start and end times
-uv run stt langs                       # every language you can pass to -l
-```
-
-Text goes to stdout. Progress and speed go to stderr, so `uv run stt file talk.mp3 > talk.txt` saves only the text.
-
-## How a mixed conversation works
-
-The engine takes one language per run. So the tool:
-
-1. cuts the speech at pauses of 0.3 seconds or more (Silero VAD);
-2. detects the language of each piece among the ones you listed (tinylid);
-3. sends each piece to that language's model.
-
-A change of language with no pause stays in one piece, and one model hears both. With `--speakers`, a change of speaker also cuts the piece, so quick hand-overs between people work better. The Hindi model can still write English words inside a Hindi sentence.
-
-## Who is speaking
-
-`--speakers` uses NVIDIA's [Nemotron 3 Diarization](https://huggingface.co/nvidia/Nemotron-3-Diarization) in its [MLX version](https://huggingface.co/mlx-community/Nemotron-3-Diarization) for Apple Silicon (199 MB, downloaded on first use). It numbers voices in the order they first speak. It does not know names, and numbers start again for each file or live run. When people talk at the same time, only the clearest voice is written.
-
-## Check the accuracy
-
-```sh
-uv run python bench/public.py fetch                # public sets, about 1.9 GB
-uv run python bench/public.py run fleurs-hi hi     # one set, one setting
-uv run python bench/public.py score
-uv run python bench/fleurs.py single hi            # small check; also en, ar
-uv run python bench/fleurs.py conversation 0.5     # turns 0.5 seconds apart
-uv run python bench/fleurs.py turns                # language detection on short turns
-uv run python bench/speakers.py                    # who is speaking; add "live" for the microphone settings
-uv run pytest
-```
-
-See [bench/README.md](bench/README.md). What the tests showed and why we chose these models is in [docs/learnings.md](docs/learnings.md).
+The order of the work and the open decisions are in the [plan](docs/fine-tuning/plan.md). Each experiment has a page in [docs/experiments/](docs/experiments/README.md).
 
 ## Where things are
 
 | Path | What it holds |
 |---|---|
-| `src/tiny_asr/` | The `stt` tool |
-| `tests/` | Tests |
-| `bench/` | Accuracy checks and [public benchmarks](bench/README.md) |
 | `training/` | [Training setup](training/README.md) for a DGX Spark |
-| `examples/swift/` | Calls the engine from a Swift program (`run.sh`) |
-| `docs/` | [All documentation](docs/README.md) |
+| `bench/` | [Public benchmarks](bench/README.md) and accuracy checks |
+| `docs/` | [All documentation](docs/README.md): the fine-tuning plan, experiments and lessons |
+| `tests/` | Tests of the scorer |
+| `laptop/` | [Try a model on your laptop](laptop/README.md): the `stt` command, its tests and a Swift example |
 
-In `src/tiny_asr/`:
+`bench/` uses the Python package in `laptop/src/`, so one `uv` project at the root installs both.
 
-- `engine.py` calls the engine's C API.
-- `conversation.py` cuts speech and picks languages. `PAUSE` and `UNSURE` are the two settings to tune.
-- `speakers.py` tells speakers apart.
-- `models.py` maps languages to model files, at a fixed revision.
-- `audio.py` reads files and the microphone.
-- `cli.py` is the `stt` command.
+## Start
 
-To change something, read [CONTRIBUTING.md](CONTRIBUTING.md).
+To measure the shipped models, you need [uv](https://docs.astral.sh/uv/), Rust (`cargo`) and `git`.
+
+```sh
+git clone https://github.com/ianuragbhatt/tiny_asr.git
+cd tiny_asr
+./setup.sh                                       # builds the engine, installs the Python packages
+uv run python bench/public.py fetch              # public sets, about 1.9 GB
+uv run python bench/public.py run fleurs-hi hi   # one set, one model
+uv run python bench/public.py score
+```
+
+To train, you need a DGX Spark with Docker and NVIDIA's image. Follow [training/README.md](training/README.md).
+
+## Contribute
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md). It says which checks to run, where new files go and which clips must never be used for training.
+
+## Licence
+
+Not chosen yet. Ask before you reuse or contribute code.
+
+## Try a model on your laptop
+
+The `stt` command transcribes a file or your microphone. See [laptop/README.md](laptop/README.md).

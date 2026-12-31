@@ -1,8 +1,10 @@
 # Contributing
 
+This repository is about fine-tuning and measuring TinyASR for Hindi and Hindi-English meetings. `laptop/` only serves trying a model on a laptop.
+
 ## Set up
 
-See [README.md](README.md#set-up). `./setup.sh` builds the engine and installs the Python packages with `uv`.
+See [README.md](README.md#start). `./setup.sh` builds the engine and installs the Python packages with `uv`.
 
 ## Checks
 
@@ -14,20 +16,22 @@ uv run ruff format --check
 uv run pytest
 ```
 
-The tests with speech in `tests/test_stt.py` use the macOS `say` command. They skip on other computers.
+The tests with speech in `laptop/tests/test_stt.py` use the macOS `say` command. They skip on other computers.
 
 ## Where new things go
 
 | New thing | Place |
 |---|---|
-| Tool code | `src/tiny_asr/` |
-| Test | `tests/` |
-| Benchmark or scorer | `bench/`, with its section in `bench/README.md` |
 | Training script, patch or check | `training/`, with its row in `training/README.md` |
+| Benchmark or scorer | `bench/`, with its section in `bench/README.md` |
+| Test of a scorer | `tests/` |
 | Experiment or training run | `docs/experiments/NNN-name.md` |
-| Lesson or app-level result | `docs/learnings.md` |
 | Fine-tuning plan and decisions | `docs/fine-tuning/plan.md` |
-| Example program | `examples/` |
+| Lesson that matters for the fine-tune | `docs/learnings.md` |
+| Laptop tool code | `laptop/src/tiny_asr/` |
+| Test of the laptop tool | `laptop/tests/` |
+| Example program | `laptop/examples/` |
+| Lesson or test result of the laptop tool | `laptop/learnings.md` |
 | Any new documentation page | Add one line to `docs/README.md` |
 
 Keep each fact in one place and link to it.

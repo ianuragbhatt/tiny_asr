@@ -11,7 +11,7 @@ This folder measures TinyASR on public speech. It is the only page with the publ
 | `fleurs.py` | Small FLEURS checks: one language, conversations, language detection |
 | `speakers.py` | Checks who is speaking. It needs Apple Silicon |
 
-`fleurs.py` and `speakers.py` results are in [docs/learnings.md](../docs/learnings.md).
+`fleurs.py` and `speakers.py` results are in [laptop/learnings.md](../laptop/learnings.md).
 
 ## Run
 
