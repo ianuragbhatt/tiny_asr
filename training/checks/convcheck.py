@@ -12,8 +12,8 @@ import sys
 
 import soundfile
 import torch
+from hindi_model import build
 from lhotse import Fbank, FbankConfig
-from model import build
 
 torch.backends.cudnn.enabled = False
 model, _ = build()

@@ -33,9 +33,10 @@ These were one-off trial builds. The steps are now in `training/setup.sh`, see [
 
 **cuDNN.** Training stopped in `backward()` with `CUDNN_STATUS_NOT_SUPPORTED_SUBLIBRARY_UNAVAILABLE`. The patch turns cuDNN off in the trainer.
 
-**Is it correct with cuDNN off?** We compared GPU with CPU, using earlier versions of the check scripts. These numbers were not measured again with the current scripts.
+**Is it correct with cuDNN off?** We compared GPU with CPU, using earlier versions of the check scripts. **2026-12-31, later:** the current scripts measured them again, see [experiment 005](005-training-setup.md).
 
 - With cuDNN on, a 3x3 2D convolution failed. A 7x7 depthwise convolution and an LSTM passed.
+- **Correction, 2026-12-31.** The current `checks/cudnn.py` shows that the LSTM fails with cuDNN on. [Experiment 005](005-training-setup.md) has the full results.
 - With cuDNN off, single operations agreed to 6e-7 or better (relative).
 - Model outputs on one clip agreed to 6.7e-6 (largest absolute difference).
 - Encoder gradients agreed to 0.0019 (relative, all gradients together) with random draws fixed. 32-bit floats only. bf16, which training uses, was not compared.
@@ -50,3 +51,5 @@ A first gradient comparison differed by a median of 0.146. The cause was not the
 ## Next step
 
 Run `training/setup.sh` to the end, then `checks/cudnn.py`, `checks/convcheck.py` and `checks/shadowed.py`.
+
+**Done on 2026-12-31**, see [experiment 005](005-training-setup.md).

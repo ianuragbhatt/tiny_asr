@@ -24,14 +24,20 @@ from v5tok import Tokenizer  # noqa: E402
 tokenizer = Tokenizer(f"{PACK}/tokenizer")
 
 
-def build() -> tuple[torch.nn.Module, dict[str, torch.Tensor]]:
-    """The model with the published Hindi weights, and those weights."""
+def settings():
+    """The trainer's parameters for the Hindi model."""
     parser = train.get_parser()
     LibriSpeechAsrDataModule.add_arguments(parser)
     args = parser.parse_args([part for name, value in recipe["args"].items() for part in (f"--{name}", str(value))])
     params = train.get_params()
     params.update(vars(args))
     params.vocab_size, params.blank_id, params.sos_id, params.eos_id = tokenizer.vocab_size, 0, 1, 1
+    return params
+
+
+def build() -> tuple[torch.nn.Module, dict[str, torch.Tensor]]:
+    """The model with the published Hindi weights, and those weights."""
+    params = settings()
     model = train.get_model(params)
     model.lang_embed = torch.nn.Embedding(16, 192)
     model.lang_dec = torch.nn.Embedding(16, params.decoder_dim)

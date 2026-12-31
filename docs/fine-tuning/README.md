@@ -11,8 +11,9 @@ As of 2026-12-31. **There is no fine-tuned model yet.**
 | Public baselines | Measured, [experiment 001](../experiments/001-public-baselines.md). Vaani is not scored |
 | Training stack on a DGX Spark | Worked by hand, [experiment 002](../experiments/002-spark-build.md) |
 | Training steps | Run on tiny data, learning not shown, [experiment 003](../experiments/003-smoke-training.md) |
-| Save and export | Not done |
-| Setup scripts in `training/` | Not proven end to end |
+| Save | A short test run saved checkpoints, [experiment 005](../experiments/005-training-setup.md) |
+| Export | A test checkpoint exported and ran in `stt` |
+| Setup scripts in `training/` | Ran to the end. A run in an empty folder did not finish |
 | Training data | Not chosen |
 | Licence of this project | [Apache 2.0](../../LICENSE) |
 

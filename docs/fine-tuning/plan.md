@@ -6,7 +6,7 @@ The order of work. Steps and design points are proposals unless this page says t
 
 | Step | Work | Done when | State |
 |---|---|---|---|
-| 1 | Finish the training setup | A short run trains, saves and exports | Not started |
+| 1 | Finish the training setup | A short run trains, saves and exports | Done ([005](../experiments/005-training-setup.md)). A setup in an empty folder is not proven |
 | 2 | Docs and experiment log | A new developer can follow them | Done |
 | 3 | Choose training speech and check licences | Each set has a licence that allows publishing | Not started |
 | 4 | Prepare the speech | No test clip is in it | Not started |
@@ -40,7 +40,7 @@ Forgiving score, see [bench/README.md](../../bench/README.md#scoring).
   - English through the Hindi model (`fleurs-en`, `hi`) no worse than 14.0%.
   - Far fewer than 117 empty clips on `mucs`.
 - **Release (step 7).** WER on the private meetings at least 15% lower (relative) than the shipped model, and the public marks above hold.
-- **Export check (step 1).** The exported, untrained Hindi model scores within 0.5 points of the shipped one on `fleurs-hi`.
+- **Export check (step 1).** The exported, untrained Hindi model scores within 0.5 points of the shipped one on `fleurs-hi`. Passed on 2026-12-31, see [experiment 005](../experiments/005-training-setup.md).
 
 The thresholds are choices, not measurements.
 
@@ -50,7 +50,7 @@ The thresholds are choices, not measurements.
 2. Full run of 10,000 to 20,000 steps. Check WER at saved checkpoints and average the best ones.
 3. About 1,500 steps of quantization-aware training (QAT), then export and test in the engine.
 
-At about 2.1 s for each step ([experiment 003](../experiments/003-smoke-training.md), tiny data), 1,500 steps take about 53 minutes. This is an estimate.
+At about 2.3 s for each step ([experiment 005](../experiments/005-training-setup.md), tiny data), 1,500 steps take about 58 minutes. This is an estimate.
 
 ## Risks
 

@@ -8,7 +8,7 @@ The goal is fewer errors on meeting conversation, with a small model that we can
 
 - **There is no fine-tuned model yet.**
 - The scores of the shipped models are measured. They are the starting point.
-- Training steps have run on tiny data. No checkpoint has been saved or exported.
+- A short run on tiny data saved checkpoints. It does not show learning. A trained checkpoint exported and ran in `stt`. No improvement is shown ([experiment 005](docs/experiments/005-training-setup.md)).
 - Licence of this project: [Apache 2.0](LICENSE).
 
 ## Starting scores
@@ -28,9 +28,9 @@ All sets, scoring rules and limits are in [bench/README.md](bench/README.md).
 | Step | What happens | State | Read |
 |---|---|---|---|
 | Data | Choose speech with a licence that allows publishing | Not chosen | [data.md](docs/fine-tuning/data.md) |
-| Train | Fine-tune the Hindi model on a DGX Spark | Setup scripts not proven end to end | [training/](training/README.md) |
+| Train | Fine-tune the Hindi model on a DGX Spark | A short test run works. Setup in an empty folder not finished | [training/](training/README.md) |
 | Measure | Score the model on public benchmarks | Starting scores measured | [bench/](bench/README.md) |
-| Export | Write the model in the format of the engine | Not done | [model.md](docs/fine-tuning/model.md#export) |
+| Export | Write the model in the format of the engine | Works in a test, also in `stt` | [model.md](docs/fine-tuning/model.md#export) |
 
 The order of the work and the open decisions are in the [plan](docs/fine-tuning/plan.md). Each experiment has a page in [docs/experiments/](docs/experiments/README.md).
 

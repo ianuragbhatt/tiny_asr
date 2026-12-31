@@ -17,6 +17,8 @@ Does the published Hindi checkpoint load into the official trainer, and do train
 
 A one-off script ran `train/run.py`. The same settings are now in `training/recipe.json` and `training/run.sh`. Those files have not run yet.
 
+**2026-12-31, later:** they have run, see [experiment 005](005-training-setup.md).
+
 ## Result
 
 Numbers are from the trainer logs of the runs. The logs are not in the repository.

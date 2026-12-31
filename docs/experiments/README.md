@@ -8,6 +8,7 @@ Each experiment or training run has one page. Failures count as much as successe
 | [002](002-spark-build.md) | 2026-12-31 | Build the training stack on a DGX Spark | Worked after fixes, by hand |
 | [003](003-smoke-training.md) | 2026-12-31 | Short training run on tiny data | Steps run. Learning not shown |
 | [004](004-baseline-validation.md) | 2026-12-31 | Are the baselines right? | Scores are repeatable. Word counting is correct |
+| [005](005-training-setup.md) | 2026-12-31 | Training setup from end to end | Done. Trains, saves, exports and runs in `stt`. No improvement shown |
 
 ## Page template
 
@@ -26,6 +27,7 @@ Machine, code commit, model version, data.
 Each number with the command or file that makes it.
 ## What went wrong
 Symptom, cause, fix.
-## Lesson
+## Retro
+What we expected and what happened. What cost time. What the next run changes, and why.
 ## Next step
 ```

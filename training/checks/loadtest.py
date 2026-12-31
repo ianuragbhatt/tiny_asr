@@ -1,6 +1,6 @@
 """Check that the published Hindi weights fit the trainer, and that its tokenizer can write mixed sentences."""
 
-from model import build, tokenizer
+from hindi_model import build, tokenizer
 
 SENTENCES = (
     "कल की meeting का presentation email कर दो.",

@@ -28,7 +28,7 @@ The unchanged `recipes/zipformer_tdt.json` sets `tokenizer_size` 1024, and this 
 
 ## Export
 
-Use `support/export_tzf2.py`. It writes the TZF6 format for Hindi. The pinned engine reads TZF1 to TZF7. No export has been run.
+Use `support/export_tzf2.py`. It writes the TZF6 format for Hindi. The pinned engine reads TZF1 to TZF7. `training/export.py` exported the untrained weights and a test checkpoint. The engine loads both, see [experiment 005](../experiments/005-training-setup.md).
 
 The defaults of the official scripts point at the Zapformer recipe and exporter, so set both yourself.
 

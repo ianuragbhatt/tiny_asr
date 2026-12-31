@@ -2,13 +2,14 @@
 
 These scripts prepare the fine-tuning of the TinyASR Hindi model.
 
-**Not proven end to end.** The last run of `setup.sh` was stopped during the k2 build at 54%. Earlier one-off builds and a short training run worked, see [experiment 002](../docs/experiments/002-spark-build.md) and [003](../docs/experiments/003-smoke-training.md). No checkpoint has been saved or exported.
+**State on 2026-12-31.** `setup.sh` runs to the end, the checks ran and the untrained weights export. A short training run with these scripts ended and saved checkpoints. A checkpoint from step 100 exported and ran in the `stt` command. A setup in an empty folder was not finished. See [experiment 005](../docs/experiments/005-training-setup.md).
 
 ## What you need
 
 - A DGX Spark (GB10, aarch64). Tried with driver 580 and CUDA 13.0.
 - Docker with GPU access, and NVIDIA's image `nvcr.io/nvidia/vllm:26.10-py3`. It has PyTorch, CUDA, cmake and ffmpeg for this GPU.
 - `uv` and `git` on the host, and network access.
+- `ffmpeg` on the host, only to try a model with `stt`.
 
 ## Set up
 
@@ -30,7 +31,7 @@ The k2 log is `work/k2-build.log`.
 ./container.sh uv run python checks/convcheck.py clip.wav   # GPU against CPU; any 16 kHz mono speech
 ```
 
-None of these has run in its current form. The goal of `shadowed.py` is `0 shadowed`.
+`loadtest.py` reports 795 of 795 tensors that fit. `shadowed.py` prints `0 shadowed`. The results of the other two are in [experiment 005](../docs/experiments/005-training-setup.md).
 
 ## Run
 
@@ -45,9 +46,31 @@ done
 ./run.sh smoke work/smoke/mix.json work/smoke/dev.jsonl.gz
 ```
 
-`./run.sh NAME MIX DEV [END_STEP] [MAX_DURATION]` starts a new experiment in `work/exp/NAME`. The step count starts at 1000, so an `END_STEP` of 1200 trains 200 steps. `MAX_DURATION` is the seconds of audio in one step.
+`./run.sh NAME MIX DEV [END_STEP] [MAX_DURATION]` starts a new experiment in `work/exp/NAME`.
+
+Name a run after its page in [the experiment log](../docs/experiments/README.md): run `006-first-trial` belongs to page `006-...`. Two runs of one page end in `-a` and `-b`. `smoke` is only the setup test. Upload each run that ended to Hugging Face under its name, or write on its page: ``Not uploaded: `NAME`: reason.`` [`hub.json`](hub.json) names the repository and the folder of the runs. The step count starts at 1000, so an `END_STEP` of 1200 trains 200 steps. `MAX_DURATION` is the seconds of audio in one step.
 
 Settings for `container.sh`: `WORK` (work folder), `IMAGE` (container image), `NAME` (container name).
+
+## Export a model
+
+```sh
+./container.sh uv run python export.py work/exp/smoke/checkpoint-200.pt work/exp/smoke/hi-mr-ur.tzf.gz
+./container.sh uv run python export.py published work/exp/published/hi-mr-ur.tzf.gz    # the untrained weights
+```
+
+To try the model, run this from the main folder:
+
+```sh
+TINYASR_MODELS=training/work/exp/smoke uv run stt file talk.mp3 -l hi
+```
+
+Two checks of an exported model, also from the main folder:
+
+```sh
+uv run python training/checks/compare_export.py training/work/exp/published/hi-mr-ur.tzf.gz   # against the published file
+TINYASR_MODELS=training/work/exp/smoke uv run python training/checks/smoke_wer.py             # error rate on the smoke clips
+```
 
 ## Use your own data
 
@@ -66,9 +89,13 @@ Keep the files under `training/work/`, so that the container can see them. Read 
 | `run.sh` | Starts a training run |
 | `recipe.json` | Trainer settings for the Hindi model |
 | `smoke_data.py` | Makes the tiny test data from FLEURS |
+| `hub.json` | The Hugging Face repository and the folder of the runs |
+| `export.py` | Turns a checkpoint into a model file for the engine |
+| `model-card.md` | The model card of [the Hugging Face repository](https://huggingface.co/ianuragbhatt/tiny-asr-hindi-english) |
 | `pyproject.toml`, `uv.lock` | Packages that the image lacks |
-| `checks/model.py` | Loads the Hindi model in the trainer, for the other checks |
-| `checks/loadtest.py`, `shadowed.py`, `cudnn.py`, `convcheck.py` | The checks above |
+| `checks/hindi_model.py` | Loads the Hindi model in the trainer, for the other checks |
+| `checks/loadtest.py`, `shadowed.py`, `cudnn.py`, `convcheck.py` | The checks of the setup |
+| `checks/compare_export.py`, `smoke_wer.py` | The checks of an exported model |
 
 ## Patches
 
@@ -85,10 +112,11 @@ Keep the files under `training/work/`, so that the container can see them. Read 
 | Error | Cause and fix |
 |---|---|
 | `nvtx3/nvToolsExt.h: No such file` | The image lacks the header. `container.sh` adds it with `CPLUS_INCLUDE_PATH` |
-| `could not find TARGET torch_cuda` when packaging k2 | No wheel can be made. `container.sh` puts the build folder on `PYTHONPATH` |
+| `could not find TARGET torch_cuda` | A second CMake configure of the same k2 folder skips `find_package(Torch)`, because the first one saved `TORCH_LIBRARY`. `container.sh` passes `-UTORCH_LIBRARY` |
 | `CUDA_ERROR_UNSUPPORTED_PTX_VERSION` | The image's compiler library is too new for the driver. `nvidia-nvvm==13.0.88` and `CUDA_HOME` fix it |
 | `libnvvm.so: cannot open shared object file` | numba needs the link name `libnvvm.so.4` |
 | `CUDNN_STATUS_NOT_SUPPORTED_SUBLIBRARY_UNAVAILABLE` | Apply the trainer patch |
+| `FileNotFoundError` for `ffmpeg` from `stt` | The host has no `ffmpeg`. Install it |
 | `at least two iterables to multiplex` | Give the mix file at least two cut files |
 
-More detail, including what was checked with cuDNN off, is in [experiment 002](../docs/experiments/002-spark-build.md).
+More detail is in [experiment 002](../docs/experiments/002-spark-build.md) and [005](../docs/experiments/005-training-setup.md).

@@ -14,7 +14,7 @@ You need an Apple Silicon Mac, [uv](https://docs.astral.sh/uv/), Rust (`cargo`) 
 
 The script downloads the engine source at a fixed commit, builds it, and installs the Python packages. The first run of each language downloads its model (about 30 to 38 MB).
 
-On Linux, `setup.sh`, the benchmarks and `stt file -l hi` ran on a DGX Spark. The microphone was not tried there. The microphone needs PortAudio. `--speakers` needs Apple Silicon.
+On Linux, `setup.sh`, the benchmarks and `stt file -l hi` ran on a DGX Spark. `stt file` needs `ffmpeg`, which the DGX Spark does not have on its own. The microphone was not tried there. The microphone needs PortAudio. `--speakers` needs Apple Silicon.
 
 ## Use
 

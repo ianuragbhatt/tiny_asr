@@ -73,6 +73,13 @@ Open data to look at: [Vaani](https://huggingface.co/datasets/ARTPARK-IISc/Vaani
 
 The plan and its state are in [fine-tuning/](fine-tuning/README.md).
 
+## Training runs
+
+From the runs on a DGX Spark, [experiment 003](experiments/003-smoke-training.md) and [005](experiments/005-training-setup.md).
+
+- A falling total loss does not prove learning. Watch the main loss, and validate on held-out clips more than once.
+- Compare the trained model with the published model on the same clips.
+
 ## Dropped words
 
 The engine sometimes drops words ([issue 107](https://github.com/dkaraush/tinyasr/issues/107)). Two workarounds are in [`engine.py`](../laptop/src/tiny_asr/engine.py):
