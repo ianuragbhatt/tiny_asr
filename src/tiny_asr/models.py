@@ -1,6 +1,7 @@
 """Which model pack speaks which language, and how to fetch it."""
 
 import gzip
+import os
 from pathlib import Path
 
 from huggingface_hub import hf_hub_download
@@ -28,6 +29,15 @@ def pack_for(lang: str) -> str:
 
 
 def fetch(name: str) -> bytes:
-    """A model file, unpacked. Downloaded once, then read from the Hugging Face cache."""
+    """A model file, unpacked. Downloaded once, then read from the Hugging Face cache.
+
+    A file of the same name in the folder TINYASR_MODELS replaces the published one, to try a fine-tuned model.
+    """
+    folder = os.environ.get("TINYASR_MODELS")
+    if folder:
+        if not list(Path(folder).glob("*.tzf.gz")):
+            raise FileNotFoundError(f"TINYASR_MODELS={folder} has no .tzf.gz model")
+        if (own := Path(folder) / f"{name}.gz").exists():
+            return gzip.decompress(own.read_bytes())
     path = hf_hub_download(REPO, f"models/{name}.gz", revision=REVISION)
     return gzip.decompress(Path(path).read_bytes())

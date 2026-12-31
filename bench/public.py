@@ -7,10 +7,12 @@
 Sets: mucs (Hindi with English), fleurs-hi, commonvoice-hi, kathbath-hi, fleurs-en.
 Settings: a language code (that model hears everything), or codes with commas (the tool picks per piece of speech).
 The audio is in bench/data and each run is saved in bench/data/runs, one JSON line per clip.
+With TINYASR_MODELS=FOLDER, "run" uses the models in that folder. Its runs and scores are kept apart, in runs/FOLDER.
 """
 
 import io
 import json
+import os
 import sys
 import tarfile
 import time
@@ -31,6 +33,7 @@ from tiny_asr.conversation import Conversation, merge_neighbours
 from tiny_asr.engine import RATE, Recognizer, join_words
 
 DATA = Path(__file__).parent / "data"
+RUNS = DATA / "runs" / Path(os.environ.get("TINYASR_MODELS", "")).name
 SOURCES = {  # set: (Hugging Face dataset, version, files)
     "mucs": ("dianavdavidson/mucs-hinglish-blindtest", "07274bd850f89cfcdb2bdec078f5ae7cdf1574ec", "data/blindtest-*"),
     "fleurs-hi": ("Trelis/vistaar-hi-fleurs-test", "8909da3625cd12d04d9468764704b68b319c67a2", "data/*"),
@@ -94,20 +97,20 @@ def run(name: str, setting: str) -> None:
     with ProcessPoolExecutor(WORKERS) as pool:
         jobs = [pool.submit(transcribe, name, setting, part) for part in range(WORKERS)]
         rows = sorted((row for job in jobs for row in job.result()), key=lambda row: row["id"])
-    path = DATA / "runs" / f"{name}.{setting}.jsonl"
-    path.parent.mkdir(exist_ok=True)
+    path = RUNS / f"{name}.{setting}.jsonl"
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows))
     hours = sum(row["seconds"] for row in rows) / 3600
     print(f"{name} {setting}: {len(rows)} clips, {hours:.2f} h in {time.perf_counter() - started:.0f} s")
 
 
 def score() -> None:
-    for path in sorted((DATA / "runs").glob("*.jsonl")):
+    for path in sorted(RUNS.glob("*.jsonl")):
         score_run(*path.stem.split("."))
 
 
 def score_run(name: str, setting: str) -> None:
-    rows = [json.loads(line) for line in (DATA / "runs" / f"{name}.{setting}.jsonl").read_text().splitlines()]
+    rows = [json.loads(line) for line in (RUNS / f"{name}.{setting}.jsonl").read_text().splitlines()]
     exact, forgiving = [], []
     for row in rows:
         reference, output = words(row["reference"]), words(row["output"])
