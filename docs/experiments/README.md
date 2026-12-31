@@ -7,6 +7,7 @@ Each experiment or training run has one page. Failures count as much as successe
 | [001](001-public-baselines.md) | 2026-12-31 | Shipped models on public benchmarks | Baselines recorded |
 | [002](002-spark-build.md) | 2026-12-31 | Build the training stack on a DGX Spark | Worked after fixes, by hand |
 | [003](003-smoke-training.md) | 2026-12-31 | Short training run on tiny data | Steps run. Learning not shown |
+| [004](004-baseline-validation.md) | 2026-12-31 | Are the baselines right? | Scores are repeatable. Word counting is correct |
 
 ## Page template
 
