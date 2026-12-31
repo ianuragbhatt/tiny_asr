@@ -12,13 +12,19 @@ dependencies = [
     "sounddevice>=0.5",
 ]
 
+[project.urls]
+Repository = "https://github.com/ianuragbhatt/tiny-asr"
+
 [project.scripts]
 stt = "tiny_asr.cli:main"
 
 [dependency-groups]
 dev = [
     "jiwer>=4.0",
+    "pyarrow>=27.0.0",
     "pytest>=8",
+    "ruff>=0.14",
+    "scipy>=1.18.1",
     "soundfile>=0.14.0",
     "whisper-normalizer>=0.1",
 ]
@@ -26,3 +32,14 @@ dev = [
 [build-system]
 requires = ["uv_build>=0.9"]
 build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["bench"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["vendor", "training/work"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP"]
