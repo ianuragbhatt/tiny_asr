@@ -1,6 +1,6 @@
 # 007. First trial runs
 
-Date: 2026-12-31. Status: running. No result yet.
+Date: 2026-12-31. Status: running. Runs `a` and `b` fail the rule.
 
 ## Question
 
@@ -87,8 +87,47 @@ The average of the first four sets is 17.5% forgiving and 22.0% exact. Marks: F1
 
 ## Result
 
-None yet.
+**Runs `a` and `b` are not better than the published model** (`heldout.py judge RUN-8bit`). Both pass every item of the rule except item 3: FLEURS may rise by 1.0 point at most. The limit stays as committed. The full training does not start on `a` or `b`. Run `c` decides.
+
+Forgiving WER, and the change from the published model in points (95% interval):
+
+| Set | Clips | `a`, rate 0.0045 | `b`, rate 0.0015 |
+|---|---|---|---|
+| MUCS | 1,051 | 12.6%, -3.0 (-4.6 to -1.5) | 12.1%, -3.5 (-5.2 to -2.0) |
+| IndicVoices | 959 | 14.5%, -1.6 (-3.0 to -0.6) | 13.2%, -2.9 (-4.0 to -1.9) |
+| SPRING-INX | 834 | 23.2%, -0.3 (-1.3 to +0.6) | 22.3%, -1.2 (-2.2 to -0.3) |
+| AMI | 1,153 | 14.8%, -4.4 (-6.2 to -2.8) | 13.6%, -5.6 (-7.1 to -4.1) |
+| FLEURS | 204 | 10.9%, +3.9 (+2.9 to +4.9) | 8.6%, +1.7 (+0.8 to +2.5) |
+| IndicVoices, joined | 198 | 14.7%, -3.3 (-4.9 to -1.8) | 13.6%, -4.4 (-6.1 to -2.9) |
+| Average of the first four | | -2.4 (-3.1 to -1.7) | -3.3 (-4.0 to -2.7) |
+
+| Other measure | `a` | `b` |
+|---|---|---|
+| F1 of `.`, `,`, `?` | 0.97, 0.72, 0.74 | 0.97, 0.74, 0.73 |
+| Outputs with a digit, IndicVoices (published 91) | 25 | 38 |
+| Outputs with a digit, AMI (published 47) | 1 | 1 |
+
+FLEURS got worse in every fine-tuned model judged so far: the 100-step test +0.8, `b` +1.7, `a` +3.9.
+
+Validation loss, one check every 250 steps from step 0 (`work/exp/RUN/run.log`):
+
+- `a`: 0.1643, 0.1216, 0.1255, 0.1306, 0.1299, 0.1212.
+- `b`: 0.1645, 0.1201, 0.1196, 0.1167, 0.1167, 0.1092.
+
+**Kinds of errors on FLEURS.** A one-time count with `bench/score.py`, forgiving, on the 204 clips (4,443 words):
+
+| Kind | Published | Run `a` |
+|---|---|---|
+| Only spelling signs differ (vowel length or kind, nasal signs, nukta, visarga) | 34 | 108 |
+| Another word | 202 | 257 |
+| Written in Latin letters | 9 | 37 |
+| Added or missed | 63 | 81 |
+| All | 308 | 483 |
+
+So 74 of the 175 added errors are spelling signs.
+
+**A possible source, inferred and not proven.** The labels may spell differently from the published model. In clips of the mix where both texts have the same neighbour words and the published model writes `कि`, the label writes `की` in 1,281 of 2,915 cases in SPRING-INX, 315 of 5,605 in IndicVoices and 24 of 2,355 in MUCS. A fix of the labels is being tested.
 
 ## Next step
 
-Judge `a` and `b`, then set the rate of `c`.
+Run `c` started with rate 0.0005 on 2027-01-01 at 00:57, on the computer that ran `a`. The choice was made after the result of `a` and before the result of `b`. `a` failed the rule, so 0.009 was out. The other proposed rate was taken, so that the GPU did not wait. Judge `c`.

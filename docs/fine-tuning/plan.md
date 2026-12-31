@@ -9,8 +9,8 @@ The order of work. Steps and design points are proposals unless this page says t
 | 1 | Finish the training setup | A short run trains, saves and exports | Done ([005](../experiments/005-training-setup.md)). A setup in an empty folder is not proven |
 | 2 | Docs and experiment log | A new developer can follow them | Done |
 | 3 | Choose training speech and check licences | Each set has a licence that allows publishing | Done: sets chosen and downloaded ([data.md](data.md)) |
-| 4 | Prepare the speech | No test clip is in it | In progress: four sets prepared ([data.md](data.md#prepared-clips)) |
-| 5 | Small trials, one per DGX Spark | One setting beats the baselines | Running, no result yet ([007](../experiments/007-first-trial.md)) |
+| 4 | Prepare the speech | No test clip is in it | Done: four sets prepared, with punctuation ([data.md](data.md#prepared-clips)) |
+| 5 | Small trials, one per DGX Spark | One setting beats the baselines | Running: runs `a` and `b` fail the rule ([007](../experiments/007-first-trial.md)) |
 | 6 | Full training | Starts after approval | Not started |
 | 7 | Final public and private tests, then publish | The model passes the marks below | Not started |
 
@@ -22,7 +22,7 @@ The order of work. Steps and design points are proposals unless this page says t
   - MUCS training data may be used, so published models use [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
   - The first mix is SPRING-INX Hindi, IndicVoices Hindi, MUCS and the headset part of AMI. Vaani is kept for later. The shares of the mix are not decided.
   - Training labels always write English words in Latin letters.
-  - The fine-tuned model must keep writing punctuation. The marks are copied into the three prepared sets, with `.` as the full stop and English in lowercase.
+  - The fine-tuned model must keep writing punctuation. The marks are copied into the prepared sets, with `.` as the full stop and English in lowercase.
   - The terms of IndicVoices, Vaani-transcription-part and Vaani-Benchmark-V1.0 are accepted.
   - Three trials of about 1,500 steps with different learning rates, as separate runs on two DGX Sparks, named `007-first-trial-a`, `-b` and `-c`.
   - The full training of 10,000 steps starts only if a trial beats the published model on held-out clips and still writes punctuation. Otherwise the work stops until the maintainer decides.
@@ -64,7 +64,7 @@ At about 2.3 s for each step ([experiment 005](../experiments/005-training-setup
 
 - The Hindi start weights are rebuilt from a 4-bit model, and we quantize again.
 - We found no open meeting data in mixed Hindi and English.
-- The label rule removes punctuation, and the model must keep it. A way to add it to the labels works by eye ([experiment 006](../experiments/006-punctuation.md)). The run on the full data is going on, and the first trial run waits for it. The published model writes it in 96% to 100% of its Hindi benchmark outputs (field `output` of `bench/data/runs/*.hi.jsonl`, `fleurs-en` not counted). We expect, but have not proven, that training on these labels removes it from the output.
+- The label rule removes punctuation, and the model must keep it. A way to add it to the labels works by eye ([experiment 006](../experiments/006-punctuation.md)). The run on the full data is complete. The published model writes it in 96% to 100% of its Hindi benchmark outputs (field `output` of `bench/data/runs/*.hi.jsonl`, `fleurs-en` not counted). We expect, but have not proven, that training on these labels removes it from the output.
 - The word lists for English words can change a word wrongly, and some English words stay in Devanagari.
 - We do not know if TinyASR's own training data contains the MUCS tutorials.
 - With detection, a mixed sentence may go to the English model, which does badly on it (71.7% WER on `mucs`).

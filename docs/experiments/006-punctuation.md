@@ -1,6 +1,6 @@
 # 006. Punctuation for the training labels
 
-Date: 2026-12-31. Status: done. The method works by eye. The run on the full data is going on.
+Date: 2026-12-31. Status: done. The method works by eye. The run on the full data is complete.
 
 ## Question
 
@@ -51,7 +51,19 @@ Nothing stopped the test. The faults are listed above.
 
 **Full run.** The IndicVoices training clips are split over two DGX Sparks, 214,982 and 171,824 clips. Both gave the same model output on 40 of 40 clips. The first start on the second computer failed: the Hugging Face cache holds links, and `rsync -a` copied only the links. Fix: `rsync -aL`.
 
-Progress on 2026-12-31 (`training/work/punctuate.log`): MUCS and AMI are done. In AMI train, marks were copied in 69,872 of 85,969 clips. In IndicVoices dev, in 1,065 of 1,153. Both halves of IndicVoices train still run.
+The run is complete. A check compared each output with its input: same ids, audio and order, no word changed, and each label ends with `.` or `?`.
+
+| Set and part | Clips | Hours | Marks copied | End mark only |
+|---|---|---|---|---|
+| MUCS train | 45,899 | 83.26 | 42,475 | 3,424 |
+| MUCS dev | 2,814 | 4.92 | 2,468 | 346 |
+| IndicVoices train | 386,806 | 737.99 | 359,123 | 27,683 |
+| SPRING-INX train | 157,466 | 366.67 | 145,011 | 12,455 |
+| SPRING-INX dev | 958 | 2.04 | 838 | 120 |
+
+AMI and the IndicVoices dev part are complete too: 69,872 of 85,969 and 1,065 of 1,153 clips got copied marks (`training/work/punctuate.log`). The counts in the table are from the field `marks` of the `*.marked.jsonl` files.
+
+The run used 5 workers with 4 threads each. The second half of IndicVoices train (171,824 clips) ran from 22:00 to 23:17. The second part of SPRING-INX train (129,466 clips) ran from 23:31 to 00:40, at low priority beside a trial run.
 
 ## Retro
 
@@ -63,4 +75,4 @@ Progress on 2026-12-31 (`training/work/punctuate.log`): MUCS and AMI are done. I
 
 ## Next step
 
-Approved on 2026-12-31: the run on the full data, with `.` as the full stop and English in lowercase. It is running, estimated at about 3.3 hours. Then check the output of a trained model for punctuation.
+Approved on 2026-12-31: the run on the full data, with `.` as the full stop and English in lowercase. It is done. Next, check the output of a trained model for punctuation.

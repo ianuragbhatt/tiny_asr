@@ -100,13 +100,13 @@ uv run --no-sync python training/prepare_data.py            # or name a set: muc
 
 The result goes to `training/work/prepared/SET/`, see [the data page](../docs/fine-tuning/data.md#prepared-clips). Name `spring` for SPRING-INX, which has its own reader in `prepare_spring.py`.
 
-To add punctuation to the labels, run this for each file. Use `en` for AMI. Keep `OUT.jsonl` in the folder of the input, so that the audio paths still work. The run on the full data is going on, see [experiment 006](../docs/experiments/006-punctuation.md).
+To add punctuation to the labels, run this for each file. Use `en` for AMI. Keep `OUT.jsonl` in the folder of the input, so that the audio paths still work. For the run on the full data, see [experiment 006](../docs/experiments/006-punctuation.md).
 
 ```sh
 uv run --no-sync python training/punctuate.py training/work/prepared/mucs/train.jsonl hi training/work/prepared/mucs/OUT.jsonl
 ```
 
-For SPRING-INX, name the output `FILE.marked.jsonl`. Then drop the clips whose label lacks speech. This writes `FILE.filtered.jsonl`. It has not run on the full set.
+For SPRING-INX and MUCS, name the output `FILE.marked.jsonl`. Then drop the clips whose label lacks speech. This writes `FILE.filtered.jsonl`.
 
 ```sh
 uv run --no-sync python training/prepare_spring.py FILE.marked.jsonl

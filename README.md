@@ -28,7 +28,7 @@ All sets, scoring rules and limits are in [bench/README.md](bench/README.md).
 
 | Step | What happens | State | Read |
 |---|---|---|---|
-| Data | Choose speech with a licence that allows publishing | Four sets prepared | [data.md](docs/fine-tuning/data.md) |
+| Data | Choose speech with a licence that allows publishing | Four sets prepared, with punctuation | [data.md](docs/fine-tuning/data.md) |
 | Train | Fine-tune the Hindi model on a DGX Spark | A short test run works. Setup in an empty folder not finished | [training/](training/README.md) |
 | Measure | Score the model on public benchmarks | Starting scores measured | [bench/](bench/README.md) |
 | Export | Write the model in the format of the engine | Works in a test, also in `stt` | [model.md](docs/fine-tuning/model.md#export) |

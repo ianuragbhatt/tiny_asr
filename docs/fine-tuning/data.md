@@ -1,6 +1,6 @@
 # Training data
 
-The sets of the first mix are chosen. On 2026-12-31, all four are downloaded and prepared. No training run has used the clips.
+The sets of the first mix are chosen. On 2026-12-31, all four are downloaded and prepared, and punctuation is in the labels. The first [trial runs](../experiments/007-first-trial.md) use a part of the clips.
 
 ## Rules
 
@@ -96,7 +96,7 @@ Main drops in the training parts, in clips:
 - 96.0 of the 368.7 hours are 8 kHz speech (field `band`). They are kept, because calls sound like that.
 - Label against the published model, on a sample of 6,188 clips before the last label fixes: pooled error rate 25.3% (`training/work/spring-test/`).
 - Clear misspellings are corrected, hesitations are left out of the labels, and clips where "may" is probably a misspelled Hindi word are dropped (in the "label rule" count).
-- A filter drops clips whose label lacks speech: 4 or more words in a row that the published model hears. On a sample of 6,034 clips it dropped 277, which is 0.95 of 17.68 h. It has not run on the full set.
+- A filter drops clips whose label lacks speech: 4 or more words in a row that the published model hears. The result is in `*.filtered.jsonl`. SPRING-INX train goes from 157,466 to 151,749 clips (366.67 to 349.44 h), and dev from 958 to 926 (2.04 to 1.96 h). The trial mix uses the same filter for MUCS: train goes from 45,899 to 42,884 clips (83.26 to 76.56 h), and dev from 2,814 to 2,516 (4.92 to 4.35 h).
 
 Known limits:
 
@@ -105,9 +105,8 @@ Known limits:
 - The IndicVoices dev part takes one in five speakers of its `valid` files, because 512 of 514 of them also train.
 - In some MUCS tutorials the text belongs to a neighbouring clip. Punctuation marked a clip `end only` when the published model heard fewer than half of its words: 346 of 2,814 dev clips (0.67 of 4.92 h) and 3,424 of 45,899 train clips (5.97 of 83.26 h), in the field `marks` of `*.marked.jsonl`. Some of these clips are only hard. In a check of the dev part, 73 of the 346 fit a neighbour's audio clearly better (2 of 300 other clips). The trials leave out the `end only` clips of MUCS.
 - The MUCS benchmark does not have this fault. A one-time check of `bench/data/runs/mucs.hi.jsonl` with `bench/score.py` found 1 of 314 badly scored clips whose text fits a neighbour better, and without it the forgiving rate stays at 14.9%.
-- The trials use a part of the data: half of IndicVoices train and a random part of SPRING-INX. The exact mix is not set yet. SPRING-INX keeps its `end only` clips and has its own filter, see above.
+- The trials use a part of the data: half of IndicVoices train and a random part of SPRING-INX. The mix is on [experiment 007](../experiments/007-first-trial.md). SPRING-INX keeps its `end only` clips.
 - No clip was listened to.
-- The labels have no punctuation yet, see [Labels](#labels).
 - The Vaani benchmark is not downloaded, so its texts are not filtered. Do that before Vaani is scored or trained on.
 
 ## MUCS shares text with the blind test
@@ -125,7 +124,7 @@ English words can be in Latin letters or in Devanagari. In the MUCS training tex
 [labels.py](../../training/labels.py) applies it.
 
 - Hindi words are in Devanagari, English words in lowercase Latin letters.
-- It removes punctuation. The model must keep writing it (decided on 2026-12-31). [punctuate.py](../../training/punctuate.py) copies the marks of the published model into the labels ([experiment 006](../experiments/006-punctuation.md)). It is now running on the train and dev parts of MUCS, AMI and IndicVoices. It writes `PART.marked.jsonl` beside each input (decided on 2026-12-31, `.` as the full stop, English in lowercase).
+- It removes punctuation. The model must keep writing it (decided on 2026-12-31). [punctuate.py](../../training/punctuate.py) copies the marks of the published model into the labels ([experiment 006](../experiments/006-punctuation.md)). It ran on the train and dev parts of all four sets. It writes `PART.marked.jsonl` beside each input (decided on 2026-12-31, `.` as the full stop, English in lowercase).
 - A clip whose text cannot be trusted is dropped. On 2026-12-31 this was 8.99% of the 52,825 MUCS training clips and 4.00% of the 445,160 IndicVoices training clips (`to_label()` run on each transcript).
 - Known limit: some English words stay in Devanagari.
 - For IndicVoices it reads `unsanitized_normalized`, such as `टाइम [time]`. For all sets it also uses the word lists `training/labels_*.txt`.
