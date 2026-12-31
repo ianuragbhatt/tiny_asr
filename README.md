@@ -65,3 +65,4 @@ The benchmark downloads about 190 MB of human recordings (FLEURS) on its first r
 - `src/tiny_asr/models.py` maps languages to model files, at a fixed revision.
 - `src/tiny_asr/audio.py` reads files and the microphone.
 - `src/tiny_asr/cli.py` is the `stt` command.
+- `examples/swift/run.sh` calls the engine from a Swift program.

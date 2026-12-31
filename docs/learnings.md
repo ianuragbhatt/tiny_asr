@@ -89,6 +89,41 @@ It can still lose a clause. Remove the workarounds when the issue is fixed, afte
 - NVIDIA's demo with 8 computer voices: 6 found.
 - When voices overlap, only the clearest one is written.
 
+## Hint words
+
+The engine takes a list of words to lean towards (`tinyasr_file_set_context`, `tinyasr_session_set_context`). It needs no training. The `stt` command does not use it yet.
+
+Test: 50 Hindi words that the model often got wrong, on 100 FLEURS clips, spelling differences forgiven. The words occur 66 times.
+
+| Score | Hint words right | Wrongly added | WER |
+|---|---|---|---|
+| No hints | 9 | 0 | 8.9% |
+| Default | 21 | 0 | 8.4% |
+| 3 | 27 | 7 | 8.3% |
+| 5 | 32 | 794 | 44.4% |
+
+- Use the default score. A high score ruins the text.
+- Hints fix specific words, such as names. They do not make Hindi better in general.
+- This is a best case, because we chose words that the model missed. Some gains may be a preferred spelling.
+- Not tested: live mode, Arabic, and English words inside Hindi. A user reports that hints do nothing in Italian ([issue 134](https://github.com/dkaraush/tinyasr/issues/134)).
+
+## Fine-tuning
+
+Possible, but not tried. Try hint words and score a real meeting first.
+
+- The [official scripts](https://huggingface.co/TelegramMessenger/TinyASR/blob/main/train/README.md) need Linux and an NVIDIA graphics card. This Mac cannot run them.
+- The Hindi checkpoint is rebuilt from the small shipped model, so training needs `--partial-init`.
+- The scripts need fixes. See the [open fix](https://huggingface.co/TelegramMessenger/TinyASR/discussions/1) and the list on the [Hinglish model page](https://huggingface.co/Hithere07/vani-tinyasr-en-hi-te-roman).
+
+What other people report (we did not check it):
+
+- [Tamil with English](https://huggingface.co/brightdesk-solutions/tinyasr-tamil-finetune): WER on conversations fell from 61.5% to 29.4%. On FLEURS read speech it rose from 25.7% to 27.8%.
+- Hinglish in Latin letters: 139 hours of audio, about $4.50 of rented GPU time. No WER is published.
+- Persian: WER halved on its own test set, but the author of TinyASR saw no difference on FLEURS and Common Voice ([issue 20](https://github.com/dkaraush/tinyasr/issues/20)). Judge a fine-tuned model on audio from a different source than its training data.
+- [BuilderHelm/TinyASR-Hindi](https://huggingface.co/BuilderHelm/TinyASR-Hindi) is an unmodified copy, not a fine-tuned model.
+
+Open data to look at: [Vaani](https://huggingface.co/datasets/ARTPARK-IISc/Vaani) and [IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices).
+
 ## Models we did not test
 
 | Model | Download | Note |
@@ -117,6 +152,7 @@ Smaller audio chunks did not lower the memory use.
 - **Live text comes at each pause.** With `--speakers` it comes about one second later.
 - **Memory is the main cost of speakers.** An option is live text without speakers, then speakers after the meeting.
 - **Let people choose the main language of the meeting.** This helps most for Arabic.
+- **A Swift app does not need Python.** `examples/swift` links the engine as a static library. On short computer-voice clips, three models and the language detector loaded in 0.24 s and peak memory was 249 MB.
 - **Check the platform first.** The TinyASR engine supports mobile, desktop and browser. The speaker model here is the MLX version, which needs Apple Silicon. Other versions exist (ONNX, Core ML, GGUF), and we have not tried them.
 - **Licenses.** TinyASR is Apache 2.0. The model card of Nemotron 3 Diarization allows commercial use.
 
