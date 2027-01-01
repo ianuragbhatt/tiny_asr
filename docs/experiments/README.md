@@ -12,6 +12,7 @@ Each experiment or training run has one page. Failures count as much as successe
 | [006](006-punctuation.md) | 2026-12-31 | Punctuation for the training labels | Works by eye. Done on the full data |
 | [007](007-first-trial.md) | 2026-12-31 | First trial runs | Done. No run passes the rule |
 | [008](008-label-spelling.md) | 2027-01-01 | Spelling fix for the training labels | Files made. Effect not tested |
+| [009](009-fourth-trial.md) | 2027-01-01 | Fourth trial: repaired labels, then averaging | Planned. No result yet |
 
 ## Page template
 

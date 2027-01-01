@@ -152,6 +152,7 @@ Keep the files under `training/work/`, so that the container can see them. Read 
 | `make_mix.py` | Picks and joins the clips of a run |
 | `checks/heldout.py` | Scores on held-out clips, and the rule for "better" |
 | `export.py` | Turns a checkpoint into a model file for the engine |
+| `average.py` | Averages a fine-tuned checkpoint with the published weights |
 | `pack_run.py` | Packs an ended run for Hugging Face, without private details |
 | `model-card.md` | The model card of [the Hugging Face repository](https://huggingface.co/ianuragbhatt/tiny-asr-hindi-english) |
 | `pyproject.toml`, `uv.lock` | Packages that the image lacks |

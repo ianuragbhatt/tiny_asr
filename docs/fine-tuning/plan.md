@@ -10,7 +10,7 @@ The order of work. Steps and design points are proposals unless this page says t
 | 2 | Docs and experiment log | A new developer can follow them | Done |
 | 3 | Choose training speech and check licences | Each set has a licence that allows publishing | Done: sets chosen and downloaded ([data.md](data.md)) |
 | 4 | Prepare the speech | No test clip is in it | Done: four sets prepared, with punctuation ([data.md](data.md#prepared-clips)) |
-| 5 | Small trials, one per DGX Spark | One setting beats the baselines | Done: no run passes the rule. The maintainer decides what follows ([007](../experiments/007-first-trial.md)) |
+| 5 | Small trials, one per DGX Spark | One setting beats the baselines | Three runs done, none passes ([007](../experiments/007-first-trial.md)). A fourth is approved, no result yet ([009](../experiments/009-fourth-trial.md)) |
 | 6 | Full training | Starts after approval | Not started |
 | 7 | Final public and private tests, then publish | The model passes the marks below | Not started |
 
@@ -27,6 +27,7 @@ The order of work. Steps and design points are proposals unless this page says t
   - Three trials of about 1,500 steps with different learning rates, as separate runs on two DGX Sparks, named `007-first-trial-a`, `-b` and `-c`.
   - The full training of 10,000 steps starts only if a trial beats the published model on held-out clips and still writes punctuation. Otherwise the work stops until the maintainer decides.
   - The trials use all four sets. SPRING-INX is left out if its check shows poor quality. It was judged good enough.
+  - A fourth trial, approved on 2027-01-01: repaired labels, rate 0.0015, then averaged half and half with the published weights ([experiment 009](../experiments/009-fourth-trial.md)). If the average passes the rule, the full training starts. Otherwise nothing starts.
   - Only the Hindi package is trained. English and Arabic stay as published.
 - A private check with a few real meetings, recorded with everyone's agreement. These recordings are never used for training and never published.
 
