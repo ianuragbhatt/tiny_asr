@@ -25,7 +25,7 @@ The official `prepare_cuts.py` reads JSON lines with `audio` and `text`, and opt
 | MUCS | all files in `data/` | CC BY-SA 4.0 |
 | AMI | `ihm/` train and validation, not test | CC BY 4.0 |
 
-Vaani is kept for later. The shares of the mix are not decided.
+Vaani was kept for later. On 2027-01-01 the maintainer approved its download: the Hindi part of `Vaani-transcription-part`, version `418f8f160c6effbb9fd15d3bf54c9d39508e81bc`. Status: downloading, label rules being written. The next training run is not approved. The shares of the mix are not decided.
 
 Get them from the main folder. Versions and sizes are in [fetch_data.py](../../training/fetch_data.py). The files go to `training/work/data/`, which Git ignores.
 

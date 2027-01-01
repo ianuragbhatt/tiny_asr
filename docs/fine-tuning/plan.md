@@ -11,7 +11,7 @@ The order of work. Steps and design points are proposals unless this page says t
 | 3 | Choose training speech and check licences | Each set has a licence that allows publishing | Done: sets chosen and downloaded ([data.md](data.md)) |
 | 4 | Prepare the speech | No test clip is in it | Done: four sets prepared, with punctuation ([data.md](data.md#prepared-clips)) |
 | 5 | Small trials, one per DGX Spark | One setting beats the baselines | Done: the averaged model of the fourth trial passes the rule ([007](../experiments/007-first-trial.md), [009](../experiments/009-fourth-trial.md)) |
-| 6 | Full training | Starts after approval | Done: the averaged model passes the rule, and is experimental ([010](../experiments/010-full-training.md)) |
+| 6 | Full training | Starts after approval | Done: the averaged model passes the rule, and is recommended for mixed Hindi-English speech ([010](../experiments/010-full-training.md)) |
 | 7 | Final public and private tests, then publish | The model passes the marks below | Public benchmarks measured. Private test not started |
 
 ## Decided
@@ -20,7 +20,7 @@ The order of work. Steps and design points are proposals unless this page says t
 - The project is completely open source.
 - The code is [Apache 2.0](../../LICENSE). Data sets keep their own licences. Decided on 2026-12-31:
   - MUCS training data may be used, so published models use [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-  - The first mix is SPRING-INX Hindi, IndicVoices Hindi, MUCS and the headset part of AMI. Vaani is kept for later. The shares of the mix are not decided.
+  - The first mix is SPRING-INX Hindi, IndicVoices Hindi, MUCS and the headset part of AMI. Vaani is kept for later (download approved on 2027-01-01). The shares of the mix are not decided.
   - Training labels always write English words in Latin letters.
   - The fine-tuned model must keep writing punctuation. The marks are copied into the prepared sets, with `.` as the full stop and English in lowercase.
   - The terms of IndicVoices, Vaani-transcription-part and Vaani-Benchmark-V1.0 are accepted.
@@ -71,6 +71,11 @@ At about 2.3 s for each step ([experiment 005](../experiments/005-training-setup
 - We do not know if TinyASR's own training data contains the MUCS tutorials.
 - With detection, a mixed sentence may go to the English model, which does badly on it (71.7% WER on `mucs`).
 
-## Open decisions
+## Next steps
 
-- The next step: a test on real conversations, a 4-bit export, or more varied Hindi data such as the Vaani training set.
+In this order:
+
+1. Done: the recommended model at 4 bits fails, and only the 8-bit file stays published ([experiment 011](../experiments/011-four-bits.md)).
+2. Prepare the Hindi Vaani training set. Downloading.
+3. Write a plan for a next run. The maintainer must approve it before the start. A short run with quantization-aware training, for the 4-bit file, is also proposed and not approved.
+4. Test on private conversations, when the maintainer has recordings.

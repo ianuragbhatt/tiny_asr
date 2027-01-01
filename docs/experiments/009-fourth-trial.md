@@ -73,6 +73,8 @@ From [experiment 007](007-first-trial.md). Change from the published model on th
 
 Measured once, for the average only. The run alone was not measured. Word error rate in percent, forgiving / exact, 8 bits, setting `hi` (`bench/public.py score` on `bench/data/runs/009-fourth-trial-half/`). The other two columns are from [experiment 007](007-first-trial.md#public-benchmarks).
 
+**Note, 2027-01-01.** Our models were compared at 8 bits with the published 4-bit file (4 bits for the encoder, 8 for the rest).
+
 | Set | Published | Average of `b` | Average of 009 |
 |---|---|---|---|
 | MUCS, Hindi with English | 14.9 / 19.4 | 12.1 / 15.1 | 12.5 / 15.6 |

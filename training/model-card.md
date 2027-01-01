@@ -50,7 +50,7 @@ Each folder has:
 
 ## Scores
 
-Word error rate in percent, forgiving / exact. Lower is better. All at 8 bits with the setting `hi`. "Published" is the Hindi model `hi-mr-ur` before fine-tuning. "Forgiving" accepts Hindi spelling variants and an English word written in Hindi letters. The data versions and rules are in [the benchmark page](https://github.com/ianuragbhatt/tiny_asr/blob/main/bench/README.md).
+Word error rate in percent, forgiving / exact. Lower is better. All with the setting `hi`. Our models are at 8 bits. "Published" is the shipped Hindi model `hi-mr-ur` before fine-tuning, with 4 bits for the encoder and 8 bits for the rest. "Forgiving" accepts Hindi spelling variants and an English word written in Hindi letters. The data versions and rules are in [the benchmark page](https://github.com/ianuragbhatt/tiny_asr/blob/main/bench/README.md).
 
 | Test set | Published | 009 average | 010 average | 010 alone |
 |---|---|---|---|---|
@@ -103,7 +103,7 @@ The punctuation in the labels was copied from the output of the published model.
 - On our own held-out clips, the MUCS gain of `010-full-training-half` is 4.4 points with our choice of clips and 0.6 points on the clips that the published model hears. See [experiment 010](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/010-full-training.md#the-second-condition).
 - On public read Hindi, exact WER is 2.2 to 3.2 points worse than the published model.
 - The models write fewer numbers as digits. Numbers come out as words more often. This is strongest in `010-full-training`.
-- Only an 8-bit model file is given. A 4-bit export was not measured.
+- **The gain needs the larger file.** Our model file is about 54 MiB, and the published model is about 30 MiB. We give only the 8-bit file. Rounded to 4 bits, the size of the published model, our model keeps about a quarter of its gain on our held-out clips. At that size it is better than the published model on MUCS (13.7% against 14.9%) and Vaani (13.1% against 13.9%), and slightly worse on the three read Hindi sets (forgiving). See [experiment 011](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/011-four-bits.md).
 - `fleurs-en` and the setting `hi,en,ar` were not measured.
 - The forgiving score also accepts a few wrong words. See [experiment 004](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/004-baseline-validation.md).
 

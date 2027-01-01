@@ -49,6 +49,8 @@ uv run --no-sync python training/checks/heldout.py judge 007-first-trial-a-8bit
 
 Trials are judged at 8 bits, because the usual 4 bits may hide a small gain.
 
+**Note, 2027-01-01.** Our models were compared at 8 bits with the published 4-bit file (4 bits for the encoder, 8 for the rest). This holds for the scores on this page.
+
 ## The rule for "better"
 
 [heldout.py](../../training/checks/heldout.py), function `verdict()`. All rates are forgiving word error rates, in points. A model is better only if all of these hold:

@@ -125,6 +125,8 @@ The four-set average passes each way.
 
 Measured once. Forgiving / exact WER in percent, 8 bits, setting `hi` (`bench/public.py score` on `bench/data/runs/010-full-training-half/` and `010-full-training/`). The run alone was **not** planned on this page. It was added because the run is uploaded too, and it did not change the choice.
 
+**Note, 2027-01-01.** Our models were compared at 8 bits with the published 4-bit file (4 bits for the encoder, 8 for the rest).
+
 | Set | Published | Average of 009 | Average of 010 | 010 alone |
 |---|---|---|---|---|
 | MUCS, Hindi with English | 14.9 / 19.4 | 12.5 / 15.6 | 12.0 / 15.0 | 12.4 / 15.6 |
