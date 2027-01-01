@@ -1,6 +1,8 @@
 # 008. Spelling fix for the training labels
 
-Date: 2027-01-01. Status: done for the labels. The effect on a model is not tested.
+Date: 2027-01-01. Status: done for the labels. The effect on a model is small, see the note below.
+
+**Note, 2027-01-01.** [Experiment 009](009-fourth-trial.md) trained on these labels. Against run `b`, the results changed by 0.3 points or less. Sloppy spelling was not the main cause of the loss on read Hindi. The text below was written before that run.
 
 ## Question
 

@@ -10,8 +10,8 @@ The order of work. Steps and design points are proposals unless this page says t
 | 2 | Docs and experiment log | A new developer can follow them | Done |
 | 3 | Choose training speech and check licences | Each set has a licence that allows publishing | Done: sets chosen and downloaded ([data.md](data.md)) |
 | 4 | Prepare the speech | No test clip is in it | Done: four sets prepared, with punctuation ([data.md](data.md#prepared-clips)) |
-| 5 | Small trials, one per DGX Spark | One setting beats the baselines | Three runs done, none passes ([007](../experiments/007-first-trial.md)). A fourth is approved, no result yet ([009](../experiments/009-fourth-trial.md)) |
-| 6 | Full training | Starts after approval | Not started |
+| 5 | Small trials, one per DGX Spark | One setting beats the baselines | Done: the averaged model of the fourth trial passes the rule ([007](../experiments/007-first-trial.md), [009](../experiments/009-fourth-trial.md)) |
+| 6 | Full training | Starts after approval | Approved and planned, no result yet ([010](../experiments/010-full-training.md)) |
 | 7 | Final public and private tests, then publish | The model passes the marks below | Not started |
 
 ## Decided

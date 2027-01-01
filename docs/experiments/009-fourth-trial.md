@@ -1,6 +1,6 @@
 # 009. Fourth trial: repaired labels, then averaging
 
-Date: 2027-01-01. Status: planned. No result yet. This page was written before any result.
+Date: 2027-01-01. Status: done. The average passes the rule, the run alone does not. The sections up to "What it is compared with" were written before any result.
 
 ## Question
 
@@ -48,4 +48,35 @@ From [experiment 007](007-first-trial.md). Change from the published model on th
 
 ## Result
 
-None yet.
+**The average passes the rule. The run alone does not**, because FLEURS rose by 1.5 points and 1.0 is allowed. Change from the published model on the held-out clips, forgiving WER, in points:
+
+| | Run 009 alone | Run `b` alone | Average of 009 | Average of `b` |
+|---|---|---|---|---|
+| Average of MUCS, IndicVoices, SPRING-INX and AMI | -3.3 | -3.3 | -2.9 | -3.1 |
+| MUCS | -3.6 | -3.5 | -3.5 | -3.5 |
+| IndicVoices | -2.7 | -2.9 | -2.2 | -2.4 |
+| SPRING-INX | -1.2 | -1.2 | -1.7 | -1.9 |
+| AMI | -5.6 | -5.6 | -4.4 | -4.5 |
+| FLEURS | +1.5 | +1.7 | -0.2 | +0.1 |
+| IndicVoices, joined | -4.5 | -4.4 | -3.5 | -3.6 |
+| F1 of `.`, `,`, `?` | 0.97, 0.75, 0.75 | 0.97, 0.74, 0.73 | 0.97, 0.78, 0.73 | 0.98, 0.78, 0.73 |
+| Outputs with a digit, IndicVoices (published 91) | 33 | 38 | 72 | 71 |
+
+## What it shows
+
+- The repaired spelling changes little. Against `b`, FLEURS is 0.2 to 0.3 points better, and the other sets are equal or up to 0.2 points worse. No test shows that these small differences are real.
+- So sloppy spelling was **not** the main cause of the loss on read Hindi. The averaging is what makes the model pass.
+- The validation loss of run 009 ends higher than that of `b`, 0.1156 against 0.1092 (`run.log`). A likely reason, not proven: the dev labels keep the old spelling.
+- As written before the start, a pass here is weaker evidence than a first-time pass.
+
+## Retro
+
+**Expected and happened.** The repaired labels were meant to help with read Hindi. They changed little. The average passes.
+
+**What cost time.** Not recorded.
+
+**The next run changes.** The full training starts, see [experiment 010](010-full-training.md).
+
+## Next step
+
+[The full training](010-full-training.md).

@@ -11,8 +11,9 @@ Each experiment or training run has one page. Failures count as much as successe
 | [005](005-training-setup.md) | 2026-12-31 | Training setup from end to end | Done. Trains, saves, exports and runs in `stt`. No improvement shown |
 | [006](006-punctuation.md) | 2026-12-31 | Punctuation for the training labels | Works by eye. Done on the full data |
 | [007](007-first-trial.md) | 2026-12-31 | First trial runs | Done. No run passes the rule |
-| [008](008-label-spelling.md) | 2027-01-01 | Spelling fix for the training labels | Files made. Effect not tested |
-| [009](009-fourth-trial.md) | 2027-01-01 | Fourth trial: repaired labels, then averaging | Planned. No result yet |
+| [008](008-label-spelling.md) | 2027-01-01 | Spelling fix for the training labels | Files made. Little effect on a trial |
+| [009](009-fourth-trial.md) | 2027-01-01 | Fourth trial: repaired labels, then averaging | Done. The average passes the rule, the run alone does not |
+| [010](010-full-training.md) | 2027-01-01 | Full training | Planned. No result yet |
 
 ## Page template
 

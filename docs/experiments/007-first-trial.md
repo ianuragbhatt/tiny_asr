@@ -131,6 +131,8 @@ So 74 of the 175 added errors are spelling signs.
 
 **A possible source, inferred and not proven.** The labels may spell differently from the published model. In clips of the mix where both texts have the same neighbour words and the published model writes `कि`, the label writes `की` in 1,281 of 2,915 cases in SPRING-INX, 315 of 5,605 in IndicVoices and 24 of 2,355 in MUCS. A fix of the labels is being tested.
 
+**Note, 2027-01-01.** [Experiment 009](009-fourth-trial.md) ran with repaired labels. It changed little, so sloppy spelling was not the main cause of the loss on read Hindi.
+
 ## Extra test: averaging `b` with the published weights
 
 **This test is not a trial.** It was not planned before the trials, and it was made after the result of `b` was seen. It does not start the full training. No training ran.
@@ -193,3 +195,5 @@ No run passes, so the maintainer decides. Open questions:
 - Should averaging with the published weights be a planned step, with a rule that is fixed before the result? The test above was not planned.
 - Is the rule the right one for this goal? A change now would come after the results.
 - Or does the work stop with the published model?
+
+**Note, 2027-01-01.** [Experiment 009](009-fourth-trial.md) answers the first question: the repaired labels alone do not keep FLEURS within the limit. Averaging was a planned step there, and it passes.
