@@ -2,7 +2,8 @@
 
     ./container.sh .venv/bin/python make_mix.py work/trials/mix mucs/train.filtered.jsonl=70 ami/train.marked.jsonl=38
 
-Each file is in work/prepared, and the number is the hours to take from it, so the hours are the shares of the mix. The
+Each file is in work/prepared, and the number is the hours to take from it, so the hours are the shares of the mix.
+FILE=640:93 takes 640 hours and gives them the share of 93: the trainer then repeats small sets more often. The
 clips are put in a fixed random order: the trainer reads its files from the top, and the prepared files are sorted by
 speaker. Every run that uses the same folder trains on the same clips. ids.txt lists them, and its checksum is printed.
 audio.txt lists their files, from the main folder, to copy them to another computer.
@@ -143,14 +144,16 @@ def main(folder: str, *shares: str) -> None:
     folder.mkdir(parents=True)
     mix, ids, train, dev = {}, [], [], []
     for file, hours in (share.split("=") for share in shares):
+        hours, _, share = hours.partition(":")
         file = PREPARED / file
         name = file.parent.name
         clips = first(read(file), float(hours))
         ids += [row["id"] for row in clips]
         rows = join_half(clips, folder / "joined" / name)
         cuts(rows, folder / f"{name}.jsonl.gz")
-        mix[str(folder / f"{name}.jsonl.gz")] = len(rows)  # the trainer draws pieces, not hours, in these proportions
         found = sum(row["duration"] for row in rows) / 3600
+        # The trainer draws pieces, not hours, in these proportions.
+        mix[str(folder / f"{name}.jsonl.gz")] = round(len(rows) * float(share) / found) if share else len(rows)
         print(f"{name}: {len(clips)} clips in {len(rows)} pieces, {found:.1f} h", flush=True)
         held_out = [file.with_name(f"dev.{kind}.jsonl") for kind in ("filtered", "marked")]
         dev += read(next(filter(Path.exists, held_out)))[:DEV_CLIPS]
