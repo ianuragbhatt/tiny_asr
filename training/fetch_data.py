@@ -1,9 +1,9 @@
-"""Download the training speech at fixed versions, about 115 GB. Safe to stop and run again. Run it from the main folder.
+"""Download the training speech at fixed versions, about 230 GB. Safe to stop and run again. Run it from the main folder.
 
     uv run python training/fetch_data.py              all sets
-    uv run python training/fetch_data.py spring       one set: spring, indicvoices, mucs or ami
+    uv run python training/fetch_data.py spring       one set: spring, indicvoices, mucs, ami or vaani
 
-Accept the terms of IndicVoices on its Hugging Face page first, and log in with `uv run hf auth login`.
+Accept the terms of IndicVoices and Vaani-transcription-part on their Hugging Face pages first, and log in with `uv run hf auth login`.
 The sets, their licences and what they are for: docs/fine-tuning/data.md
 """
 
@@ -22,6 +22,7 @@ HUB = {  # set: (Hugging Face dataset, version, files)
     "indicvoices": ("ai4bharat/IndicVoices", "c96f9088f138cf89d419da7e8e643e1f05c00a87", ["hindi/*"]),
     "mucs": ("dianavdavidson/MUCS-Hinglish", "3c66ee127a7b0e0a746d4df1002858567135edc1", ["data/*"]),
     "ami": ("edinburghcstr/ami", "46f28f2503e2ec48f8867a84eef356c70476beab", ["ihm/train-*", "ihm/validation-*"]),
+    "vaani": ("ARTPARK-IISc/Vaani-transcription-part", "418f8f160c6effbb9fd15d3bf54c9d39508e81bc", ["audio/Hindi/*"]),
 }
 SPRING = "https://asr.iitm.ac.in/SPRING_INX/data"
 SPRING_FILES = {"SPRING_INX_Hindi_R1.tar.gz": 26_848_526_534, "SPRING_INX_Hindi_R2.tar.gz": 13_820_540_235}

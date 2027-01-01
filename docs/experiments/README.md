@@ -14,6 +14,7 @@ Each experiment or training run has one page. Failures count as much as successe
 | [008](008-label-spelling.md) | 2027-01-01 | Spelling fix for the training labels | Files made. Little effect on a trial |
 | [009](009-fourth-trial.md) | 2027-01-01 | Fourth trial: repaired labels, then averaging | Done. The average passes the rule, the run alone does not |
 | [010](010-full-training.md) | 2027-01-01 | Full training | Done. The planned average is recommended for mixed Hindi-English speech |
+| [011](011-four-bits.md) | 2027-01-01 | The recommended model at 4 bits | Planned |
 
 ## Page template
 
