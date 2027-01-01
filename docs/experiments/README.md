@@ -13,7 +13,7 @@ Each experiment or training run has one page. Failures count as much as successe
 | [007](007-first-trial.md) | 2026-12-31 | First trial runs | Done. No run passes the rule |
 | [008](008-label-spelling.md) | 2027-01-01 | Spelling fix for the training labels | Files made. Little effect on a trial |
 | [009](009-fourth-trial.md) | 2027-01-01 | Fourth trial: repaired labels, then averaging | Done. The average passes the rule, the run alone does not |
-| [010](010-full-training.md) | 2027-01-01 | Full training | Planned. No result yet |
+| [010](010-full-training.md) | 2027-01-01 | Full training | Started on 2027-01-01. No result yet |
 
 ## Page template
 

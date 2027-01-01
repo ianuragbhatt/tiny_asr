@@ -6,9 +6,9 @@ The goal is fewer errors on meeting conversation, with a small model that we can
 
 ## Status
 
-- **There is no recommended fine-tuned model yet.** The models of three trial runs are experimental ([Hugging Face](https://huggingface.co/ianuragbhatt/tiny-asr-hindi-english)).
+- **There is no recommended fine-tuned model yet.** The models of four trial runs are experimental ([Hugging Face](https://huggingface.co/ianuragbhatt/tiny-asr-hindi-english)).
 - The scores of the shipped models are measured. They are the starting point.
-- Four trial runs are done. None passes the rule for "better" alone ([experiment 007](docs/experiments/007-first-trial.md)). The fourth passes it after averaging with the published weights ([experiment 009](docs/experiments/009-fourth-trial.md)). The full training is planned ([experiment 010](docs/experiments/010-full-training.md)).
+- Four trial runs are done. None passes the rule for "better" alone ([experiment 007](docs/experiments/007-first-trial.md)). The fourth passes it after averaging with the published weights ([experiment 009](docs/experiments/009-fourth-trial.md)). The full training has started ([experiment 010](docs/experiments/010-full-training.md)).
 - A short run on tiny data saved checkpoints. It does not show learning. A trained checkpoint exported and ran in `stt`. No improvement is shown ([experiment 005](docs/experiments/005-training-setup.md)).
 - Licence: [Apache 2.0](LICENSE) for the code, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) for published models.
 

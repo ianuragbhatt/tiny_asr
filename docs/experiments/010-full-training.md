@@ -1,6 +1,6 @@
 # 010. Full training
 
-Date: 2027-01-01. Status: planned. No result yet. This page was written before the start.
+Date: 2027-01-01. Status: started on 2027-01-01. No result yet. This page was written before the start.
 
 ## Question
 
@@ -30,7 +30,26 @@ One-time checks of the mix:
 - No whole text is shared with FLEURS, Common Voice or Kathbath.
 - 342 clips share a short stock phrase with MUCS. 282 of them were in the trial mix.
 
-The run uses one DGX Spark or both. A short measurement decides.
+The run uses both DGX Sparks (code as of commit `15d5743`):
+
+```sh
+OTHER=second-computer THERE=FOLDER ./trial_both.sh 010-full-training 0.0015 10000 work/trials/mix-full
+```
+
+A short test before the start (`training/work/trials/both-test/logs/`):
+
+| Measure | One computer | Both |
+|---|---|---|
+| Time for each step, steps 22 to 80 | 2.25 s | 1.22 s |
+| Validation loss at step 80 | 0.1412 | 0.1378 |
+| Audio for each GPU in a step | 553 s | 275 s and 274 s |
+
+- Both together are 1.85 times as fast. The two GPUs read different clips.
+- The weights on both computers had equal checksums every 20 steps. A network test gave 162 Gbit/s.
+- Failures were tested. When one side was killed, the run ended in 3 s. When one side froze, it ended in about 2 minutes. A run from both can continue with `trial.sh` on one GPU.
+- **Limit.** The trials ran on one GPU. On two, the gradients of the two halves are averaged, so the run is not exactly a longer trial.
+
+The estimate for 10,000 steps is 3.4 to 3.7 hours.
 
 ## Decided before the start
 

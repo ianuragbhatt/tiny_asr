@@ -69,11 +69,25 @@ From [experiment 007](007-first-trial.md). Change from the published model on th
 - The validation loss of run 009 ends higher than that of `b`, 0.1156 against 0.1092 (`run.log`). A likely reason, not proven: the dev labels keep the old spelling.
 - As written before the start, a pass here is weaker evidence than a first-time pass.
 
+## Public benchmarks
+
+Measured once, for the average only. The run alone was not measured. Word error rate in percent, forgiving / exact, 8 bits, setting `hi` (`bench/public.py score` on `bench/data/runs/009-fourth-trial-half/`). The other two columns are from [experiment 007](007-first-trial.md#public-benchmarks).
+
+| Set | Published | Average of `b` | Average of 009 |
+|---|---|---|---|
+| MUCS, Hindi with English | 14.9 / 19.4 | 12.1 / 15.1 | 12.5 / 15.6 |
+| FLEURS Hindi | 7.5 / 12.2 | 7.8 / 14.2 | 7.8 / 14.3 |
+| Common Voice Hindi | 9.1 / 15.3 | 9.1 / 17.3 | 9.1 / 17.5 |
+| Kathbath Hindi | 7.1 / 12.6 | 7.0 / 14.2 | 7.0 / 14.4 |
+
+- Against the published model: 2.4 points better on mixed speech, within 0.3 points on read Hindi (forgiving), and worse on exact WER for read Hindi.
+- It is not better than the average of `b`: 0.4 points worse on MUCS, and equal on the other sets (forgiving). The repaired labels did not help here.
+
 ## Retro
 
 **Expected and happened.** The repaired labels were meant to help with read Hindi. They changed little. The average passes.
 
-**What cost time.** Not recorded.
+**What cost time.** The run took about 1 hour (`run.log`). Nothing else of note.
 
 **The next run changes.** The full training starts, see [experiment 010](010-full-training.md).
 
