@@ -1,6 +1,6 @@
 # Training data
 
-The sets of the first mix are chosen. On 2026-12-31, all four are downloaded and prepared, and punctuation is in the labels. The first [trial runs](../experiments/007-first-trial.md) used a part of the clips.
+The sets of the first mix are chosen. On 2026-12-31, all four are downloaded and prepared, and punctuation is in the labels. Vaani was added on 2027-01-01, see [Vaani](#vaani). The first [trial runs](../experiments/007-first-trial.md) used a part of the clips.
 
 ## Rules
 
@@ -25,7 +25,7 @@ The official `prepare_cuts.py` reads JSON lines with `audio` and `text`, and opt
 | MUCS | all files in `data/` | CC BY-SA 4.0 |
 | AMI | `ihm/` train and validation, not test | CC BY 4.0 |
 
-Vaani was kept for later. On 2027-01-01 the maintainer approved its download: the Hindi part of `Vaani-transcription-part`, version `418f8f160c6effbb9fd15d3bf54c9d39508e81bc`. Status: prepared, punctuation is next, see [Vaani](#vaani). The next training run is not approved. The shares of the mix are not decided.
+Vaani was kept for later. On 2027-01-01 the maintainer approved its download: the Hindi part of `Vaani-transcription-part`, version `418f8f160c6effbb9fd15d3bf54c9d39508e81bc`. Status: prepared, with punctuation and spelling, see [Vaani](#vaani). The next training run is not approved. The shares of the mix are not decided.
 
 Get them from the main folder. Versions and sizes are in [fetch_data.py](../../training/fetch_data.py). The files go to `training/work/data/`, which Git ignores.
 
@@ -115,13 +115,31 @@ Known limits:
 
 ## Vaani
 
-Free picture descriptions by one speaker, **not** conversation. Some clips are Garhwali or Bhojpuri. All 281 files (108 GB) are downloaded and prepared (`training/work/logs/prepare-vaani.log`). Status: prepared, punctuation is next. The next training run is not approved.
+Free picture descriptions by one speaker, **not** conversation. Some clips are Garhwali or Bhojpuri. All 281 files (108 GB) are downloaded and prepared (`training/work/logs/prepare-vaani.log`). Status: prepared, with punctuation and spelling. The next training run is not approved.
 
 - Train: 661,593 clips and 1,003.78 h go in. 625,666 clips and 938.01 h come out, from 62,603 speakers.
 - Dev: 1,022 clips, 1.63 h, 118 speakers.
 - Checked on the result: no benchmark speaker, benchmark text or benchmark file name, no speaker in both parts and no double id.
 - English words are about 11% of the words in the labels (two random samples of 20,000 clips: 10.8% and 11.0%).
 - The prepared set takes 103 GB.
+
+**Punctuation and spelling**, done on 2027-01-01 with [punctuate.py](../../training/punctuate.py) and [respell.py](../../training/respell.py). The files are `train.marked.jsonl`, `train.spelled.jsonl` and `dev.marked.jsonl`.
+
+| | Train | Dev |
+|---|---|---|
+| Marks copied | 619,529 | 1,009 |
+| Only a full stop at the end | 6,137 (0.98%) | 13 |
+
+- The punctuation changed no label word and no other field, and every label ends with `.` or `?`. In train, 249,946 labels have a comma, 71 end with `?`, and in 177 clips the model wrote nothing.
+- Spelling changed 412,709 of 9,719,442 words in train (4.25%), most often `यहां` to `यहाँ`, `है` to `हैं` and `नजर` to `नज़र`.
+- The mean clip is 5.4 s.
+
+One-time checks of the quality:
+
+- In 2,496 clips (0.40%) the label lacks 4 or more words in a row that the published model hears (`lacks_speech` in `prepare_spring.py`).
+- Forgiving difference between label and published model, on 4,000 random clips: Vaani 12.0%, IndicVoices 16.3%, MUCS 16.1%. This is agreement with the model, not an error rate.
+- **Some labels stop before the last spoken word.** For example, the label has `लिखा हुआ` and the model hears `लिखा हुआ है`. Of 20,000 random clips of each set, those with copied marks were compared (18,459 to 19,798). The published model has more words at the end in 10.3% of Vaani, 9.3% of MUCS, 8.3% of SPRING-INX and 5.1% of IndicVoices. In Vaani the extra word is mostly `है` or `हैं`. No clip was listened to. The word may be cut off in the audio, or the annotator left it out, or the model adds it.
+- Nothing is dropped yet. The proposal for a next run is to leave out these clips and the 2,496 clips. That run is not approved.
 
 **Overlap with the benchmark.** The publisher calls the benchmark a separate collection. That is not so for `Vaani-transcription-part`. In its first 108 of 281 files, 304 of the 5,050 benchmark clips are the same clips (12 of them compared by their audio). In all files, 2,345 training clips belonged to benchmark speakers and were dropped.
 
@@ -151,9 +169,9 @@ English words can be in Latin letters or in Devanagari. In the MUCS training tex
 [labels.py](../../training/labels.py) applies it.
 
 - Hindi words are in Devanagari, English words in lowercase Latin letters.
-- It removes punctuation. The model must keep writing it (decided on 2026-12-31). [punctuate.py](../../training/punctuate.py) copies the marks of the published model into the labels ([experiment 006](../experiments/006-punctuation.md)). It ran on the train and dev parts of all four sets. It writes `PART.marked.jsonl` beside each input (decided on 2026-12-31, `.` as the full stop, English in lowercase).
+- It removes punctuation. The model must keep writing it (decided on 2026-12-31). [punctuate.py](../../training/punctuate.py) copies the marks of the published model into the labels ([experiment 006](../experiments/006-punctuation.md)). It ran on the train and dev parts of MUCS, AMI, IndicVoices, SPRING-INX and Vaani. It writes `PART.marked.jsonl` beside each input (decided on 2026-12-31, `.` as the full stop, English in lowercase).
 - A clip whose text cannot be trusted is dropped. On 2026-12-31 this was 8.99% of the 52,825 MUCS training clips and 4.00% of the 445,160 IndicVoices training clips (`to_label()` run on each transcript).
-- [respell.py](../../training/respell.py) then takes the spelling of the published model where only confusable signs differ, and writes `train.spelled.jsonl` ([experiment 008](../experiments/008-label-spelling.md)). [Experiment 009](../experiments/009-fourth-trial.md) trained on them and found little effect.
+- [respell.py](../../training/respell.py) then takes the spelling of the published model where only confusable signs differ, and writes `train.spelled.jsonl` ([experiment 008](../experiments/008-label-spelling.md)). [Experiment 009](../experiments/009-fourth-trial.md) trained on them and found little effect. It ran on the train parts of MUCS, IndicVoices, SPRING-INX and Vaani, and not on AMI.
 - Known limit: some English words stay in Devanagari.
 - For IndicVoices it reads `unsanitized_normalized`, such as `टाइम [time]`. For all sets it also uses the word lists `training/labels_*.txt`.
 
