@@ -61,6 +61,8 @@ Trials are judged at 8 bits, because the usual 4 bits may hide a small gain.
 
 The marks in the labels come from the published model, so item 5 measures agreement with it. The rule leaves out clips with a digit, and MUCS clips whose label neither model hears.
 
+**Note, 2027-01-01.** The MUCS gain depends on this choice of clips, see [experiment 010](010-full-training.md#the-second-condition).
+
 ## The published model on the held-out clips
 
 From `heldout.py judge`. FLEURS here shares no text with the FLEURS benchmark.

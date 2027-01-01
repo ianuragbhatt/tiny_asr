@@ -4,7 +4,7 @@ The goal is fewer errors on Hindi and English meeting conversation, with a small
 
 ## Status
 
-As of 2026-12-31. **There is no fine-tuned model yet.**
+As of 2027-01-01. **There are experimental fine-tuned models. None is recommended yet.**
 
 | Item | State |
 |---|---|
@@ -14,7 +14,7 @@ As of 2026-12-31. **There is no fine-tuned model yet.**
 | Save | A short test run saved checkpoints, [experiment 005](../experiments/005-training-setup.md) |
 | Export | A test checkpoint exported and ran in `stt` |
 | Setup scripts in `training/` | Ran to the end. A run in an empty folder did not finish |
-| Trial runs | Done: the averaged model of the fourth trial passes the rule ([009](../experiments/009-fourth-trial.md)). Full training started, no result yet ([010](../experiments/010-full-training.md)) |
+| Trial runs | Done: the averaged model of the fourth trial passes the rule ([009](../experiments/009-fourth-trial.md)). Full training done, its model is experimental ([010](../experiments/010-full-training.md)) |
 | Training data | All four sets prepared, with punctuation, [data.md](data.md#prepared-clips) |
 | Licence | Code: [Apache 2.0](../../LICENSE). Published models: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 

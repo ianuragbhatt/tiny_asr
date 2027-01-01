@@ -1,6 +1,6 @@
 # 010. Full training
 
-Date: 2027-01-01. Status: started on 2027-01-01. No result yet. This page was written before the start.
+Date: 2027-01-01. Status: done. The planned average passes the rule and meets the second condition. The sections up to "Result" were written before the start or before the result.
 
 ## Question
 
@@ -60,4 +60,94 @@ The estimate for 10,000 steps is 3.4 to 3.7 hours.
 
 ## Result
 
-None yet.
+The run ran 10,000 steps on both computers in about 3 h 36 min and ended with `exit 0` (`training/work/exp/010-full-training/run.log`). Validation loss: 0.165 at the start, then 0.1182, 0.1149, 0.1104 and 0.1077 at the 10th, 20th, 30th and 40th validation.
+
+```sh
+cd training
+./container.sh .venv/bin/python average.py work/exp/010-full-training 10000 0.5 work/exp/010-full-training-half/checkpoint-10000.pt
+cd ..
+uv run --no-sync python training/checks/heldout.py judge 010-full-training-half-8bit 010-full-training-8bit
+```
+
+### Held-out clips
+
+**The planned average passes every item of the [rule](007-first-trial.md#the-rule-for-better).** Change from the published model, forgiving WER, in points (95% interval):
+
+| Set | Change |
+|---|---|
+| MUCS | -4.4 (-6.1 to -2.8) |
+| IndicVoices | -3.3 (-4.2 to -2.5) |
+| SPRING-INX | -2.7 (-3.8 to -1.7) |
+| AMI | -5.8 (-7.1 to -4.4) |
+| FLEURS | 0.0 (-0.5 to +0.4) |
+| IndicVoices, joined | -5.0 (-6.9 to -3.3) |
+| Average of MUCS, IndicVoices, SPRING-INX and AMI | -4.0 (-4.7 to -3.4) |
+
+Its average of the four sets is 14.6% forgiving. F1 of `.`, `,` and `?` is 0.98, 0.78 and 0.75.
+
+For the record, not for the decision:
+
+| Model | Change of the four-set average | FLEURS |
+|---|---|---|
+| Average of step 2,500 | -3.3 | +0.2 |
+| Average of step 5,000 | -3.8 | 0.0 |
+| Average of step 7,500 | -3.9 | -0.1 |
+| Average of step 10,000 (the planned model) | -4.0 | 0.0 |
+| Run alone, not the planned model | -4.4 | +0.6 |
+
+The run alone passes the rule too. Most of the held-out gain is there at step 2,500.
+
+### The second condition
+
+The rule's script chooses slightly different clips for each model, so its averages are not exactly like for like. A one-time script, not in Git, scored the models of experiments 009 and 010 and the published model on identical clips. The average of 010 minus the average of 009, in points (95% interval):
+
+| Clips | Difference |
+|---|---|
+| Any of the new models or the published model hears the label | -1.1 (-1.4 to -0.8) |
+| The published model hears the label | -1.0 (-1.3 to -0.7) |
+| Nothing left out | -1.1 (-1.3 to -0.8) |
+
+The condition is met in all three.
+
+**Important limit: the MUCS gain depends on the choice of clips.** Against the published model, on MUCS:
+
+| Clips | Published | Average of 010 | Gain | Four-set average, change |
+|---|---|---|---|---|
+| With the choice of the rule | 16.3% | 11.9% | 4.4 | -4.0 |
+| The 998 clips that the published model hears | 10.9% | 10.3% | 0.6 | -3.1 |
+| Nothing left out | 26.7% | 22.3% | 4.4 | -4.0 |
+
+The four-set average passes each way.
+
+### Public benchmarks
+
+Measured once. Forgiving / exact WER in percent, 8 bits, setting `hi` (`bench/public.py score` on `bench/data/runs/010-full-training-half/` and `010-full-training/`). The run alone was **not** planned on this page. It was added because the run is uploaded too, and it did not change the choice.
+
+| Set | Published | Average of 009 | Average of 010 | 010 alone |
+|---|---|---|---|---|
+| MUCS, Hindi with English | 14.9 / 19.4 | 12.5 / 15.6 | 12.0 / 15.0 | 12.4 / 15.6 |
+| FLEURS Hindi | 7.5 / 12.2 | 7.8 / 14.3 | 7.9 / 14.4 | 9.1 / 17.6 |
+| Common Voice Hindi | 9.1 / 15.3 | 9.1 / 17.5 | 9.2 / 18.5 | 11.4 / 23.9 |
+| Kathbath Hindi | 7.1 / 12.6 | 7.0 / 14.4 | 6.9 / 15.0 | 8.0 / 17.9 |
+
+IndicVoices held-out outputs with a digit: published 91, average of 009 72, average of 010 63, run alone 18.
+
+## What it shows
+
+- Against the published model, the average is 2.9 points better on mixed speech. Read Hindi is within 0.4 points either way (forgiving). Exact WER on read Hindi is 2.2 to 3.2 points worse. Inferred, not proven: English words in Latin letters explain part of the exact loss.
+- Against the short runs: on MUCS it is 0.5 points better than the average of 009, but only 0.1 better than the average of `b` (12.1). Read Hindi is equal within 0.1. So about 4.4 times the data and 6.7 times the steps gave a clear gain on held-out clips from the training sources, and almost none on public sets. No interval was computed for the public sets.
+- The run alone is best on held-out clips and clearly worse on public read Hindi. Held-out clips come from the same sources as the training data, so they favour it. The planned average was the right choice.
+
+## Retro
+
+**Expected and happened.** The long run was meant to beat the average of 009 and pass the rule. It does both. The gain on public sets is small.
+
+**What went wrong.** The work folder on the second computer was deleted before one trainer log of that side was copied. Its console output is kept (`run.other.log`: 200 batch lines, 40 validations).
+
+**What cost time.** The run itself, about 3 h 36 min.
+
+**The next run changes.** Not decided.
+
+## Next step
+
+The planned model is the best candidate. It is still experimental: calling a model "recommended" is not approved, and the maintainer decides. Possible next steps are a test on real meetings, a 4-bit export, and more varied Hindi data such as Vaani.

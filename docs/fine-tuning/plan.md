@@ -11,8 +11,8 @@ The order of work. Steps and design points are proposals unless this page says t
 | 3 | Choose training speech and check licences | Each set has a licence that allows publishing | Done: sets chosen and downloaded ([data.md](data.md)) |
 | 4 | Prepare the speech | No test clip is in it | Done: four sets prepared, with punctuation ([data.md](data.md#prepared-clips)) |
 | 5 | Small trials, one per DGX Spark | One setting beats the baselines | Done: the averaged model of the fourth trial passes the rule ([007](../experiments/007-first-trial.md), [009](../experiments/009-fourth-trial.md)) |
-| 6 | Full training | Starts after approval | Started on 2027-01-01, no result yet ([010](../experiments/010-full-training.md)) |
-| 7 | Final public and private tests, then publish | The model passes the marks below | Not started |
+| 6 | Full training | Starts after approval | Done: the averaged model passes the rule, and is experimental ([010](../experiments/010-full-training.md)) |
+| 7 | Final public and private tests, then publish | The model passes the marks below | Public benchmarks measured. Private test not started |
 
 ## Decided
 
@@ -72,4 +72,5 @@ At about 2.3 s for each step ([experiment 005](../experiments/005-training-setup
 
 ## Open decisions
 
-None now.
+- Whether any model is called "recommended".
+- The next step: a test on real meetings, a 4-bit export, or more varied Hindi data such as Vaani.
