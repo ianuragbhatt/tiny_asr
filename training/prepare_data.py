@@ -17,8 +17,10 @@ from collections import Counter
 from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
+from functools import reduce
 from itertools import repeat
 from multiprocessing import get_context
+from operator import getitem
 from pathlib import Path
 
 import numpy as np
@@ -28,6 +30,7 @@ from scipy.signal import resample_poly
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "bench"))
+import labels_vaani  # noqa: E402
 from labels import to_label  # noqa: E402
 from score import words  # noqa: E402
 
@@ -45,17 +48,24 @@ class Layout:
     train: str
     dev: str
     text: str
-    speaker: str
+    speaker: str  # "audio.path": the speaker is in the name of the audio file, and speaker_in reads it
     recording: str | None = None
     audio: str = "audio"  # a column with the bytes of the file and its name, which is the clip id
     marked: str = ""  # a column with annotator marks that labels.py reads, when it is not the text column
     fastest: int = 30  # characters each second; a longer text cannot belong to its audio
     dev_one_in: int = 1  # the dev part takes one in this many speakers of the dev files
+    speaker_in: Callable[[str], str] = str
+    benchmark_speakers: Callable[[], frozenset[str]] = frozenset  # in neither part
+    label_of: Callable[[str], str | None] = to_label
+    plain: Callable[[str], str] = str  # the text without annotator marks, when the text column has them
+
+    def speaker_of(self, row: dict) -> str:
+        return self.speaker_in(reduce(getitem, self.speaker.split("."), row))
 
     def people(self, row: dict) -> set[tuple[str, str]]:
         """The speaker and the recording of a row. Neither may be in both parts."""
-        columns = {"speaker": self.speaker, "recording": self.recording}
-        return {(kind, row[column]) for kind, column in columns.items() if column}
+        recording = {("recording", row[self.recording])} if self.recording else set()
+        return {("speaker", self.speaker_of(row))} | recording
 
 
 SETS = {
@@ -76,6 +86,17 @@ SETS = {
         audio="audio_filepath",
         marked="unsanitized_normalized",
         dev_one_in=5,  # 512 of its 514 valid speakers also train; all of them would cost 193 h of 819 h
+    ),
+    "vaani": Layout(
+        "audio/Hindi/*.parquet",  # all three parts; the benchmark is another data set
+        "audio/Hindi/validation-*.parquet",
+        "transcript",
+        "audio.path",
+        dev_one_in=100,  # about 1.5 h from 110 speakers of 60 districts, when counted on the test files
+        speaker_in=labels_vaani.speaker,
+        benchmark_speakers=labels_vaani.benchmark_speakers,
+        label_of=labels_vaani.label_of,
+        plain=labels_vaani.plain,
     ),
 }
 
@@ -98,7 +119,8 @@ def benchmark_texts() -> frozenset[str]:
         references += [reference for _, _, reference in public.clips(name)]
         if len(references) == before:
             sys.exit(f"Benchmark {name} is not downloaded. Run: uv run python bench/public.py fetch")
-    return frozenset(filter(None, map(regular, references)))
+    texts = (text for entry in references for text in (entry if isinstance(entry, list) else [entry]))
+    return frozenset(filter(None, map(regular, texts)))
 
 
 def judge(
@@ -135,7 +157,13 @@ def write_part(file: Path, rows: list[dict]) -> None:
 
 
 def prepare_file(
-    file: Path, name: str, layout: Layout, out: Path, other_part: set, benchmark: frozenset[str], label_of: Callable
+    file: Path,
+    name: str,
+    layout: Layout,
+    out: Path,
+    other_part: set,
+    benchmark: frozenset[str],
+    benchmark_speakers: frozenset[str],
 ) -> tuple[list[dict], Counter]:
     """The kept rows of one parquet file, and the counts of clips and seconds in and out."""
     rows, counts = [], Counter()
@@ -150,8 +178,10 @@ def prepare_file(
             counts["clips in"] += 1
             counts["seconds in"] += seconds
             taken = bool(layout.people(row) & other_part)
-            text, marked = row[layout.text], row[layout.marked or layout.text]
-            reason, label = judge(text, marked, seconds, taken, layout.fastest, benchmark, label_of)
+            text, marked = layout.plain(row[layout.text]), row[layout.marked or layout.text]
+            reason, label = judge(text, marked, seconds, taken, layout.fastest, benchmark, layout.label_of)
+            if layout.speaker_of(row) in benchmark_speakers:
+                reason = "speaker of a benchmark"
             if not reason:
                 pcm = samples(data)
                 reason = "silent audio" if np.sqrt(np.mean(pcm**2)) < QUIETEST else None
@@ -162,7 +192,7 @@ def prepare_file(
             kept = {"id": f"{name}-{clip}", "audio": str(path.relative_to(out)), "text": label}
             soundfile.write(path, pcm, RATE, subtype="PCM_16")
             kept["duration"] = len(pcm) / RATE
-            kept["speaker"] = row[layout.speaker]
+            kept["speaker"] = layout.speaker_of(row)
             if layout.recording:
                 kept["recording"] = row[layout.recording]
             rows.append(kept)
@@ -171,9 +201,7 @@ def prepare_file(
     return rows, counts
 
 
-def prepare(
-    name: str, layout: Layout, data: Path, out: Path, benchmark: frozenset[str], label_of: Callable = to_label
-) -> dict[str, Counter]:
+def prepare(name: str, layout: Layout, data: Path, out: Path, benchmark: frozenset[str]) -> dict[str, Counter]:
     """Write OUT/train.jsonl and OUT/dev.jsonl from the files in DATA."""
     parts = {"dev": sorted(data.glob(layout.dev)), "train": sorted(data.glob(layout.train))}
     for part, files in parts.items():
@@ -183,14 +211,14 @@ def prepare(
     columns = [column for column in (layout.speaker, layout.recording) if column]
     held_out, left = set(), set()  # the people of the dev files: those of the dev part, and those left to train
     for file in parts["dev"]:
-        for row in parquet.read_table(file, columns=columns).to_pylist():
-            picked = zlib.crc32(row[layout.speaker].encode()) % layout.dev_one_in == 0
+        for row in parquet.ParquetFile(file).read(columns).to_pylist():
+            picked = zlib.crc32(layout.speaker_of(row).encode()) % layout.dev_one_in == 0
             (held_out if picked else left).update(layout.people(row))
-    totals = {}
+    totals, benchmark_speakers = {}, layout.benchmark_speakers()
     with ProcessPoolExecutor(WORKERS, get_context("forkserver")) as pool:  # a fork after pyarrow can hang
         for part, files in parts.items():
             excluded = held_out if part == "train" else left
-            fixed = (repeat(value) for value in (name, layout, out, excluded, benchmark, label_of))
+            fixed = (repeat(value) for value in (name, layout, out, excluded, benchmark, benchmark_speakers))
             done = list(pool.map(prepare_file, files, *fixed))
             write_part(out / f"{part}.jsonl", [row for file_rows, _ in done for row in file_rows])
             totals[part] = sum((counts for _, counts in done), Counter())

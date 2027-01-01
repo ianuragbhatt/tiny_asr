@@ -5,6 +5,7 @@ to_label() returns None when the text cannot be trusted, so the clip must be dro
 
 For IndicVoices, pass the column `unsanitized_normalized`. There the annotators wrote the English word after its
 Devanagari spelling ("टाइम [time]"), and that is safer than the word lists. Other sets only have the lists.
+Vaani has such words too, with other marks. labels_vaani.py reads them.
 """
 
 import re
@@ -62,6 +63,25 @@ _BESIDE = {
 _FAULT = re.compile(r"[<\[]unintelligible|it it आर डी", re.IGNORECASE)
 # MUCS has these English words where a Hindi word was spoken: "the" for थे, "he" for है, "so" for सेव.
 _FALSE_FRIENDS = set("the he so who we to do in she see us".split())
+
+# The right spelling, then the wrong ones. Only spellings with one clear reading, in the text and in the output of the
+# published model. prepare_spring.py and labels_vaani.py use it before to_label(), which makes "cd" of सीडी.
+_SPELLINGS = """
+में मे / नहीं नही नेहीं / लोगों लोगो / हमें हमे / उसमें उसमे / उनमें उनमे / हाँ हा / वहाँ वहा / जहाँ जहा / हूँ हु / करूँ करू
+मैंने मेने मैने / क्योंकि क्युकी क्यूंकि क्योकि क्युकि / बहुत बहोत बोहोत बहत / वगैरह वगेरा वगैरा वगेरह / चीजें चीजे / बातें बाते
+बातों बातो / तो तोह / वो वोह / पूरे पुरे / जैसे जेसे / कैसे केसे / बाकी बाकि / ऐसा एसा / ऐसे एसे / ऐसी एसी / ही हि / बीच बिच
+प्रदूषण प्रदुषण प्रदुषन / जरूरी जरुरी / जरूरत जरुरत / जरूर जरुर / दूसरे दुसरे / ऊपर उपर / नीचे निचे / कारण कारन / चुका चूका
+देशों देशो / लाखों लाखो / दोनों दोनो / तीनों तीनो / साढ़े साडे / बढ़िया बडिया / अलावा आलावा / उन्होंने उन्होने / इन्होंने इन्होने
+तरीके तरिके / जाएंगे जाएगे / घूमने घुमने / ऊर्जा उर्जा / स्वास्थ्य स्वास्थ / सीखने सिखने / बैठ बेठ / प्रतीक प्रतिक / पीने पिने
+धूप धुप / ज्यादा जादा / आदि अदि / सीढ़ी सीडी
+"""
+RIGHT = {
+    wrong: right
+    for entry in re.split(r"[/\n]", _SPELLINGS)
+    if entry
+    for right, *all_ in [entry.split()]
+    for wrong in all_
+}
 
 
 def _key(word: str) -> str:

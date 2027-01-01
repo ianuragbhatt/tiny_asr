@@ -26,7 +26,7 @@ from typing import NamedTuple
 
 import numpy as np
 import soundfile
-from labels import to_label
+from labels import RIGHT, to_label
 from prepare_data import QUIETEST, RATE, judge, write_part
 from scipy.signal import resample_poly, welch
 from score import align, like_reference, words
@@ -46,24 +46,6 @@ _FULL_STOP = re.compile(
 _CUT_WORD = re.compile(r"\S*~")  # "ब~ बहुत", "ब~बहुत"
 _HESITATION = re.compile(r"(?<!\S)(?:अः|उह|[अउ]म्म+|हम्म+|ह्म्म)(?![^\s,.?!।-])")
 _WORD = re.compile("[\u0900-\u0963\u0971-\u097f]+")  # Devanagari without the sign "।"
-# The right spelling, then the wrong ones. Only spellings with one clear reading, in the text and in the output of the
-# published model. Without this, labels.py would also make "ac" of एसी and "cd" of सीडी.
-_SPELLINGS = """
-में मे / नहीं नही नेहीं / लोगों लोगो / हमें हमे / उसमें उसमे / उनमें उनमे / हाँ हा / वहाँ वहा / जहाँ जहा / हूँ हु / करूँ करू
-मैंने मेने मैने / क्योंकि क्युकी क्यूंकि क्योकि क्युकि / बहुत बहोत बोहोत बहत / वगैरह वगेरा वगैरा वगेरह / चीजें चीजे / बातें बाते
-बातों बातो / तो तोह / वो वोह / पूरे पुरे / जैसे जेसे / कैसे केसे / बाकी बाकि / ऐसा एसा / ऐसे एसे / ऐसी एसी / ही हि / बीच बिच
-प्रदूषण प्रदुषण प्रदुषन / जरूरी जरुरी / जरूरत जरुरत / जरूर जरुर / दूसरे दुसरे / ऊपर उपर / नीचे निचे / कारण कारन / चुका चूका
-देशों देशो / लाखों लाखो / दोनों दोनो / तीनों तीनो / साढ़े साडे / बढ़िया बडिया / अलावा आलावा / उन्होंने उन्होने / इन्होंने इन्होने
-तरीके तरिके / जाएंगे जाएगे / घूमने घुमने / ऊर्जा उर्जा / स्वास्थ्य स्वास्थ / सीखने सिखने / बैठ बेठ / प्रतीक प्रतिक / पीने पिने
-धूप धुप / ज्यादा जादा / आदि अदि / सीढ़ी सीडी
-"""
-_RIGHT = {
-    wrong: right
-    for entry in re.split(r"[/\n]", _SPELLINGS)
-    if entry
-    for right, *all_ in [entry.split()]
-    for wrong in all_
-}
 # मई is often a misspelled मैं or में. It is the month after a day, before a year, near another month or "महीना".
 _MONTH = "(?:january|february|march|april|june|july|august|september|october|november|december)"
 _DAY = (
@@ -98,7 +80,7 @@ def label_of(text: str) -> str | None:
     if re.search("unint", text):  # "unintelligible" and "unintengible", without brackets
         return None
     text = _HESITATION.sub(" ", _FULL_STOP.sub("।", _CUT_WORD.sub(" ", text)))
-    label = to_label(_WORD.sub(lambda word: _RIGHT.get(word[0], word[0]), text))
+    label = to_label(_WORD.sub(lambda word: RIGHT.get(word[0], word[0]), text))
     return None if label and _doubtful_may(label) else label
 
 

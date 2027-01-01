@@ -12,12 +12,21 @@ import soundfile
 sys.path.insert(0, str(Path(__file__).parents[1] / "training"))
 import prepare_data
 
-LAYOUT = prepare_data.Layout("train-*", "dev-*", "text", "speaker", "recording")
-
 
 def label_of(text: str) -> str | None:
     """The label rules have their own tests."""
     return None if text == "no label" else text
+
+
+def speaker_in_name(name: str) -> str:
+    return name.split("_")[0]
+
+
+def speakers_of_a_benchmark() -> frozenset[str]:
+    return frozenset({"tested"})
+
+
+LAYOUT = prepare_data.Layout("train-*", "dev-*", "text", "speaker", "recording", label_of=label_of)
 
 
 def clip(
@@ -36,7 +45,7 @@ def prepared(tmp_path: Path, train: list[dict], dev: list[dict], benchmark=(), l
     for part, clips in (("train", train), ("dev", dev)):
         parquet.write_table(pyarrow.Table.from_pylist(clips), data / f"{part}-0.parquet")
     texts = frozenset(map(prepare_data.regular, benchmark))
-    totals = prepare_data.prepare("set", layout, data, out, texts, label_of)
+    totals = prepare_data.prepare("set", layout, data, out, texts)
     rows = {
         part: {row["id"].removeprefix("set-"): row for row in map(json.loads, (out / f"{part}.jsonl").open())}
         for part in ("train", "dev")
@@ -124,3 +133,22 @@ def test_the_label_comes_from_the_marked_column_and_both_texts_are_checked_again
     rows, totals = prepared(tmp_path, train, dev, benchmark=["time है", "फ्री है"], layout=layout)
     assert [row["text"] for row in rows["train"].values()] == ["time कम है"]
     assert totals["train"]["drop: benchmark text"] == 2
+
+
+def test_the_speaker_in_the_file_name_and_no_speaker_of_a_benchmark(tmp_path):
+    layout = prepare_data.Layout(
+        "*.parquet",  # the files of the dev part are in the train part too
+        "dev-*",
+        "text",
+        "audio.path",
+        speaker_in=speaker_in_name,
+        benchmark_speakers=speakers_of_a_benchmark,
+        label_of=label_of,
+    )
+    train = [clip("anna_1", "एक", "", ""), clip("tested_1", "दो", "", ""), clip("held_1", "तीन", "", "")]
+    dev = [clip("held_2", "चार", "", ""), clip("tested_2", "पाँच", "", "")]
+    rows, totals = prepared(tmp_path, train, dev, layout=layout)
+    assert [row["speaker"] for row in rows["train"].values()] == ["anna"]
+    assert set(rows["dev"]) == {"held_2"}
+    assert totals["train"]["drop: speaker of a benchmark"] == 2
+    assert totals["dev"]["drop: speaker of a benchmark"] == 1
