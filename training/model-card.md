@@ -13,9 +13,18 @@ tags:
 - tinyasr
 ---
 
-# TinyASR for Hindi and Hindi-English meetings
+# TinyASR for Hindi and Hindi-English conversations, meetings included
 
-**These are experimental models. None is recommended.** They come from five fine-tuning runs of [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) for Hindi and mixed Hindi-English speech. Three pass our rule for "better than the published model": `009-fourth-trial-half`, `010-full-training-half` and `010-full-training`. The planned model of the long run is `010-full-training-half`, the average of that run and the published weights.
+**`010-full-training-half` is recommended for mixed Hindi-English speech.** All other models here are experimental.
+
+Against the published model, forgiving WER (full table in [Scores](#scores)):
+
+- Mixed speech (MUCS): 12.0% against 14.9%.
+- Spontaneous Hindi (Vaani): 11.8% against 13.9%.
+- Read Hindi (three sets): 6.9% to 9.2%, against 7.1% to 9.1%.
+- Weak points: exact WER on read Hindi is 2.2 to 3.2 points worse, and slightly worse on Vaani. It writes fewer numbers as digits. It has no test on private real recordings.
+
+These models come from five fine-tuning runs of [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) for Hindi and mixed Hindi-English speech. Three pass our rule for "better than the published model": `009-fourth-trial-half`, `010-full-training-half` and `010-full-training`. The planned model of the long run is `010-full-training-half`, the average of that run and the published weights.
 
 In short: the fine-tuned runs are better on Hindi-English software tutorials and worse on read Hindi. An averaged model keeps most of the gain and loses little on read Hindi.
 
@@ -23,15 +32,15 @@ Code, plan and experiment log: [github.com/ianuragbhatt/tiny_asr](https://github
 
 ## Files
 
-| Folder | What it is | Passes our rule |
-|---|---|---|
-| `007-first-trial-a` | Run, highest learning rate 0.0045 | No |
-| `007-first-trial-b` | Run, rate 0.0015 | No |
-| `007-first-trial-c` | Run, rate 0.0005 | No |
-| `009-fourth-trial` | Run, rate 0.0015, labels with repaired spelling | No |
-| `009-fourth-trial-half` | Half `009-fourth-trial`, half the published weights | Yes |
-| `010-full-training` | Long run, 10,000 steps. Not the planned model | Yes |
-| `010-full-training-half` | Half `010-full-training`, half the published weights. The planned model | Yes |
+| Folder | What it is | Passes our rule | Status |
+|---|---|---|---|
+| `007-first-trial-a` | Run, highest learning rate 0.0045 | No | Experimental |
+| `007-first-trial-b` | Run, rate 0.0015 | No | Experimental |
+| `007-first-trial-c` | Run, rate 0.0005 | No | Experimental |
+| `009-fourth-trial` | Run, rate 0.0015, labels with repaired spelling | No | Experimental |
+| `009-fourth-trial-half` | Half `009-fourth-trial`, half the published weights | Yes | Experimental |
+| `010-full-training` | Long run, 10,000 steps. Not the planned model | Yes | Experimental |
+| `010-full-training-half` | Half `010-full-training`, half the published weights. The planned model | Yes | Recommended for mixed Hindi-English speech |
 
 Each folder has:
 
@@ -49,8 +58,25 @@ Word error rate in percent, forgiving / exact. Lower is better. All at 8 bits wi
 | FLEURS Hindi, read | 7.5 / 12.2 | 7.8 / 14.3 | 7.9 / 14.4 | 9.1 / 17.6 |
 | Common Voice Hindi, read | 9.1 / 15.3 | 9.1 / 17.5 | 9.2 / 18.5 | 11.4 / 23.9 |
 | Kathbath Hindi | 7.1 / 12.6 | 7.0 / 14.4 | 6.9 / 15.0 | 8.0 / 17.9 |
+| Vaani Hindi, spontaneous (picture descriptions) | 13.9 / 22.3 | 12.2 / 23.1 | 11.8 / 22.8 | not measured |
 
-The scores of runs `a`, `b` and `c` are in [experiment 007](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/007-first-trial.md#public-benchmarks). The run `009-fourth-trial` alone was not measured on these sets. The long run adds little on these sets: the average of the short run `b` with the published weights scored 12.1 / 15.1 on MUCS and the same within 0.1 points on the other three (forgiving). That model is not uploaded.
+Vaani is spontaneous speech of one person, not a talk between people. The closest of three human texts counts, so do not compare with the leaderboard of its publisher.
+
+The scores of runs `a`, `b` and `c` are in [experiment 007](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/007-first-trial.md#public-benchmarks). The run `009-fourth-trial` alone was not measured on any of these sets. The long run adds little on the first four sets: the average of the short run `b` with the published weights scored 12.1 / 15.1 on MUCS and the same within 0.1 points on the three sets of read Hindi (forgiving). That model is not uploaded.
+
+## By kind of speech
+
+Our own held-out clips from the training sources, split by the label of the publisher. Forgiving WER in percent. This was looked at after the results were known.
+
+| Kind | Published | 009 average | 010 average |
+|---|---|---|---|
+| IndicVoices, conversation | 21.6 | 18.9 | 16.6 |
+| IndicVoices, extempore | 14.0 | 12.0 | 11.4 |
+| SPRING-INX, conversation (our reading of the file names) | 32.9 | 30.6 | 28.8 |
+| SPRING-INX, monologue (our reading of the file names) | 18.4 | 17.0 | 16.6 |
+| SPRING-INX, phone calls | 17.8 | 16.4 | 15.9 |
+
+The gain is biggest on conversation. The public sets above hold no set labelled as conversation. Vaani is spontaneous speech, but not conversation. Details: [experiment 010](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/010-full-training.md#held-out-clips-by-kind-of-speech).
 
 ## Training data
 
@@ -72,7 +98,7 @@ The punctuation in the labels was copied from the output of the published model.
 
 ## Known limits
 
-- No test on real meetings.
+- No test on private real recordings, of meetings or everyday talk.
 - The MUCS training data and the MUCS test are both Spoken Tutorial recordings. Some short texts occur in both.
 - On our own held-out clips, the MUCS gain of `010-full-training-half` is 4.4 points with our choice of clips and 0.6 points on the clips that the published model hears. See [experiment 010](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/010-full-training.md#the-second-condition).
 - On public read Hindi, exact WER is 2.2 to 3.2 points worse than the published model.
@@ -90,7 +116,7 @@ hf download ianuragbhatt/tiny-asr-hindi-english 010-full-training-half/hi-mr-ur.
 TINYASR_MODELS=$PWD/models/010-full-training-half uv run stt file talk.mp3 -l hi
 ```
 
-`010-full-training-half` is in the example because it is the planned model of the long run. That is not a recommendation.
+`010-full-training-half` is in the example because it is the recommended model.
 
 ## Licence
 

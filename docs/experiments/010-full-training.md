@@ -2,6 +2,8 @@
 
 Date: 2027-01-01. Status: done. The planned average passes the rule and meets the second condition. The sections up to "Result" were written before the start or before the result.
 
+**2027-01-01:** the planned model is recommended for mixed Hindi-English speech, see [next step](#next-step).
+
 ## Question
 
 Does a long run on all usable clips, averaged half and half with the published weights, beat the average of [experiment 009](009-fourth-trial.md) and pass the unchanged [rule](007-first-trial.md#the-rule-for-better)?
@@ -132,10 +134,54 @@ Measured once. Forgiving / exact WER in percent, 8 bits, setting `hi` (`bench/pu
 
 IndicVoices held-out outputs with a digit: published 91, average of 009 72, average of 010 63, run alone 18.
 
+### Added test: Vaani
+
+The set `vaani-hi` was chosen after the other results were known. Its scoring rule was fixed before these scores (commit `1fcd9a7`). It has 5,050 clips of spontaneous speech, about 111,300 words. The set and the scoring are on [the benchmark page](../../bench/README.md#sets). The run alone and the setting `hi,en,ar` were not measured.
+
+| | Published | Average of 009 | Average of 010 |
+|---|---|---|---|
+| Forgiving / exact WER | 13.9 / 22.3 | 12.2 / 23.1 | 11.8 / 22.8 |
+
+95% intervals over speakers, in points (one-time computation):
+
+| Difference | Forgiving | Exact |
+|---|---|---|
+| 010 minus published | -2.35 to -1.75 | +0.13 to +0.78 |
+| 010 minus 009 | -0.51 to -0.20 | -0.43 to -0.13 |
+
+- This is the first independent proof on spontaneous speech: about 2.0 points better than the published model (forgiving).
+- Exact WER is slightly worse. A likely reason, seen in samples but not measured: our model writes more English words in Latin letters.
+- The long run is better than the short one by 0.35 points. That is small.
+- No whole text of the benchmark is a label in the prepared training clips. Speaker overlap between the publishers was not checked.
+
+## Held-out clips by kind of speech
+
+The held-out clips, with the same scoring as the rule, split by the label of the publisher ([kinds.py](../../training/checks/kinds.py)). This was decided after the result was known, so it is an observation and not a planned test.
+
+```sh
+uv run --no-sync python training/checks/kinds.py 009-fourth-trial-half-8bit 010-full-training-half-8bit 010-full-training-8bit
+```
+
+Forgiving / exact WER in percent, and the 95% interval of the change of the forgiving rate, in points. The script prints all but the last column, which is from a one-time computation with the same functions:
+
+| Kind | Clips, speakers | Published | Average of 009 | Average of 010 | 010 minus published | 010 minus 009 |
+|---|---|---|---|---|---|---|
+| IndicVoices, conversation | 358, 22 | 21.6 / 27.8 | 18.9 / 21.1 | 16.6 / 18.4 | -6.9 to -3.6 | -3.5 to -1.3 |
+| IndicVoices, extempore | 579, 46 | 14.0 / 18.3 | 12.0 / 14.7 | 11.4 / 14.0 | -3.6 to -1.6 | -0.8 to -0.3 |
+| SPRING-INX, conversation | 370, 10 | 32.9 / 39.4 | 30.6 / 35.5 | 28.8 / 33.7 | -6.4 to -2.0 | -3.3 to -0.4 |
+| SPRING-INX, monologue | 186, 10 | 18.4 / 24.9 | 17.0 / 22.0 | 16.6 / 21.5 | -2.6 to -1.0 | -0.8 to 0.0 |
+| SPRING-INX, phone calls | 278, 5 recordings | 17.8 / 24.3 | 16.4 / 20.0 | 15.9 / 19.1 | -3.2 to -0.6 | -1.2 to 0.0 |
+
+- The biggest gain is on conversation, and there the long run is clearly better than the short one.
+- The four public sets hold no set labelled as conversation, so they do not show this.
+- IndicVoices read speech has only 22 clips. That is too few for a conclusion.
+- That the SPRING-INX file code `C` means conversation and `M` monologue is our reading of the file names. It was not checked with the publisher.
+- **Limits.** The clips come from the same sources as the training data. The IndicVoices speakers are not in the training data.
+
 ## What it shows
 
 - Against the published model, the average is 2.9 points better on mixed speech. Read Hindi is within 0.4 points either way (forgiving). Exact WER on read Hindi is 2.2 to 3.2 points worse. Inferred, not proven: English words in Latin letters explain part of the exact loss.
-- Against the short runs: on MUCS it is 0.5 points better than the average of 009, but only 0.1 better than the average of `b` (12.1). Read Hindi is equal within 0.1. So about 4.4 times the data and 6.7 times the steps gave a clear gain on held-out clips from the training sources, and almost none on public sets. No interval was computed for the public sets.
+- Against the short runs: on MUCS it is 0.5 points better than the average of 009, but only 0.1 better than the average of `b` (12.1). Read Hindi is equal within 0.1. So about 4.4 times the data and 6.7 times the steps gave a clear gain on held-out clips from the training sources, and almost none on the first four public sets. No interval was computed for those sets. Vaani, added later, shows a gain, see [above](#added-test-vaani). Conversation is where the long run helped, see [below](#held-out-clips-by-kind-of-speech).
 - The run alone is best on held-out clips and clearly worse on public read Hindi. Held-out clips come from the same sources as the training data, so they favour it. The planned average was the right choice.
 
 ## Retro
@@ -150,4 +196,6 @@ IndicVoices held-out outputs with a digit: published 91, average of 009 72, aver
 
 ## Next step
 
-The planned model is the best candidate. It is still experimental: calling a model "recommended" is not approved, and the maintainer decides. Possible next steps are a test on real meetings, a 4-bit export, and more varied Hindi data such as Vaani.
+**2027-01-01:** `010-full-training-half` is recommended for mixed Hindi-English speech. MUCS: 12.0% against 14.9% for the published model. Vaani: 11.8% against 13.9%. Read Hindi, forgiving: FLEURS 7.9% against 7.5%, Common Voice 9.2% against 9.1%, Kathbath 6.9% against 7.1%. Exact WER on read Hindi stays 2.2 to 3.2 points worse. All other models stay experimental.
+
+Possible next steps are a test on real conversations, a 4-bit export, and more varied Hindi data such as the Vaani training set.

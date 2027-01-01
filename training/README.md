@@ -50,6 +50,8 @@ done
 
 Name a run after its page in [the experiment log](../docs/experiments/README.md): run `007-first-trial` belongs to page `007-...`. Two runs of one page end in `-a` and `-b`. `smoke` is only the setup test. Upload each run that ended to Hugging Face under its name, or write on its page: ``Not uploaded: `NAME`: reason.`` [`hub.json`](hub.json) names the repository and the folder of the runs. The step count starts at 1000, so an `END_STEP` of 1200 trains 200 steps. `MAX_DURATION` is the seconds of audio in one step.
 
+After a finished run, keep the final checkpoint and delete the older ones. The maintainer gave a standing yes for this on 2027-01-01.
+
 Pack an ended run before the upload. It writes `work/hub/NAME` with the small model, the log and the checkpoint. It removes folder paths, the computer's name and the optimizer. `1500` is the step of the checkpoint.
 
 ```sh

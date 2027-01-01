@@ -18,12 +18,12 @@ This folder measures TinyASR on public speech. It is the only page with the publ
 Run `./setup.sh` first. It builds the engine.
 
 ```sh
-uv run python bench/public.py fetch            # all sets, about 1.9 GB
+uv run python bench/public.py fetch            # all sets, about 3.1 GB
 uv run python bench/public.py run mucs hi      # one set, one setting
 uv run python bench/public.py score            # word error rates of every finished run
 ```
 
-Sets: `mucs`, `fleurs-hi`, `commonvoice-hi`, `kathbath-hi`, `fleurs-en`.
+Sets: `mucs`, `fleurs-hi`, `commonvoice-hi`, `kathbath-hi`, `fleurs-en`, `vaani-hi`.
 
 A setting is one language code, or codes with commas. With one code, that model hears everything. With `hi,en,ar`, the tool detects the language of each piece of speech.
 
@@ -38,12 +38,13 @@ Audio goes to `bench/data/`. Each run goes to `bench/data/runs/`, one JSON line 
 | `commonvoice-hi` | Hindi, read | 1,727 | [Trelis/vistaar-hi-commonvoice-test](https://huggingface.co/datasets/Trelis/vistaar-hi-commonvoice-test) | `f26e97dcfa1977b766b57aaf1c1cdbbc6821e1e3` | CC0 1.0 |
 | `kathbath-hi` | Hindi | 1,929 | [Trelis/vistaar-hi-kathbath-test](https://huggingface.co/datasets/Trelis/vistaar-hi-kathbath-test) | `8176e7f6746a7293fec6c09a26bd70c662ac1945` | CC0 1.0 |
 | `fleurs-en` | English, read, full test split | 647 | [google/fleurs](https://huggingface.co/datasets/google/fleurs) | `70bb2e84b976b7e960aa89f1c648e09c59f894dd` | CC BY 4.0 |
+| `vaani-hi` | Hindi, spontaneous: people describe pictures | 5,050 | [ARTPARK-IISc/Vaani-Benchmark-V1.0](https://huggingface.co/datasets/ARTPARK-IISc/Vaani-Benchmark-V1.0), `data/hindi` | `716314fa00dd92574290e050b6f0d1c5d5434f3c` | CC BY 4.0 (gated) |
 
 Licences were read from the Hugging Face API on 2026-12-31.
 
 **MUCS licence conflict.** The original publisher, [OpenSLR 104](https://www.openslr.org/104/), states CC BY-SA 4.0. The copy that we download states CC BY 4.0. We follow OpenSLR. It is not settled whether share-alike reaches a model trained on MUCS data. Our published models use CC BY-SA 4.0.
 
-**Vaani.** [ARTPARK-IISc/Vaani-Benchmark-V1.0](https://huggingface.co/datasets/ARTPARK-IISc/Vaani-Benchmark-V1.0), folder `data/hindi`, is an approved benchmark (CC BY 4.0, gated). It is not the `ARTPARK-IISc/Vaani` training set. It is not scored yet. Its terms are accepted. `public.py` does not include it.
+**Vaani.** `vaani-hi` has 10.9 h from 1,062 speakers in 102 districts. People describe pictures in their own words, often with noise. It is spontaneous speech, **not** a talk between people. It is not the `ARTPARK-IISc/Vaani` training set. Its terms are accepted. No whole text of it, from any of the three writers, is a label in the prepared MUCS, IndicVoices, SPRING-INX or AMI training clips (one-time check with the word rule of `score.py`). We did not train on Vaani data. Speaker overlap between the publishers was not checked.
 
 The `vistaar-hi-*` sets are open copies of test sets from [Vistaar](https://arxiv.org/abs/2305.15386), the Hindi benchmark group of AI4Bharat.
 
@@ -51,6 +52,8 @@ The `vistaar-hi-*` sets are open copies of test sets from [Vistaar](https://arxi
 
 - **Exact** ignores only case, punctuation and Unicode form.
 - **Forgiving** also counts these as the same word: Hindi spelling variants, an English word written in Hindi letters, and a word written in two parts. MUCS 2021 calls this idea transliterated WER ([arXiv 2104.00235](https://arxiv.org/abs/2104.00235)).
+
+For `vaani-hi`, three people wrote a text for each clip. Marks for English spelling, noise and breathing are removed, and the closest of the three texts counts. The publisher counts a word as wrong only if it is wrong in all three texts, so do not compare our numbers with its leaderboard. Its English words are in Hindi letters.
 
 Always name the score that you quote.
 
@@ -72,12 +75,15 @@ Shipped models, nothing fine-tuned, measured on a DGX Spark on 2026-12-31. WER i
 | `fleurs-en` | `en` | 14,509 | 6.8% | 7.4% |
 | `fleurs-en` | `hi,en,ar` | 14,509 | 7.2% | 7.8% |
 | `fleurs-en` | `hi` | 14,509 | 14.0% | 14.6% |
+| `vaani-hi` | `hi` | 111,313 | 13.9% | 22.3% |
+
+The `vaani-hi` row was measured on 2027-01-01.
 
 [Experiment 001](../docs/experiments/001-public-baselines.md) says what these scores show. The scores of the fine-tuned trial models are on [experiment 007](../docs/experiments/007-first-trial.md#public-benchmarks), [experiment 009](../docs/experiments/009-fourth-trial.md#public-benchmarks) and [experiment 010](../docs/experiments/010-full-training.md#public-benchmarks).
 
 ## Limits
 
-- No set is a meeting. None tests people who talk over each other, noise or phone calls.
+- No set is a meeting or a talk between people. None tests people who talk over each other or phone calls. Only `vaani-hi` often has noise.
 - The forgiving score compares words in different scripts by their consonants. A few wrong words can pass.
 - Our scorer is our own. Do not compare these numbers with published ones without a check of the text clean-up.
 - MUCS is mostly software tutorials in the samples that we read, not conversation.

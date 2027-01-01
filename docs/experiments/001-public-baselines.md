@@ -42,3 +42,5 @@ Keep the scorer in the repository, and save each output, so that a score can be 
 ## Next step
 
 A new model must beat these baselines. Score Vaani after its terms are accepted.
+
+**2027-01-01:** Vaani is scored. The published Hindi model gets 13.9% forgiving and 22.3% exact WER on `vaani-hi`, see [the benchmark page](../../bench/README.md#scores).

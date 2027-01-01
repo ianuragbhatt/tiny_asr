@@ -10,7 +10,7 @@ The sets of the first mix are chosen. On 2026-12-31, all four are downloaded and
 - Write English words in Latin letters in every training label.
 - From MUCS, drop every training clip whose text is equal to the text of a clip in the `mucs` blind test, see [below](#mucs-shares-text-with-the-blind-test).
 - Keep recordings and large files out of Git.
-- Never train on the private meeting recordings.
+- Never train on the private conversation recordings.
 
 ## Format
 
@@ -107,7 +107,7 @@ Known limits:
 - The MUCS benchmark does not have this fault. A one-time check of `bench/data/runs/mucs.hi.jsonl` with `bench/score.py` found 1 of 314 badly scored clips whose text fits a neighbour better, and without it the forgiving rate stays at 14.9%.
 - The trials use a part of the data: half of IndicVoices train and a random part of SPRING-INX. The mix is on [experiment 007](../experiments/007-first-trial.md). SPRING-INX keeps its `end only` clips.
 - No clip was listened to.
-- The Vaani benchmark is not downloaded, so its texts are not filtered. Do that before Vaani is scored or trained on.
+- The Vaani benchmark is downloaded and scored. Its texts are not filtered from any future Vaani training data. Do that before any training on Vaani.
 
 ## MUCS shares text with the blind test
 

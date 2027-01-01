@@ -1,6 +1,6 @@
 # Rules for coding agents
 
-This repository is about fine-tuning and measuring TinyASR for Hindi and Hindi-English meetings. `laptop/` only serves trying a model on a laptop. `bench/` imports its package, so a change in `laptop/src/` can change scores.
+This repository is about fine-tuning and measuring TinyASR for Hindi and Hindi-English conversations, meetings included. `laptop/` only serves trying a model on a laptop. `bench/` imports its package, so a change in `laptop/src/` can change scores.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) first: it says how to set up, what to check, and where new files go. The current state and the next step are in [docs/fine-tuning/plan.md](docs/fine-tuning/plan.md).
 

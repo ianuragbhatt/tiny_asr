@@ -1,6 +1,6 @@
 # Contributing
 
-This repository is about fine-tuning and measuring TinyASR for Hindi and Hindi-English meetings. `laptop/` only serves trying a model on a laptop.
+This repository is about fine-tuning and measuring TinyASR for Hindi and Hindi-English conversations, meetings included. `laptop/` only serves trying a model on a laptop.
 
 ## Set up
 
