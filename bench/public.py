@@ -1,10 +1,10 @@
 """Score TinyASR on public benchmarks of Hindi, English, and Hindi mixed with English.
 
-    uv run python bench/public.py fetch              download all sets at fixed versions (about 1.9 GB)
+    uv run python bench/public.py fetch              download all sets at fixed versions (about 3.1 GB)
     uv run python bench/public.py run mucs hi        transcribe one set with one setting
     uv run python bench/public.py score              word error rates of every finished run
 
-Sets: mucs (Hindi with English), fleurs-hi, commonvoice-hi, kathbath-hi, fleurs-en.
+Sets: mucs (Hindi with English), fleurs-hi, commonvoice-hi, kathbath-hi, fleurs-en, vaani-hi.
 Settings: a language code (that model hears everything), or codes with commas (the tool picks per piece of speech).
 The audio is in bench/data and each run is saved in bench/data/runs, one JSON line per clip.
 With TINYASR_MODELS=FOLDER, "run" uses the models in that folder. Its runs and scores are kept apart, in runs/FOLDER.
@@ -13,6 +13,7 @@ With TINYASR_MODELS=FOLDER, "run" uses the models in that folder. Its runs and s
 import io
 import json
 import os
+import re
 import sys
 import tarfile
 import time
@@ -40,8 +41,10 @@ SOURCES = {  # set: (Hugging Face dataset, version, files)
     "commonvoice-hi": ("Trelis/vistaar-hi-commonvoice-test", "f26e97dcfa1977b766b57aaf1c1cdbbc6821e1e3", "data/*"),
     "kathbath-hi": ("Trelis/vistaar-hi-kathbath-test", "8176e7f6746a7293fec6c09a26bd70c662ac1945", "data/*"),
     "fleurs-en": ("google/fleurs", "70bb2e84b976b7e960aa89f1c648e09c59f894dd", "data/en_us/*test.t*"),
+    "vaani-hi": ("ARTPARK-IISc/Vaani-Benchmark-V1.0", "716314fa00dd92574290e050b6f0d1c5d5434f3c", "data/hindi/*"),
 }
 WORKERS, THREADS = 5, 4
+NOT_SPEECH = re.compile(r"\{[^{}]*\}|<[^<>]*>|\[[^\[\]]*\]")  # vaani-hi: English spelling of a word, noise, breathing
 
 
 def fetch() -> None:
@@ -52,8 +55,8 @@ def fetch() -> None:
         )
 
 
-def clips(name: str) -> Iterator[tuple[str, bytes, str]]:
-    """Clip id, audio file and reference text."""
+def clips(name: str) -> Iterator[tuple[str, bytes, str | list[str]]]:
+    """Clip id, audio file and reference text. In vaani-hi, three people wrote a text for each clip."""
     folder = DATA / "public" / name / "data"
     if name == "fleurs-en":
         table = (line.split("\t") for line in (folder / "en_us/test.tsv").read_text().splitlines())
@@ -65,9 +68,14 @@ def clips(name: str) -> Iterator[tuple[str, bytes, str]]:
                     yield clip, tar.extractfile(member).read(), text[clip]
         return
     text_column = "transcript" if name == "mucs" else "text"
-    for file in sorted(folder.glob("*.parquet")):
+    for file in sorted(folder.rglob("*.parquet")):
         for batch in parquet.ParquetFile(file).iter_batches(batch_size=64):
             for row in batch.to_pylist():
+                if name == "vaani-hi":
+                    texts = [NOT_SPEECH.sub(" ", row[f"transcription_v{k}"] or "") for k in (1, 2, 3)]
+                    if texts := [text for text in texts if words(text)]:
+                        yield row["audio"]["path"], row["audio"]["bytes"], texts
+                    continue
                 yield row.get("segment_id") or row["audio"]["path"], row["audio"]["bytes"], row[text_column]
 
 
@@ -113,9 +121,13 @@ def score_run(name: str, setting: str) -> None:
     rows = [json.loads(line) for line in (RUNS / f"{name}.{setting}.jsonl").read_text().splitlines()]
     exact, forgiving = [], []
     for row in rows:
-        reference, output = words(row["reference"]), words(row["output"])
-        exact += align(reference, output, str.__eq__)
-        forgiving += align(reference, like_reference(reference, output))
+        texts = row["reference"] if isinstance(row["reference"], list) else [row["reference"]]
+        references, output = [words(text) for text in texts], words(row["output"])
+        # With more than one reference, the closest one counts.
+        exact += min(
+            (align(r, output, str.__eq__) for r in references), key=lambda pairs: count(pairs, str.__eq__).rate
+        )
+        forgiving += min((align(r, like_reference(r, output)) for r in references), key=lambda pairs: count(pairs).rate)
     total = count(forgiving)
     line = (
         f"{name:15}{setting:9} {len(rows):5} clips {total.total:6} words | forgiving {total.rate:.1%} "
