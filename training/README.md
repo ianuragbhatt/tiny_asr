@@ -87,6 +87,12 @@ From `training/`. `make_mix.py` picks the clips, and each share is a number of h
 ./trial.sh 007-first-trial-a 0.0045 1500 work/trials/mix
 ```
 
+`trial_both.sh` takes the same four values and trains one model on the GPUs of two computers. Each GPU takes half of the audio of a step, so the steps and the rate stay the same. The second computer needs Docker, the image and a fast network to this one. The script copies the setup, the clips and the last checkpoint there, so the first start takes longer. Use the same command to go on with a run that stopped.
+
+```sh
+OTHER=second-computer THERE=tiny-asr ./trial_both.sh 007-first-trial-a 0.0045 1500 work/trials/mix
+```
+
 Compare a model with the published one from the main folder, with `training/checks/heldout.py` (`choose`, `run MODEL`, `judge NAME`).
 
 ## Get the training speech
@@ -118,7 +124,7 @@ For SPRING-INX and MUCS, name the output `FILE.marked.jsonl`. Then drop the clip
 uv run --no-sync python training/prepare_spring.py FILE.marked.jsonl
 ```
 
-To repair the spelling of the labels with the published model, run this. It writes `train.spelled.jsonl` beside each input, see [experiment 008](../docs/experiments/008-label-spelling.md). No training run has used these files.
+To repair the spelling of the labels with the published model, run this. It writes `train.spelled.jsonl` beside each input, see [experiment 008](../docs/experiments/008-label-spelling.md). [Experiment 009](../docs/experiments/009-fourth-trial.md) trained on them and found little effect.
 
 ```sh
 uv run --no-sync python training/respell.py training/work/prepared/spring/train.filtered.jsonl
@@ -149,6 +155,7 @@ Keep the files under `training/work/`, so that the container can see them. Read 
 | `smoke_data.py` | Makes the tiny test data from FLEURS |
 | `hub.json` | The Hugging Face repository and the folder of the runs |
 | `finetune.py`, `trial.sh` | A fine-tuning run from the published weights |
+| `trial_both.sh` | The same run on the GPUs of two computers |
 | `make_mix.py` | Picks and joins the clips of a run |
 | `checks/heldout.py` | Scores on held-out clips, and the rule for "better" |
 | `export.py` | Turns a checkpoint into a model file for the engine |

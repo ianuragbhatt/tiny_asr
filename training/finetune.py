@@ -2,7 +2,8 @@
 
     python finetune.py NAME RATE STEPS MIX_FOLDER
 
-It goes on from the last checkpoint in work/exp/NAME, or starts from the published weights.
+It goes on from the last checkpoint in work/exp/NAME, or starts from the published weights. On two computers
+trial_both.sh runs it once on each, with RANK 0 and 1. Each GPU then takes half of the audio of a step.
 
 The official launcher (run.py --partial-init, used by run.sh) trains the published weights like a new model. For the first
 thousands of steps the trainer then skips up to half of the layers' work at random, holds the layer shortcuts at 0.9,
@@ -14,11 +15,14 @@ import os
 import re
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
+import torch
 from checks.hindi_model import PACK, TRAIN, WORK, recipe, train
 
 VALIDATE = SAVE = 250  # steps
-SECONDS = 600  # audio in one step
+SECONDS = 600  # audio in one step, on all GPUs together
+RANK, GPUS = int(os.environ.get("RANK", 0)), int(os.environ.get("WORLD_SIZE", 1))
 RAMP = 500  # steps of rising rate at the start (fixed in the trainer) and of falling rate at the end
 
 
@@ -30,6 +34,19 @@ def fine_tune_schedules() -> None:
     train.get_adjusted_batch_count = lambda params: params.batch_idx_train + 100_000
     defaults = train.get_params
     train.get_params = lambda: train.AttributeDict(defaults() | {"warm_step": 0, "valid_interval": VALIDATE})
+
+
+def one_gpu_in_each_computer() -> None:
+    """The trainer starts all its processes on one computer and gives process N the GPU N. Here each one has only GPU 0."""
+
+    class OneGPU(train.DDP):
+        def __init__(self, model, device_ids, **settings):
+            super().__init__(model, device_ids=[0], **settings)
+
+    train.DDP = OneGPU
+    train.torch = SimpleNamespace(**vars(torch) | {"device": lambda kind, number=0: torch.device(kind, 0)})
+    train.setup_dist = lambda rank, size, port: torch.distributed.init_process_group("nccl", rank=rank, world_size=size)
+    train.mp = SimpleNamespace(spawn=lambda run, args, **_: run(RANK, *args))
 
 
 def main(name: str, rate: str, steps: str, mix: str) -> None:
@@ -45,7 +62,7 @@ def main(name: str, rate: str, steps: str, mix: str) -> None:
     settings = recipe["args"] | {
         "base-lr": rate,
         "tdt-simple-scale": 0,  # this helper loss needs two layers that the published weights do not have
-        "world-size": 1,
+        "world-size": GPUS,
         "num-epochs": 1,
         "start-batch": last_checkpoint(folder),
         "exp-dir": folder,
@@ -56,12 +73,14 @@ def main(name: str, rate: str, steps: str, mix: str) -> None:
         "v5-max-steps": steps,
         "v5-steps-per-epoch": steps,
         "v5-cooldown": f"{int(steps) - ramp},{ramp},1e-5",
-        "max-duration": SECONDS,
+        "max-duration": SECONDS // GPUS,
         "save-every-n": SAVE,
     }
     os.environ.update(LHOTSE_DUR_TOL="30.0", OMP_NUM_THREADS="1")
     sys.argv[1:] = [part for key, value in settings.items() for part in (f"--{key}", str(value))]
     fine_tune_schedules()
+    if GPUS > 1:
+        one_gpu_in_each_computer()
     train.main()
 
 
