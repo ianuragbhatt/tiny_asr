@@ -25,7 +25,7 @@ The official `prepare_cuts.py` reads JSON lines with `audio` and `text`, and opt
 | MUCS | all files in `data/` | CC BY-SA 4.0 |
 | AMI | `ihm/` train and validation, not test | CC BY 4.0 |
 
-Vaani was kept for later. On 2027-01-01 the maintainer approved its download: the Hindi part of `Vaani-transcription-part`, version `418f8f160c6effbb9fd15d3bf54c9d39508e81bc`. Status: downloading, label rules being written. The next training run is not approved. The shares of the mix are not decided.
+Vaani was kept for later. On 2027-01-01 the maintainer approved its download: the Hindi part of `Vaani-transcription-part`, version `418f8f160c6effbb9fd15d3bf54c9d39508e81bc`. Status: prepared, punctuation is next, see [Vaani](#vaani). The next training run is not approved. The shares of the mix are not decided.
 
 Get them from the main folder. Versions and sizes are in [fetch_data.py](../../training/fetch_data.py). The files go to `training/work/data/`, which Git ignores.
 
@@ -54,7 +54,7 @@ Notes:
 
 - **SPRING-INX.** Monologues and conversations. The [paper](https://arxiv.org/abs/2310.14654) set a guideline that about 10% of the conversation speech is mixed with English, and says that 8 kHz audio was raised to 16 kHz. Three sample recordings are 16 kHz mono, one is a talk of two people. The [Tamil recipe](community.md#tamil-with-english) dropped about 25,000 broken clips.
 - **IndicVoices.** Over all languages: 76% extempore, 15% conversation, 8% read (its card). The column `text` has English words in Devanagari. The column `unsanitized_normalized` also gives the English word in brackets.
-- **Vaani.** Use the transcription part, not the main set. The benchmark is another dataset, [Vaani-Benchmark-V1.0](https://huggingface.co/datasets/ARTPARK-IISc/Vaani-Benchmark-V1.0). Never train on it, and check for shared clips.
+- **Vaani.** Use the transcription part, not the main set. The benchmark is another dataset, [Vaani-Benchmark-V1.0](https://huggingface.co/datasets/ARTPARK-IISc/Vaani-Benchmark-V1.0). Never train on it. The transcription part holds clips of the benchmark, see [Vaani](#vaani).
 - **MUCS.** Tutorials, close to the `mucs` test set.
 - **Kathbath.** Its test set is one of our benchmarks.
 - **IndicCMix.** Another author left it out: its audio is synthetic English.
@@ -77,6 +77,7 @@ We searched for an open Hindi and English meeting corpus and found none. That do
 | AMI | 85,969 | 75.45 | 10,708 | 8.73 | 77.89 |
 | IndicVoices | 386,806 | 737.99 | 1,153 | 1.96 | 819.36 |
 | SPRING-INX | 157,466 | 366.67 | 958 | 2.04 | 508.82 |
+| Vaani, Hindi | 625,666 | 938.01 | 1,022 | 1.63 | 1,003.78 |
 
 The last column counts all clips that went in. Clips and hours out were counted from the `jsonl` files. The last column and the drops below are from the run of the script.
 
@@ -88,6 +89,9 @@ Main drops in the training parts, in clips:
 | AMI | 18 | 2 | 21,968 | 538 |
 | IndicVoices | 2,051 | 16,960 | 17,616 | 21,671 |
 | SPRING-INX | 135 | 2,517 | 541 | 0 |
+| Vaani | 384 | 31,989 | 0 | 1,076 |
+
+Vaani also drops 2,345 clips of benchmark speakers and 133 with text too long for the audio.
 
 **SPRING-INX** has its own reader, [prepare_spring.py](../../training/prepare_spring.py). The counts are from `training/work/spring-test/prepare2.log`. The archives stay in `training/work/data/spring/`, and the script unpacks them again.
 
@@ -107,7 +111,30 @@ Known limits:
 - The MUCS benchmark does not have this fault. A one-time check of `bench/data/runs/mucs.hi.jsonl` with `bench/score.py` found 1 of 314 badly scored clips whose text fits a neighbour better, and without it the forgiving rate stays at 14.9%.
 - The trials use a part of the data: half of IndicVoices train and a random part of SPRING-INX. The mix is on [experiment 007](../experiments/007-first-trial.md). SPRING-INX keeps its `end only` clips.
 - No clip was listened to.
-- The Vaani benchmark is downloaded and scored. Its texts are not filtered from any future Vaani training data. Do that before any training on Vaani.
+- A training on Vaani makes the Vaani benchmark less independent than now, see [Vaani](#vaani).
+
+## Vaani
+
+Free picture descriptions by one speaker, **not** conversation. Some clips are Garhwali or Bhojpuri. All 281 files (108 GB) are downloaded and prepared (`training/work/logs/prepare-vaani.log`). Status: prepared, punctuation is next. The next training run is not approved.
+
+- Train: 661,593 clips and 1,003.78 h go in. 625,666 clips and 938.01 h come out, from 62,603 speakers.
+- Dev: 1,022 clips, 1.63 h, 118 speakers.
+- Checked on the result: no benchmark speaker, benchmark text or benchmark file name, no speaker in both parts and no double id.
+- English words are about 11% of the words in the labels (two random samples of 20,000 clips: 10.8% and 11.0%).
+- The prepared set takes 103 GB.
+
+**Overlap with the benchmark.** The publisher calls the benchmark a separate collection. That is not so for `Vaani-transcription-part`. In its first 108 of 281 files, 304 of the 5,050 benchmark clips are the same clips (12 of them compared by their audio). In all files, 2,345 training clips belonged to benchmark speakers and were dropped.
+
+- [prepare_data.py](../../training/prepare_data.py) leaves out every speaker and every text of the benchmark, in train and dev. The speaker is a code in the audio file name.
+- Pictures are shared and stay. Other people describe some of the same pictures. So after a training on Vaani, the Vaani benchmark is less independent than now.
+- No model so far was trained on Vaani, so the published scores stay valid.
+
+**Label rules** ([labels_vaani.py](../../training/labels_vaani.py), [tests](../../tests/test_labels_vaani.py)):
+
+- A clip with unintelligible or inaudible speech is dropped.
+- Noise marks, hesitations and single letters of a cut word are removed.
+- An English word that the annotator marked is written in Latin letters, as in the other sets. A usual spelling that the annotator gave replaces the spoken one when the two are alike.
+- Then [labels.py](../../training/labels.py) applies, and can drop the clip.
 
 ## MUCS shares text with the blind test
 

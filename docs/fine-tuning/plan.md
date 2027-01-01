@@ -76,6 +76,6 @@ At about 2.3 s for each step ([experiment 005](../experiments/005-training-setup
 In this order:
 
 1. Done: the recommended model at 4 bits fails, and only the 8-bit file stays published ([experiment 011](../experiments/011-four-bits.md)).
-2. Prepare the Hindi Vaani training set. Downloading.
+2. Done: the Hindi Vaani training set is prepared. Punctuation is next ([data.md](data.md#vaani)).
 3. Write a plan for a next run. The maintainer must approve it before the start. A short run with quantization-aware training, for the 4-bit file, is also proposed and not approved.
 4. Test on private conversations, when the maintainer has recordings.
