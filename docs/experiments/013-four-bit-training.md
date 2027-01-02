@@ -21,6 +21,10 @@ Both rates are a judgement, not a measurement.
 - A fifth value, `CHECKPOINT`, of `trial.sh` ([finetune.py](../../training/finetune.py)): each step sees the weights rounded as in the export, the decoder and the joiner do not change, and the rate falls over all steps.
 - Fixed on the way: the official rounding divides 0 by 0 in the groups of zeros that the published weights have. The loss was NaN from the first step.
 
+**Test before the start:** 50 steps on the GPU ended with `exit 0`. 799 of 799 tensors loaded, 22 parameters were frozen and the first validation loss was 0.1313. Its 4-bit export works: 30.3 MiB, 31,797,926 bytes.
+
+**Start:** both runs started on 2027-01-02 at about 12:27, from code `add3ab4`. Both have a first validation loss of 0.1313, measured with the rounded weights. The start checkpoint and the code have equal checksums on both computers.
+
 ## Command
 
 ```sh

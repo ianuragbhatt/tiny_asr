@@ -28,6 +28,8 @@ The other sets are the same in both: MUCS 60.8, IndicVoices 92.8, SPRING-INX 56.
 
 The runs started on 2027-01-02 at about 11:11. The first validation loss is 0.1575 in both. It is not comparable with the 0.1645 of experiment 009, because the validation clips now include Vaani.
 
+The folders `mix-vaani-a` and `mix-vaani-b` were removed after the trials. The commands below make them again.
+
 ## The Vaani clips
 
 [drop_early.py](../../training/drop_early.py) ([test](../../tests/test_drop_early.py)) leaves out clips whose label stops before the speech does. It writes `train.complete.jsonl`.
