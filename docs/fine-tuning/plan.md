@@ -11,7 +11,7 @@ The order of work. Steps and design points are proposals unless this page says t
 | 3 | Choose training speech and check licences | Each set has a licence that allows publishing | Done: sets chosen and downloaded ([data.md](data.md)) |
 | 4 | Prepare the speech | No test clip is in it | Done: four sets prepared, with punctuation ([data.md](data.md#prepared-clips)) |
 | 5 | Small trials, one per DGX Spark | One setting beats the baselines | Done: the averaged model of the fourth trial passes the rule ([007](../experiments/007-first-trial.md), [009](../experiments/009-fourth-trial.md)) |
-| 6 | Full training | Starts after approval | Done: the averaged model passes the rule, and is recommended for mixed Hindi-English speech ([010](../experiments/010-full-training.md)) |
+| 6 | Full training | Starts after approval | Done: the averaged model passes the rule, and was recommended for mixed Hindi-English speech ([010](../experiments/010-full-training.md)). Since 2027-01-02, `015-conversation-full-half` is recommended ([015](../experiments/015-conversation-full-training.md)) |
 | 7 | Final public and private tests, then publish | The model passes the marks below | Public benchmarks measured. Private test not started |
 
 ## Decided
@@ -28,7 +28,8 @@ The order of work. Steps and design points are proposals unless this page says t
   - The full training of 10,000 steps starts only if a trial beats the published model on held-out clips and still writes punctuation. Otherwise the work stops until the maintainer decides.
   - The trials use all four sets. SPRING-INX is left out if its check shows poor quality. It was judged good enough.
   - A fourth trial, approved on 2027-01-01: repaired labels, rate 0.0015, then averaged half and half with the published weights ([experiment 009](../experiments/009-fourth-trial.md)). If the average passes the rule, the full training starts. Otherwise nothing starts.
-  - On 2027-01-01, `010-full-training-half` is recommended for mixed Hindi-English speech. All other models stay experimental ([experiment 010](../experiments/010-full-training.md)).
+  - On 2027-01-01, `010-full-training-half` is recommended for mixed Hindi-English speech. All other models stay experimental ([experiment 010](../experiments/010-full-training.md)). Changed on 2027-01-02: `015-conversation-full-half` is recommended for Hindi and Hindi-English conversation, and `010-full-training-half` is the earlier recommended model ([experiment 015](../experiments/015-conversation-full-training.md)).
+  - On 2027-01-02: the training for a 4-bit file, of the new recommended model ([experiment 016](../experiments/016-four-bit-conversation.md)).
   - On 2027-01-02: two short trials with Vaani, without the clips whose label stops early. The full training follows only if a trial passes. After that, quantization-aware training for a 4-bit file, on the best model by then ([experiment 012](../experiments/012-vaani-trials.md)).
   - On 2027-01-02: two trials with a larger share of conversation, the full training right after only if a trial passes, and connecting the training monitor to our transcription test ([experiment 014](../experiments/014-conversation-trials.md)).
 - Only the Hindi package is trained. English and Arabic stay as published.
@@ -80,6 +81,7 @@ In this order:
 1. Done: the recommended model at 4 bits fails, and only the 8-bit file stays published ([experiment 011](../experiments/011-four-bits.md)).
 2. Done: the Hindi Vaani training set is prepared, with punctuation and spelling ([data.md](data.md#vaani)).
 3. Done: two trials with Vaani, neither passes ([experiment 012](../experiments/012-vaani-trials.md)).
-4. No full training with Vaani, because no trial passed. Done on 2027-01-02: two trials give the conversation and phone call clips we already have (362.7 h, [data.md](data.md#prepared-clips)) a larger share, and both pass ([experiment 014](../experiments/014-conversation-trials.md)). The full training with the shares of run `b` is done. Its average passes, and the maintainer has not yet said whether it becomes recommended. The public benchmarks are measured ([experiment 015](../experiments/015-conversation-full-training.md)). New conversation data comes after this.
+4. No full training with Vaani, because no trial passed. Done on 2027-01-02: two trials give the conversation and phone call clips we already have (362.7 h, [data.md](data.md#prepared-clips)) a larger share, and both pass ([experiment 014](../experiments/014-conversation-trials.md)). The full training with the shares of run `b` is done. Its average passes, and on 2027-01-02 the maintainer made it the recommended model. The public benchmarks are measured ([experiment 015](../experiments/015-conversation-full-training.md)). New conversation data comes after this.
 5. Done: quantization-aware training gives a 4-bit file that passes, published as a smaller experimental file ([experiment 013](../experiments/013-four-bit-training.md)).
-6. Test on private conversations, when the maintainer has recordings.
+6. Planned: a small 4-bit file of `015-conversation-full-half` ([experiment 016](../experiments/016-four-bit-conversation.md)).
+7. Test on private conversations, when the maintainer has recordings.

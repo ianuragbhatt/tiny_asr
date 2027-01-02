@@ -13,12 +13,13 @@ Each experiment or training run has one page. Failures count as much as successe
 | [007](007-first-trial.md) | 2026-12-31 | First trial runs | Done. No run passes the rule |
 | [008](008-label-spelling.md) | 2027-01-01 | Spelling fix for the training labels | Files made. Little effect on a trial |
 | [009](009-fourth-trial.md) | 2027-01-01 | Fourth trial: repaired labels, then averaging | Done. The average passes the rule, the run alone does not |
-| [010](010-full-training.md) | 2027-01-01 | Full training | Done. The planned average is recommended for mixed Hindi-English speech |
+| [010](010-full-training.md) | 2027-01-01 | Full training | Done. The planned average was recommended for mixed Hindi-English speech until 2027-01-02 |
 | [011](011-four-bits.md) | 2027-01-01 | The recommended model at 4 bits | Failed. Not published |
 | [012](012-vaani-trials.md) | 2027-01-02 | Two trials with Vaani | Done. Neither passes |
 | [013](013-four-bit-training.md) | 2027-01-02 | Training for a 4-bit file | Passes. Small experimental file |
 | [014](014-conversation-trials.md) | 2027-01-02 | Two trials with more conversation | Both pass |
-| [015](015-conversation-full-training.md) | 2027-01-02 | Full training with more conversation | Passes. Recommendation open |
+| [015](015-conversation-full-training.md) | 2027-01-02 | Full training with more conversation | Passes. Recommended since 2027-01-02 |
+| [016](016-four-bit-conversation.md) | 2027-01-02 | A 4-bit file of the recommended model | Running |
 
 ## Page template
 

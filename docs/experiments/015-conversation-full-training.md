@@ -1,6 +1,6 @@
 # 015. Full training with more conversation
 
-Date: 2027-01-02. Status: done. The average passes all rules. Its recommendation is open. The sections up to "Result" were written before any result.
+Date: 2027-01-02. Status: done. The average passes all rules. It is recommended since 2027-01-02. The sections up to "Result" were written before any result.
 
 ## Question
 
@@ -58,7 +58,7 @@ The run is under the training monitor of pstack, with the quality check at every
 
 ## Result
 
-**The average passes all rules: `015-conversation-full-half` does better on conversation than `010-full-training-half`, by a small margin.** It is not recommended until the maintainer says so. `010-full-training-half` stays recommended.
+**The average passes all rules: `015-conversation-full-half` does better on conversation than `010-full-training-half`, by a small margin.** On 2027-01-02 the maintainer made it the recommended model for Hindi and Hindi-English conversation. `010-full-training-half` is now the earlier recommended model.
 
 The run started on 2027-01-02 at 15:07 and ended at 18:48 (221 minutes), with `exit 0`. Validation loss went from 0.1656 to 0.1095, and the last value is the best.
 
@@ -151,4 +151,5 @@ More conversation in a full run helps conversation a little, mostly on IndicVoic
 
 ## Next step
 
-- The maintainer decides whether `015-conversation-full-half` becomes recommended.
+- Done on 2027-01-02: the maintainer made `015-conversation-full-half` the recommended model.
+- A small 4-bit file of it is planned ([experiment 016](016-four-bit-conversation.md)).
