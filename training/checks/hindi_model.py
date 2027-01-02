@@ -9,6 +9,7 @@ HERE = Path(__file__).parents[1]
 WORK = Path(os.environ["WORK"])
 TRAIN, PACK = WORK / "tinyasr/train", WORK / "tinyasr/checkpoints/float32/hi-mr-ur"
 LANGS = "hi,hi_deva,mr,mr_deva,ur"
+SCHEME = "all=4g64,join=8,dec=8,embed=8"  # 4 bits for the encoder, 8 for the rest, as in the published file
 
 recipe = json.loads((HERE / "recipe.json").read_text())
 os.environ.update({name: str(value) for name, value in recipe["env"].items()})
