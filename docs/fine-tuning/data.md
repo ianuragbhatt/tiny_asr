@@ -25,7 +25,7 @@ The official `prepare_cuts.py` reads JSON lines with `audio` and `text`, and opt
 | MUCS | all files in `data/` | CC BY-SA 4.0 |
 | AMI | `ihm/` train and validation, not test | CC BY 4.0 |
 
-Vaani was kept for later. On 2027-01-01 the maintainer approved its download: the Hindi part of `Vaani-transcription-part`, version `418f8f160c6effbb9fd15d3bf54c9d39508e81bc`. Status: prepared, with punctuation and spelling, see [Vaani](#vaani). The next training run is not approved. The shares of the mix are not decided.
+Vaani was kept for later. On 2027-01-01 the maintainer approved its download: the Hindi part of `Vaani-transcription-part`, version `418f8f160c6effbb9fd15d3bf54c9d39508e81bc`. Status: prepared, with punctuation and spelling, see [Vaani](#vaani). Two trials with it were approved on 2027-01-02 ([experiment 012](../experiments/012-vaani-trials.md)).
 
 Get them from the main folder. Versions and sizes are in [fetch_data.py](../../training/fetch_data.py). The files go to `training/work/data/`, which Git ignores.
 
@@ -115,7 +115,7 @@ Known limits:
 
 ## Vaani
 
-Free picture descriptions by one speaker, **not** conversation. Some clips are Garhwali or Bhojpuri. All 281 files (108 GB) are downloaded and prepared (`training/work/logs/prepare-vaani.log`). Status: prepared, with punctuation and spelling. The next training run is not approved.
+Free picture descriptions by one speaker, **not** conversation. Some clips are Garhwali or Bhojpuri. All 281 files (108 GB) are downloaded and prepared (`training/work/logs/prepare-vaani.log`). Status: prepared, with punctuation and spelling. Two trials were approved on 2027-01-02 ([experiment 012](../experiments/012-vaani-trials.md)).
 
 - Train: 661,593 clips and 1,003.78 h go in. 625,666 clips and 938.01 h come out, from 62,603 speakers.
 - Dev: 1,022 clips, 1.63 h, 118 speakers.
@@ -139,7 +139,7 @@ One-time checks of the quality:
 - In 2,496 clips (0.40%) the label lacks 4 or more words in a row that the published model hears (`lacks_speech` in `prepare_spring.py`).
 - Forgiving difference between label and published model, on 4,000 random clips: Vaani 12.0%, IndicVoices 16.3%, MUCS 16.1%. This is agreement with the model, not an error rate.
 - **Some labels stop before the last spoken word.** For example, the label has `लिखा हुआ` and the model hears `लिखा हुआ है`. Of 20,000 random clips of each set, those with copied marks were compared (18,459 to 19,798). The published model has more words at the end in 10.3% of Vaani, 9.3% of MUCS, 8.3% of SPRING-INX and 5.1% of IndicVoices. In Vaani the extra word is mostly `है` or `हैं`. No clip was listened to. The word may be cut off in the audio, or the annotator left it out, or the model adds it.
-- Nothing is dropped yet. The proposal for a next run is to leave out these clips and the 2,496 clips. That run is not approved.
+- For the [trials of experiment 012](../experiments/012-vaani-trials.md), [drop_early.py](../../training/drop_early.py) leaves both kinds out and writes `train.complete.jsonl`: 559,944 clips, 829.94 h. It drops 64,901 clips (106.36 h) whose label stops early, and 821 clips (1.71 h) with speech that is not in the text.
 
 **Overlap with the benchmark.** The publisher calls the benchmark a separate collection. That is not so for `Vaani-transcription-part`. In its first 108 of 281 files, 304 of the 5,050 benchmark clips are the same clips (12 of them compared by their audio). In all files, 2,345 training clips belonged to benchmark speakers and were dropped.
 

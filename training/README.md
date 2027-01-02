@@ -154,6 +154,7 @@ Keep the files under `training/work/`, so that the container can see them. Read 
 | `prepare_spring.py` | Reads SPRING-INX for `prepare_data.py` |
 | `punctuate.py` | Copies the punctuation of the published model into the labels |
 | `respell.py` | Takes the spelling of the published model into the labels |
+| `drop_early.py` | Leaves out clips whose label stops before the speech does |
 | `smoke_data.py` | Makes the tiny test data from FLEURS |
 | `hub.json` | The Hugging Face repository and the folder of the runs |
 | `finetune.py`, `trial.sh` | A fine-tuning run from the published weights |

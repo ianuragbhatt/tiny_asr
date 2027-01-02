@@ -29,6 +29,7 @@ The order of work. Steps and design points are proposals unless this page says t
   - The trials use all four sets. SPRING-INX is left out if its check shows poor quality. It was judged good enough.
   - A fourth trial, approved on 2027-01-01: repaired labels, rate 0.0015, then averaged half and half with the published weights ([experiment 009](../experiments/009-fourth-trial.md)). If the average passes the rule, the full training starts. Otherwise nothing starts.
   - On 2027-01-01, `010-full-training-half` is recommended for mixed Hindi-English speech. All other models stay experimental ([experiment 010](../experiments/010-full-training.md)).
+  - On 2027-01-02: two short trials with Vaani, without the clips whose label stops early. The full training follows only if a trial passes. After that, quantization-aware training for a 4-bit file, on the best model by then ([experiment 012](../experiments/012-vaani-trials.md)).
   - Only the Hindi package is trained. English and Arabic stay as published.
 - A private check with a few real conversations, in a meeting or everyday talk, recorded with everyone's agreement. These recordings are never used for training and never published.
 
@@ -77,5 +78,7 @@ In this order:
 
 1. Done: the recommended model at 4 bits fails, and only the 8-bit file stays published ([experiment 011](../experiments/011-four-bits.md)).
 2. Done: the Hindi Vaani training set is prepared, with punctuation and spelling ([data.md](data.md#vaani)).
-3. The plan for a next run is sent to the maintainer. It is not approved. A short run with quantization-aware training, for the 4-bit file, is also proposed and not approved.
-4. Test on private conversations, when the maintainer has recordings.
+3. Two trials with Vaani: started, no result yet ([experiment 012](../experiments/012-vaani-trials.md)). Approved on 2027-01-02.
+4. Full training with Vaani, only if a trial passes. Approved.
+5. Quantization-aware training for a 4-bit file, on the best model by then. Approved.
+6. Test on private conversations, when the maintainer has recordings.

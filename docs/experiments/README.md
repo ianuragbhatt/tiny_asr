@@ -15,6 +15,7 @@ Each experiment or training run has one page. Failures count as much as successe
 | [009](009-fourth-trial.md) | 2027-01-01 | Fourth trial: repaired labels, then averaging | Done. The average passes the rule, the run alone does not |
 | [010](010-full-training.md) | 2027-01-01 | Full training | Done. The planned average is recommended for mixed Hindi-English speech |
 | [011](011-four-bits.md) | 2027-01-01 | The recommended model at 4 bits | Failed. Not published |
+| [012](012-vaani-trials.md) | 2027-01-02 | Two trials with Vaani | Started, no result yet |
 
 ## Page template
 
