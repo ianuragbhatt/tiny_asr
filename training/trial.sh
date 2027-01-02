@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Start a fine-tuning run in the background, or go on with one that stopped:  ./trial.sh NAME RATE STEPS MIX_FOLDER
+# Start a fine-tuning run in the background, or go on with one that stopped:  ./trial.sh NAME RATE STEPS MIX_FOLDER [CHECKPOINT]
 #     NAME         named after its page, such as 007-first-trial-a. Everything goes to work/exp/NAME
 #     RATE         the highest learning rate, such as 0.0135
 #     MIX_FOLDER   made by make_mix.py
+#     CHECKPOINT   train for the 4-bit file, from this checkpoint. Such a run cannot go on when it stopped
 # The run ends by itself with "Done!", or with an error when the loss is no longer a number. The log is work/exp/NAME/run.log.
 set -euo pipefail
 cd "$(dirname "$0")"

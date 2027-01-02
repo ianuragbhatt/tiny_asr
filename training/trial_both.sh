@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One fine-tuning run on the GPUs of two computers:  OTHER=HOST THERE=FOLDER ./trial_both.sh NAME RATE STEPS MIX_FOLDER
+# One fine-tuning run on the GPUs of two computers:  OTHER=HOST THERE=FOLDER ./trial_both.sh NAME RATE STEPS MIX_FOLDER [CHECKPOINT]
 #     OTHER        ssh name of the second computer. Its address must be on the fast network between the two
 #     THERE        folder for the copy on it, from its home folder. It needs no setup there, only Docker and the image
 #     NAME ...     as for trial.sh
@@ -23,7 +23,7 @@ export NCCL_SOCKET_IFNAME MASTER_ADDR
 
 echo "Copying to $OTHER"
 copy -R --exclude __pycache__ --exclude joined container.sh finetune.py recipe.json checks .venv \
-  work/{tinyasr,icefall,k2-build,cuda,nvtx} "$(realpath --relative-to=. "$4")" "$OTHER:$THERE/"
+  work/{tinyasr,icefall,k2-build,cuda,nvtx} "$(realpath --relative-to=. "$4")" ${5:+"$(realpath --relative-to=. "$5")"} "$OTHER:$THERE/"
 copy --files-from="$4/audio.txt" .. "$OTHER:$THERE/../" # the trainer leaves out missing files without a word
 last=$(find "$EXP" -name 'checkpoint-*.pt' -printf '%f\n' | sort -V | tail -1)
 copy --delete-excluded --include "/${last:-none}" --exclude '*' "$EXP/" "$OTHER:$THERE/work/exp/$1/"

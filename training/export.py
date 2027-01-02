@@ -13,10 +13,8 @@ import tempfile
 from pathlib import Path
 
 import torch
-from checks.hindi_model import PACK, build, settings
+from checks.hindi_model import PACK, SCHEME, build, settings
 from export_tzf2 import main as write_tzf
-
-SCHEME = "all=4g64,join=8,dec=8,embed=8"  # 4 bits for the encoder, 8 for the rest, as in the published file
 
 checkpoint, out = sys.argv[1], Path(sys.argv[2])
 scheme = sys.argv[3] if len(sys.argv) > 3 else SCHEME

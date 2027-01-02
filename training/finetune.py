@@ -1,9 +1,13 @@
 """Fine-tune the Hindi model with the official trainer. trial.sh runs this in the container.
 
-    python finetune.py NAME RATE STEPS MIX_FOLDER
+    python finetune.py NAME RATE STEPS MIX_FOLDER [CHECKPOINT]
 
 It goes on from the last checkpoint in work/exp/NAME, or starts from the published weights. On two computers
 trial_both.sh runs it once on each, with RANK 0 and 1. Each GPU then takes half of the audio of a step.
+
+With CHECKPOINT, such as an averaged one, the run starts from its weights and prepares them for the 4-bit file: each step
+sees the weights rounded as export.py rounds them. As in the official qat_and_export.sh, the decoder and the joiner do not
+change, and the rate falls over the whole run. Export its last checkpoint as it is, without average.py.
 
 The official launcher (run.py --partial-init, used by run.sh) trains the published weights like a new model. For the first
 thousands of steps the trainer then skips up to half of the layers' work at random, holds the layer shortcuts at 0.9,
@@ -18,7 +22,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import torch
-from checks.hindi_model import PACK, TRAIN, WORK, recipe, train
+from checks.hindi_model import PACK, SCHEME, TRAIN, WORK, recipe, train
 
 VALIDATE = SAVE = 250  # steps
 SECONDS = 600  # audio in one step, on all GPUs together
@@ -49,11 +53,23 @@ def one_gpu_in_each_computer() -> None:
     train.mp = SimpleNamespace(spawn=lambda run, args, **_: run(RANK, *args))
 
 
-def main(name: str, rate: str, steps: str, mix: str) -> None:
+def round_zeros_to_zero() -> None:
+    """The trainer's rounding divides 0 by 0 in a group of zeros, which the published weights have. The loss is then NaN."""
+    import fake_quant  # on the path since checks.hindi_model
+
+    rounded = fake_quant.fake_quant
+    fake_quant.fake_quant = lambda w, bits, group: torch.where(w == 0, w, rounded(w, bits, group))
+
+
+def main(name: str, rate: str, steps: str, mix: str, checkpoint: str = "") -> None:
     folder, mix = WORK / "exp" / name, Path(mix).resolve()
     folder.mkdir(parents=True, exist_ok=True)
     weights = folder / "init.pt"
-    if not weights.exists():
+    if checkpoint:
+        if last_checkpoint(folder):  # the trainer would skip the rounded weights in it without a word, and use init.pt
+            sys.exit(f"Error: a run with CHECKPOINT cannot go on. Delete {folder} or take a new name.")
+        torch.save({"model": torch.load(checkpoint, map_location="cpu", weights_only=False)["model"]}, weights)
+    elif not weights.exists():
         import subprocess
 
         source = PACK / "model.dequantized.safetensors"
@@ -76,6 +92,10 @@ def main(name: str, rate: str, steps: str, mix: str) -> None:
         "max-duration": SECONDS // GPUS,
         "save-every-n": SAVE,
     }
+    if checkpoint:
+        settings |= {"qat-scheme": SCHEME, "v5-cooldown": f"0,{steps},1e-5"}
+        os.environ["V5_FREEZE_DEC_JOIN"] = "1"
+        round_zeros_to_zero()
     os.environ.update(LHOTSE_DUR_TOL="30.0", OMP_NUM_THREADS="1")
     sys.argv[1:] = [part for key, value in settings.items() for part in (f"--{key}", str(value))]
     fine_tune_schedules()
