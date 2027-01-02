@@ -95,6 +95,8 @@ From `training/`. `make_mix.py` picks the clips, and each share is a number of h
 OTHER=second-computer THERE=tiny-asr ./trial_both.sh 007-first-trial-a 0.0045 1500 work/trials/mix
 ```
 
+A fifth value, `CHECKPOINT`, trains for the 4-bit file. The run starts from that checkpoint, such as an averaged one. Each step sees the weights rounded as `export.py` rounds them, the decoder and the joiner do not change, and the rate falls over the whole run. Export the last checkpoint as it is, without `average.py`. **Such a run cannot be resumed.** Delete its folder or take a new name. `trial_both.sh` takes the value too. See [experiment 013](../docs/experiments/013-four-bit-training.md).
+
 Compare a model with the published one from the main folder, with `training/checks/heldout.py` (`choose`, `run MODEL`, `judge NAME`).
 
 ## Get the training speech
@@ -161,6 +163,7 @@ Keep the files under `training/work/`, so that the container can see them. Read 
 | `trial_both.sh` | The same run on the GPUs of two computers |
 | `make_mix.py` | Picks and joins the clips of a run |
 | `checks/heldout.py` | Scores on held-out clips, and the rule for "better" |
+| `checks/against.py` | Compares a model with an earlier fine-tuned one on every held-out set and on the conversation score (rules 3 and 4 of experiment 012) |
 | `export.py` | Turns a checkpoint into a model file for the engine |
 | `average.py` | Averages a fine-tuned checkpoint with the published weights |
 | `pack_run.py` | Packs an ended run for Hugging Face, without private details |

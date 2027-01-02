@@ -25,7 +25,7 @@ The official `prepare_cuts.py` reads JSON lines with `audio` and `text`, and opt
 | MUCS | all files in `data/` | CC BY-SA 4.0 |
 | AMI | `ihm/` train and validation, not test | CC BY 4.0 |
 
-Vaani was kept for later. On 2027-01-01 the maintainer approved its download: the Hindi part of `Vaani-transcription-part`, version `418f8f160c6effbb9fd15d3bf54c9d39508e81bc`. Status: prepared, with punctuation and spelling, see [Vaani](#vaani). Two trials with it were approved on 2027-01-02 ([experiment 012](../experiments/012-vaani-trials.md)).
+Vaani was kept for later. On 2027-01-01 the maintainer approved its download: the Hindi part of `Vaani-transcription-part`, version `418f8f160c6effbb9fd15d3bf54c9d39508e81bc`. Status: prepared, with punctuation and spelling, see [Vaani](#vaani). Two trials used it and found no gain on conversation ([experiment 012](../experiments/012-vaani-trials.md)).
 
 Get them from the main folder. Versions and sizes are in [fetch_data.py](../../training/fetch_data.py). The files go to `training/work/data/`, which Git ignores.
 
@@ -115,7 +115,7 @@ Known limits:
 
 ## Vaani
 
-Free picture descriptions by one speaker, **not** conversation. Some clips are Garhwali or Bhojpuri. All 281 files (108 GB) are downloaded and prepared (`training/work/logs/prepare-vaani.log`). Status: prepared, with punctuation and spelling. Two trials were approved on 2027-01-02 ([experiment 012](../experiments/012-vaani-trials.md)).
+Free picture descriptions by one speaker, **not** conversation. Some clips are Garhwali or Bhojpuri. All 281 files (108 GB) are downloaded and prepared (`training/work/logs/prepare-vaani.log`). Status: prepared, with punctuation and spelling. Two trials used it and found no gain on conversation ([experiment 012](../experiments/012-vaani-trials.md)).
 
 - Train: 661,593 clips and 1,003.78 h go in. 625,666 clips and 938.01 h come out, from 62,603 speakers.
 - Dev: 1,022 clips, 1.63 h, 118 speakers.

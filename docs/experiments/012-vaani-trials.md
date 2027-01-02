@@ -1,6 +1,6 @@
 # 012. Two trials with Vaani
 
-Date: 2027-01-02. Status: started, no result yet. This page was written before any result.
+Date: 2027-01-02. Status: done. Neither trial passes. The sections up to "Result" were written before any result.
 
 ## Question
 
@@ -86,4 +86,54 @@ The maintainer approved, on 2027-01-02: the full training right after, only if a
 
 ## Result
 
-None yet.
+**Neither trial passes: rule 3 fails for both.** The conversation score of the averages does not fall. Rules 2 and 4 hold for both. The full training with Vaani does not start, and `010-full-training-half` stays the best and the recommended model.
+
+Both runs ended with `exit 0`, run `a` after 64 minutes and run `b` after 57. Validation loss went from 0.1575 to 0.1138 (`a`) and 0.1178 (`b`).
+
+### The averages (these decide)
+
+Forgiving WER against the average of 009 (`against.py`), change in points with the 95% interval:
+
+| Set | Clips | Average of 009 | Average of `a` | Average of `b` |
+|---|---|---|---|---|
+| MUCS | 1,055 | 12.3% | -0.14 (-0.7 to +0.4) | +0.33 (-0.1 to +0.8) |
+| IndicVoices | 959 | 13.9% | +0.19 (-0.1 to +0.5) | -0.04 (-0.4 to +0.3) |
+| IndicVoices, conversation | 358 | 18.9% | +0.28 (-0.7 to +1.2) | +0.16 (-0.8 to +1.0) |
+| SPRING-INX | 834 | 21.8% | +0.04 (-0.2 to +0.3) | +0.26 (-0.2 to +0.7) |
+| SPRING-INX, conversation | 370 | 30.6% | +0.17 (-0.3 to +0.7) | +0.31 (-0.5 to +1.1) |
+| AMI | 1,153 | 14.8% | +0.40 (0.0 to +0.8) | +0.36 (0.0 to +0.9) |
+| FLEURS | 204 | 6.7% | +0.27 (-0.1 to +0.7) | +0.32 (0.0 to +0.7) |
+| IndicVoices, joined | 198 | 14.5% | -0.03 (-0.6 to +0.5) | +0.09 (-0.3 to +0.6) |
+| **Conversation score** | | **24.76%** | **24.98%, +0.23 (-0.3 to +0.8)** | **24.99%, +0.24 (-0.4 to +0.8)** |
+
+Against the published model (`heldout.py judge`), the average of the four sets is -2.8 points for `a` and -2.7 for `b`.
+
+### The runs alone (for the record)
+
+These were not the planned decision and change nothing.
+
+| | Run 009 | Run `a` | Run `b` |
+|---|---|---|---|
+| Conversation score | 24.69% | 24.39% (-0.30) | 24.17% (-0.52) |
+| FLEURS | 8.4% | 7.6% | 7.6% |
+| Passes the rule of 007 | No, on FLEURS | Yes | Yes |
+
+Both intervals of the conversation change include 0: -1.0 to +0.4 for `a`, and -1.2 to +0.2 for `b`. So Vaani helps the run without averaging on read Hindi, and the averages gain nothing.
+
+The public benchmarks were not run, because no trial passed.
+
+## What it shows
+
+More hours of one-speaker picture descriptions did not help conversation at equal steps. This holds for 1,500 steps, and for shares of 20% and 40% only.
+
+## Retro
+
+**Expected and happened.** Vaani was meant to help on conversation. It did not.
+
+**What cost time.** Run `a` took 64 minutes and run `b` 57. A likely reason, inferred: the computer of run `a` also did other work.
+
+**The next run changes.** For conversation, the next idea is other data: real talk between people.
+
+## Next step
+
+No full training with Vaani. [Experiment 013](013-four-bit-training.md) trains for a 4-bit file.

@@ -24,11 +24,11 @@ Against the published model, forgiving WER (full table in [Scores](#scores)):
 - Read Hindi (three sets): 6.9% to 9.2%, against 7.1% to 9.1%.
 - Weak points: exact WER on read Hindi is 2.2 to 3.2 points worse, and slightly worse on Vaani. It writes fewer numbers as digits. It has no test on private real recordings.
 
-These models come from five fine-tuning runs of [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) for Hindi and mixed Hindi-English speech. Three pass our rule for "better than the published model": `009-fourth-trial-half`, `010-full-training-half` and `010-full-training`. The planned model of the long run is `010-full-training-half`, the average of that run and the published weights.
+These models come from seven fine-tuning runs of [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) for Hindi and mixed Hindi-English speech. Seven models pass our rule for "better than the published model", see [Files](#files). The planned model of the long run is `010-full-training-half`, the average of that run and the published weights.
 
 In short: the fine-tuned runs are better on Hindi-English software tutorials and worse on read Hindi. An averaged model keeps most of the gain and loses little on read Hindi.
 
-Code, plan and experiment log: [github.com/ianuragbhatt/tiny_asr](https://github.com/ianuragbhatt/tiny_asr). The full record is in [experiment 007](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/007-first-trial.md) (runs `a`, `b`, `c`), [experiment 009](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/009-fourth-trial.md) (the fourth run) and [experiment 010](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/010-full-training.md) (the long run).
+Code, plan and experiment log: [github.com/ianuragbhatt/tiny_asr](https://github.com/ianuragbhatt/tiny_asr). The full record is in [experiment 007](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/007-first-trial.md) (runs `a`, `b`, `c`), [experiment 009](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/009-fourth-trial.md) (the fourth run), [experiment 010](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/010-full-training.md) (the long run) and [experiment 012](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/012-vaani-trials.md) (the two trials with Vaani).
 
 ## Files
 
@@ -41,6 +41,12 @@ Code, plan and experiment log: [github.com/ianuragbhatt/tiny_asr](https://github
 | `009-fourth-trial-half` | Half `009-fourth-trial`, half the published weights | Yes | Experimental |
 | `010-full-training` | Long run, 10,000 steps. Not the planned model | Yes | Experimental |
 | `010-full-training-half` | Half `010-full-training`, half the published weights. The planned model | Yes | Recommended for mixed Hindi-English speech |
+| `012-vaani-trial-a` | Run with 20% Vaani | Yes | Experimental |
+| `012-vaani-trial-a-half` | Half `012-vaani-trial-a`, half the published weights | Yes | Experimental |
+| `012-vaani-trial-b` | Run with 40% Vaani | Yes | Experimental |
+| `012-vaani-trial-b-half` | Half `012-vaani-trial-b`, half the published weights | Yes | Experimental |
+
+The four `012` models did not improve conversation over `009-fourth-trial-half`. They were not measured on the public benchmarks below. They trained on Vaani data, so the Vaani benchmark is less independent for them.
 
 Each folder has:
 
@@ -84,8 +90,10 @@ The gain is biggest on conversation. The public sets above hold no set labelled 
 |---|---|---|
 | The four runs of 1,500 steps | 136,390 | about 249 |
 | `010-full-training` | 554,264 | 1,101 |
+| `012-vaani-trial-a` | 178,699 | about 312 |
+| `012-vaani-trial-b` | 249,298 | about 417 |
 
-Half of the clips in the short runs are joined into pieces of 10 to 28 seconds. The fourth run and the long run have repaired spelling in the Hindi labels. In the long run the small sets repeat, so that the shares stay as in the short runs.
+Half of the clips in the short runs are joined into pieces of 10 to 28 seconds. The fourth run, the long run and the Vaani trials have repaired spelling in the Hindi labels. In the long run the small sets repeat, so that the shares stay as in the short runs.
 
 | Set | Hours, short runs | Hours, long run | Licence |
 |---|---|---|---|
@@ -93,6 +101,8 @@ Half of the clips in the short runs are joined into pieces of 10 to 28 seconds. 
 | [MUCS 2021 Hindi-English](https://www.openslr.org/104/) | 60.8 | 71.1 | CC BY-SA 4.0 |
 | [SPRING-INX Hindi](https://asr.iitm.ac.in/dataset) | 56.0 | 313.9 | CC BY 4.0 |
 | [AMI, headset part](https://huggingface.co/datasets/edinburghcstr/ami) | 39.1 | 71.0 | CC BY 4.0 |
+
+The two `012` runs used the hours of the short runs, plus [Vaani, Hindi](https://huggingface.co/datasets/ARTPARK-IISc/Vaani-transcription-part) (CC BY 4.0): 62.9 h in `a` and 168.7 h in `b`.
 
 The punctuation in the labels was copied from the output of the published model.
 

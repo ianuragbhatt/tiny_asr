@@ -78,7 +78,7 @@ In this order:
 
 1. Done: the recommended model at 4 bits fails, and only the 8-bit file stays published ([experiment 011](../experiments/011-four-bits.md)).
 2. Done: the Hindi Vaani training set is prepared, with punctuation and spelling ([data.md](data.md#vaani)).
-3. Two trials with Vaani: started, no result yet ([experiment 012](../experiments/012-vaani-trials.md)). Approved on 2027-01-02.
-4. Full training with Vaani, only if a trial passes. Approved.
-5. Quantization-aware training for a 4-bit file, on the best model by then. Approved.
+3. Done: two trials with Vaani, neither passes ([experiment 012](../experiments/012-vaani-trials.md)).
+4. No full training with Vaani, because no trial passed. For conversation, the next idea is other data: real talk between people.
+5. Quantization-aware training for a 4-bit file, from `010-full-training-half`: started, no result yet ([experiment 013](../experiments/013-four-bit-training.md)).
 6. Test on private conversations, when the maintainer has recordings.
