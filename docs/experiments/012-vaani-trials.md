@@ -17,6 +17,17 @@ Does Vaani (one speaker who describes pictures) help on real conversation, and a
 | `012-vaani-trial-a` | 20% | 62.5 | `work/trials/mix-vaani-a` |
 | `012-vaani-trial-b` | 40% | 167 | `work/trials/mix-vaani-b` |
 
+The mixes, made before the start. Hours include pauses.
+
+| Run | Clips | Vaani clips | Vaani hours, share | sha256 of `ids.txt` |
+|---|---|---|---|---|
+| a | 178,699 | 42,309 | 62.9, 20.2% | `6167ebb00a3c00218ed57beec6859ac90af242e60cd6877f8f24aaef027513b0` |
+| b | 249,298 | 112,908 | 168.7, 40.4% | `df4b96bed452dc20c791f55dbc7d9996066e94d1a8d1fadf843e22c4c1a52566` |
+
+The other sets are the same in both: MUCS 60.8, IndicVoices 92.8, SPRING-INX 56.0 and AMI 39.1 hours. Their clips are exactly those of the mix of experiment 009 (compared by sorted ids).
+
+The runs started on 2027-01-02 at about 11:11. The first validation loss is 0.1575 in both. It is not comparable with the 0.1645 of experiment 009, because the validation clips now include Vaani.
+
 ## The Vaani clips
 
 [drop_early.py](../../training/drop_early.py) ([test](../../tests/test_drop_early.py)) leaves out clips whose label stops before the speech does. It writes `train.complete.jsonl`.
@@ -38,7 +49,11 @@ cd training
 ./trial.sh 012-vaani-trial-a 0.0015 1500 work/trials/mix-vaani-a
 ```
 
-Run `b` uses `mix-vaani-b` and `vaani/train.complete.jsonl=167`. Then `average.py` with share 0.5, `export.py` with `all=8`, `heldout.py run` and `judge`, and `kinds.py`.
+Run `b` uses `mix-vaani-b` and `vaani/train.complete.jsonl=167`. Then `average.py` with share 0.5, `export.py` with `all=8`, `heldout.py run` and `judge`, and `kinds.py`. [against.py](../../training/checks/against.py) checks rules 3 and 4 below:
+
+```sh
+uv run --no-sync python training/checks/against.py 009-fourth-trial-half-8bit 012-vaani-trial-a-half-8bit 012-vaani-trial-b-half-8bit
+```
 
 ## Decided before the start
 
@@ -65,7 +80,7 @@ The maintainer approved, on 2027-01-02: the full training right after, only if a
 
 ## Limits
 
-- 0.5 points is small beside the noise of 32 speakers.
+- 0.5 points is small beside the noise of 32 speakers. Two earlier runs that differ only in the spelling of the labels are 0.43 points apart on the conversation score (`against.py 009-fourth-trial-half-8bit blend-b-0.5`, run before any result of this page). So a pass just above 0.5 is weak evidence. The limit stays as it is.
 - That the SPRING-INX file letters mean conversation is our reading.
 - The Vaani benchmark does not decide anything, because pictures are shared with the training data.
 
