@@ -91,3 +91,5 @@ Forgiving WER, published, then 4 bits, then 8 bits (`training/checks/kinds.py`):
 ## Next step
 
 The 8-bit file stays the only published one, as decided before the export. The maintainer decides about the quantization-aware run.
+
+**2027-01-02:** solved by [experiment 013](013-four-bit-training.md), which trains for the 4-bit file.

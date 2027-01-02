@@ -52,7 +52,7 @@ Name a run after its page in [the experiment log](../docs/experiments/README.md)
 
 After a finished run, keep the final checkpoint and delete the older ones. The maintainer gave a standing yes for this on 2027-01-01.
 
-Pack an ended run before the upload. It writes `work/hub/NAME` with the small model, the log and the checkpoint. It removes folder paths, the computer's name and the optimizer. `1500` is the step of the checkpoint.
+Pack an ended run before the upload. It writes `work/hub/NAME` with the small model, the log and the checkpoint. The small model is the 8-bit file, or the 4-bit one of a run that made only that. It removes folder paths, the computer's name and the optimizer. `1500` is the step of the checkpoint.
 
 ```sh
 ./container.sh .venv/bin/python pack_run.py NAME 1500

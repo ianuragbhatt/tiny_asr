@@ -6,7 +6,7 @@ The goal is fewer errors on Hindi and Hindi-English conversations, meetings incl
 
 ## Status
 
-- **One fine-tuned model is recommended for mixed Hindi-English speech:** `010-full-training-half`. All other models of the training runs are experimental ([Hugging Face](https://huggingface.co/ianuragbhatt/tiny-asr-hindi-english)).
+- **One fine-tuned model is recommended for mixed Hindi-English speech:** `010-full-training-half`. All other models of the training runs are experimental, also a smaller 4-bit file of about 32 MB, `013-four-bit-b` ([experiment 013](docs/experiments/013-four-bit-training.md)) ([Hugging Face](https://huggingface.co/ianuragbhatt/tiny-asr-hindi-english)).
 - The scores of the shipped models are measured. They are the starting point.
 - Four trial runs are done. None passes the rule for "better" alone ([experiment 007](docs/experiments/007-first-trial.md)). The fourth passes it after averaging with the published weights ([experiment 009](docs/experiments/009-fourth-trial.md)). The full training is done. Its averaged model passes the rule and is recommended for mixed Hindi-English speech: 12.0% against 14.9% on the MUCS benchmark, and 6.9% to 9.2% against 7.1% to 9.1% on three read Hindi benchmarks (forgiving) ([experiment 010](docs/experiments/010-full-training.md)).
 - A short run on tiny data saved checkpoints. It does not show learning. A trained checkpoint exported and ran in `stt`. No improvement is shown ([experiment 005](docs/experiments/005-training-setup.md)).

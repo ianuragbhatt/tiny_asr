@@ -79,6 +79,8 @@ Shipped models, nothing fine-tuned, measured on a DGX Spark on 2026-12-31. WER i
 
 The `vaani-hi` row was measured on 2027-01-01.
 
+The scores of the fine-tuned 4-bit file are on [experiment 013](../docs/experiments/013-four-bit-training.md#public-benchmarks).
+
 [Experiment 001](../docs/experiments/001-public-baselines.md) says what these scores show. The scores of the fine-tuned trial models are on [experiment 007](../docs/experiments/007-first-trial.md#public-benchmarks), [experiment 009](../docs/experiments/009-fourth-trial.md#public-benchmarks) and [experiment 010](../docs/experiments/010-full-training.md#public-benchmarks).
 
 ## Limits

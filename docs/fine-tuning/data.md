@@ -65,6 +65,15 @@ Also seen:
 - [DISPLACE](https://arxiv.org/abs/2303.00830): far-field Indian code-mixed speech. We found no access terms.
 - Ruled out: [sonexis-ai/hinglish-code-switched-conversations-v1](https://huggingface.co/datasets/sonexis-ai/hinglish-code-switched-conversations-v1) (CC BY-NC 4.0; our code and models allow commercial use), [HiACC](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12329218/) (non-commercial), and ungated copies of gated sets that state no licence.
 
+A search on 2027-01-02 found no open, large set of Hindi or Hindi-English conversation with human transcripts. That does not show that none exists. Facts are from data pages and a paper. No audio was played or downloaded.
+
+- [SAIL](https://huggingface.co/datasets/LingoIITGN/SAIL): 1,000 h of Hindi, 8,184 two-person YouTube sessions, machine transcripts, CC BY 4.0, 346 GB. Its card says "we cannot verify that every uploader held rights to every part of a recording" and "Speakers did not individually consent to speech model training." Proposed, not decided: do not use it for a published model.
+- [DISPLACE 2024](https://zenodo.org/records/14097187): real talk of 3 to 5 people, human transcripts, 1 h of labelled Hindi in dev. Zenodo says CC BY 4.0, but the text asks for a signed form. Better as a test set.
+- [DISPLACE-M 2026](https://displace2026.github.io/): about 30 h of Hindi-English clinic talk, signed agreement, no redistribution.
+- [EdAcc](https://huggingface.co/datasets/edinburghcstr/edacc): English calls between friends, 1,004 of 19,137 clips are Indian English, CC BY-SA 4.0.
+- [Open Call Hindi](https://huggingface.co/datasets/packethush-ai/open-call-hindi-v1): 5.7 h of callers to a voice agent, CC BY 4.0.
+- Ruled out: Gram Vaani (commercial use needs permission), KrishiVaani (no licence), CallCenterEN (non-commercial), latentvoice and IndicTalk (synthetic).
+
 We searched for an open Hindi and English meeting corpus and found none. That does not show that none exists.
 
 ## Prepared clips
@@ -80,6 +89,15 @@ We searched for an open Hindi and English meeting corpus and found none. That do
 | Vaani, Hindi | 625,666 | 938.01 | 1,022 | 1.63 | 1,003.78 |
 
 The last column counts all clips that went in. Clips and hours out were counted from the `jsonl` files. The last column and the drops below are from the run of the script.
+
+Hours by kind of speech in `train.spelled.jsonl`, a one-time count with the kinds of [kinds.py](../../training/checks/kinds.py). The SPRING-INX letters for conversation and monologue are our reading.
+
+| Set | Conversation | Extempore | Monologue | Read | Phone call |
+|---|---|---|---|---|---|
+| IndicVoices | 153.9 | 518.5 | | 65.6 | |
+| SPRING-INX | 197.0 | | 140.6 | | 11.8 |
+
+Conversation and phone calls are 362.7 h together.
 
 Main drops in the training parts, in clips:
 

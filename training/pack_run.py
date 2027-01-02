@@ -23,7 +23,7 @@ out.mkdir(parents=True, exist_ok=True)
 checkpoint = torch.load(run / f"checkpoint-{step}.pt", map_location="cpu", weights_only=False)
 settings = {k: v for k, v in checkpoint.items() if isinstance(v, (int, float, str)) and "/home/" not in str(v)}
 torch.save(settings | {"model": dict(checkpoint["model"])}, out / f"checkpoint-{step}.pt")
-shutil.copy(run / "8bit/hi-mr-ur.tzf.gz", out)
+shutil.copy(max(run.glob("?bit/hi-mr-ur.tzf.gz")), out)  # the 8-bit file, or the 4-bit one of a run that made only that
 log = (run / "run.log").read_bytes().replace(bytes(WORK.parents[1]), b".")
 (out / "run.log").write_bytes(re.sub(rb'("hostname": "|"IP address": ")[^"]*', rb"\1removed", log))
 torch.load(out / f"checkpoint-{step}.pt", weights_only=True)  # opens without running code from the file
