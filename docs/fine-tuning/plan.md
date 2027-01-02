@@ -30,7 +30,8 @@ The order of work. Steps and design points are proposals unless this page says t
   - A fourth trial, approved on 2027-01-01: repaired labels, rate 0.0015, then averaged half and half with the published weights ([experiment 009](../experiments/009-fourth-trial.md)). If the average passes the rule, the full training starts. Otherwise nothing starts.
   - On 2027-01-01, `010-full-training-half` is recommended for mixed Hindi-English speech. All other models stay experimental ([experiment 010](../experiments/010-full-training.md)).
   - On 2027-01-02: two short trials with Vaani, without the clips whose label stops early. The full training follows only if a trial passes. After that, quantization-aware training for a 4-bit file, on the best model by then ([experiment 012](../experiments/012-vaani-trials.md)).
-  - Only the Hindi package is trained. English and Arabic stay as published.
+  - On 2027-01-02: two trials with a larger share of conversation, the full training right after only if a trial passes, and connecting the training monitor to our transcription test ([experiment 014](../experiments/014-conversation-trials.md)).
+- Only the Hindi package is trained. English and Arabic stay as published.
 - A private check with a few real conversations, in a meeting or everyday talk, recorded with everyone's agreement. These recordings are never used for training and never published.
 
 ## Design (proposed, not confirmed)
@@ -79,6 +80,6 @@ In this order:
 1. Done: the recommended model at 4 bits fails, and only the 8-bit file stays published ([experiment 011](../experiments/011-four-bits.md)).
 2. Done: the Hindi Vaani training set is prepared, with punctuation and spelling ([data.md](data.md#vaani)).
 3. Done: two trials with Vaani, neither passes ([experiment 012](../experiments/012-vaani-trials.md)).
-4. No full training with Vaani, because no trial passed. For conversation, the next idea is other data: real talk between people. Proposed, not approved: a next trial gives the conversation and phone call clips we already have (362.7 h, [data.md](data.md#prepared-clips)) a larger share, which needs no download. This comes before new conversation data.
+4. No full training with Vaani, because no trial passed. For conversation, the next idea is other data: real talk between people. Approved on 2027-01-02, and the trials are being prepared: two trials give the conversation and phone call clips we already have (362.7 h, [data.md](data.md#prepared-clips)) a larger share, which needs no download ([experiment 014](../experiments/014-conversation-trials.md)). This comes before new conversation data.
 5. Done: quantization-aware training gives a 4-bit file that passes, published as a smaller experimental file ([experiment 013](../experiments/013-four-bit-training.md)).
 6. Test on private conversations, when the maintainer has recordings.

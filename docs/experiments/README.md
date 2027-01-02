@@ -17,6 +17,7 @@ Each experiment or training run has one page. Failures count as much as successe
 | [011](011-four-bits.md) | 2027-01-01 | The recommended model at 4 bits | Failed. Not published |
 | [012](012-vaani-trials.md) | 2027-01-02 | Two trials with Vaani | Done. Neither passes |
 | [013](013-four-bit-training.md) | 2027-01-02 | Training for a 4-bit file | Passes. Small experimental file |
+| [014](014-conversation-trials.md) | 2027-01-02 | Two trials with more conversation | Planned, no result yet |
 
 ## Page template
 

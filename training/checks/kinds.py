@@ -8,6 +8,7 @@ file names of SPRING-INX (a side of a call, C for conversation, M for monologue;
 
 import sys
 from collections import defaultdict
+from collections.abc import Sequence
 from pathlib import Path
 
 import pyarrow.parquet as parquet
@@ -17,8 +18,9 @@ VALID = WORK / "data/indicvoices/hindi/valid-00000-of-00001.parquet"
 LETTERS = {"C": "conversation", "M": "monologue"}
 
 
-def scenarios() -> dict[str, str]:
-    rows = parquet.read_table(VALID, columns=["audio_filepath", "scenario"]).to_pylist()
+def scenarios(files: Sequence[Path] = (VALID,)) -> dict[str, str]:
+    columns = ["audio_filepath.path", "scenario"]  # not the audio itself
+    rows = [row for file in files for row in parquet.ParquetFile(file).read(columns).to_pylist()]
     return {f"indicvoices-{Path(row['audio_filepath']['path']).stem}": row["scenario"].lower() for row in rows}
 
 

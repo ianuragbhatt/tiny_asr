@@ -99,6 +99,12 @@ For the record, not for the decision:
 
 The run alone passes the rule too. Most of the held-out gain is there at step 2,500.
 
+The three averages of earlier steps are not training runs of their own:
+
+Not uploaded: `010-full-training-half-2500`: an average of an earlier step, judged only for the record.
+Not uploaded: `010-full-training-half-5000`: an average of an earlier step, judged only for the record.
+Not uploaded: `010-full-training-half-7500`: an average of an earlier step, judged only for the record.
+
 ### The second condition
 
 The rule's script chooses slightly different clips for each model, so its averages are not exactly like for like. A one-time script, not in Git, scored the models of experiments 009 and 010 and the published model on identical clips. The average of 010 minus the average of 009, in points (95% interval):

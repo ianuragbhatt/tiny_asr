@@ -51,14 +51,19 @@ def has_digit(text: str) -> bool:
     return any(c.isdigit() for c in text)
 
 
-def read(file: Path) -> list[dict]:
-    """The usable clips of a file in a fixed random order, with absolute audio paths.
+def trainable(file: Path) -> list[dict]:
+    """The clips of a file that a mix can take, as they are in the file.
 
     The published model writes "35 रुपये", and the labels spell it out. A clip where the two differ would teach the model to
     write no digits, so it is left out.
     """
     rows = usable(file.parent.name, [json.loads(line) for line in file.read_text(encoding="utf-8").splitlines()])
-    rows = [row for row in rows if has_digit(row["text"]) or not has_digit(row["output"])]
+    return [row for row in rows if has_digit(row["text"]) or not has_digit(row["output"])]
+
+
+def read(file: Path) -> list[dict]:
+    """The trainable clips of a file in a fixed random order, with absolute audio paths."""
+    rows = trainable(file)
     random.Random(file.parent.name).shuffle(rows)
     return [
         {

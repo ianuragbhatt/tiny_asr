@@ -162,6 +162,7 @@ Keep the files under `training/work/`, so that the container can see them. Read 
 | `finetune.py`, `trial.sh` | A fine-tuning run from the published weights |
 | `trial_both.sh` | The same run on the GPUs of two computers |
 | `make_mix.py` | Picks and joins the clips of a run |
+| `pick_kinds.py` | Makes a clip list with set hours of conversation and of other speech |
 | `checks/heldout.py` | Scores on held-out clips, and the rule for "better" |
 | `checks/against.py` | Compares a model with an earlier fine-tuned one on every held-out set and on the conversation score (rules 3 and 4 of experiment 012) |
 | `export.py` | Turns a checkpoint into a model file for the engine |
