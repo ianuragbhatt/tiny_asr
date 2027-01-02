@@ -95,6 +95,8 @@ From `training/`. `make_mix.py` picks the clips, and each share is a number of h
 OTHER=second-computer THERE=tiny-asr ./trial_both.sh 007-first-trial-a 0.0045 1500 work/trials/mix
 ```
 
+If another tool that follows links filled the folder on the second computer, first remove `.venv` and the tool folders under `work/` there (`tinyasr`, `icefall`, `k2-build`, `cuda`, `nvtx`). The script copies links as links and cannot replace real folders.
+
 A fifth value, `CHECKPOINT`, trains for the 4-bit file. The run starts from that checkpoint, such as an averaged one. Each step sees the weights rounded as `export.py` rounds them, the decoder and the joiner do not change, and the rate falls over the whole run. Export the last checkpoint as it is, without `average.py`. **Such a run cannot be resumed.** Delete its folder or take a new name. `trial_both.sh` takes the value too. See [experiment 013](../docs/experiments/013-four-bit-training.md).
 
 Compare a model with the published one from the main folder, with `training/checks/heldout.py` (`choose`, `run MODEL`, `judge NAME`).

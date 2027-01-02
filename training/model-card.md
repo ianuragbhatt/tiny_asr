@@ -23,13 +23,14 @@ Against the published model, forgiving WER (full table in [Scores](#scores)):
 - Spontaneous Hindi (Vaani): 11.8% against 13.9%.
 - Read Hindi (three sets): 6.9% to 9.2%, against 7.1% to 9.1%.
 - Weak points: exact WER on read Hindi is 2.2 to 3.2 points worse, and slightly worse on Vaani. It writes fewer numbers as digits. It has no test on private real recordings.
+- Newer model: `015-conversation-full-half` passes our rules on conversation. Its recommendation is open, see [More conversation](#more-conversation).
 - Smaller file: `013-four-bit-b` is about 32 MB, against about 56 MB. It is experimental, see [The small file](#the-small-file).
 
-These models come from eleven fine-tuning runs of [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) for Hindi and mixed Hindi-English speech. Twelve models pass our rule for "better than the published model", see [Files](#files). The planned model of the long run is `010-full-training-half`, the average of that run and the published weights.
+These models come from twelve fine-tuning runs of [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) for Hindi and mixed Hindi-English speech. Thirteen models pass our rule for "better than the published model", see [Files](#files). The planned model of the first long run is `010-full-training-half`, the average of that run and the published weights.
 
 In short: the fine-tuned runs are better on Hindi-English software tutorials and worse on read Hindi. An averaged model keeps most of the gain and loses little on read Hindi.
 
-Code, plan and experiment log: [github.com/ianuragbhatt/tiny_asr](https://github.com/ianuragbhatt/tiny_asr). The full record is in [experiment 007](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/007-first-trial.md) (runs `a`, `b`, `c`), [experiment 009](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/009-fourth-trial.md) (the fourth run), [experiment 010](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/010-full-training.md) (the long run), [experiment 012](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/012-vaani-trials.md) (the two trials with Vaani), [experiment 014](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/014-conversation-trials.md) (the two trials with more conversation) and [experiment 013](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/013-four-bit-training.md) (the two runs for a 4-bit file).
+Code, plan and experiment log: [github.com/ianuragbhatt/tiny_asr](https://github.com/ianuragbhatt/tiny_asr). The full record is in [experiment 007](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/007-first-trial.md) (runs `a`, `b`, `c`), [experiment 009](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/009-fourth-trial.md) (the fourth run), [experiment 010](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/010-full-training.md) (the long run), [experiment 012](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/012-vaani-trials.md) (the two trials with Vaani), [experiment 014](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/014-conversation-trials.md) (the two trials with more conversation), [experiment 015](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/015-conversation-full-training.md) (the full training with more conversation) and [experiment 013](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/013-four-bit-training.md) (the two runs for a 4-bit file).
 
 ## Files
 
@@ -52,6 +53,8 @@ Code, plan and experiment log: [github.com/ianuragbhatt/tiny_asr](https://github
 | `014-conversation-trial-a-half` | Half `014-conversation-trial-a`, half the published weights | Yes | Experimental | 8, 54.5 |
 | `014-conversation-trial-b` | Run with 60% conversation | No | Experimental | 8, 55.8 |
 | `014-conversation-trial-b-half` | Half `014-conversation-trial-b`, half the published weights | Yes | Experimental | 8, 54.5 |
+| `015-conversation-full` | Long run with more conversation, 10,000 steps | No | Experimental | 8, 57.2 |
+| `015-conversation-full-half` | Half `015-conversation-full`, half the published weights | Yes | Experimental. Passes, recommendation open | 8, 56.4 |
 
 The two `014` averages do better on our conversation clips than `009-fourth-trial-half`, and worse on our MUCS clips. The four `014` models were not measured on the public benchmarks below.
 
@@ -60,20 +63,20 @@ The four `012` models did not improve conversation over `009-fourth-trial-half`.
 Each folder has:
 
 - `hi-mr-ur.tzf.gz`: the small model for the TinyASR engine. "8" is 8 bits, 54 to 57 MB. "4 and 8" is 4 bits for the encoder and 8 for the rest, as in the published file, about 32 MB (30.3 MiB).
-- `checkpoint-1500.pt`, or `checkpoint-10000.pt` for the long run: the weights and settings without the optimizer. A run cannot resume from it.
+- `checkpoint-1500.pt`, or `checkpoint-10000.pt` for the two long runs: the weights and settings without the optimizer. A run cannot resume from it.
 - `run.log`: the training log. In a `-half` folder it is the log of the run that was averaged.
 
 ## Scores
 
 Word error rate in percent, forgiving / exact. Lower is better. All with the setting `hi`. Our models in this table are at 8 bits. "Published" is the shipped Hindi model `hi-mr-ur` before fine-tuning, with 4 bits for the encoder and 8 bits for the rest. "Forgiving" accepts Hindi spelling variants and an English word written in Hindi letters. The data versions and rules are in [the benchmark page](https://github.com/ianuragbhatt/tiny_asr/blob/main/bench/README.md).
 
-| Test set | Published | 009 average | 010 average | 010 alone |
-|---|---|---|---|---|
-| MUCS 2021 blind test, Hindi with English | 14.9 / 19.4 | 12.5 / 15.6 | 12.0 / 15.0 | 12.4 / 15.6 |
-| FLEURS Hindi, read | 7.5 / 12.2 | 7.8 / 14.3 | 7.9 / 14.4 | 9.1 / 17.6 |
-| Common Voice Hindi, read | 9.1 / 15.3 | 9.1 / 17.5 | 9.2 / 18.5 | 11.4 / 23.9 |
-| Kathbath Hindi | 7.1 / 12.6 | 7.0 / 14.4 | 6.9 / 15.0 | 8.0 / 17.9 |
-| Vaani Hindi, spontaneous (picture descriptions) | 13.9 / 22.3 | 12.2 / 23.1 | 11.8 / 22.8 | not measured |
+| Test set | Published | 009 average | 010 average | 015 average | 010 alone |
+|---|---|---|---|---|---|
+| MUCS 2021 blind test, Hindi with English | 14.9 / 19.4 | 12.5 / 15.6 | 12.0 / 15.0 | 11.2 / 14.4 | 12.4 / 15.6 |
+| FLEURS Hindi, read | 7.5 / 12.2 | 7.8 / 14.3 | 7.9 / 14.4 | 8.0 / 14.4 | 9.1 / 17.6 |
+| Common Voice Hindi, read | 9.1 / 15.3 | 9.1 / 17.5 | 9.2 / 18.5 | 9.5 / 18.6 | 11.4 / 23.9 |
+| Kathbath Hindi | 7.1 / 12.6 | 7.0 / 14.4 | 6.9 / 15.0 | 7.3 / 15.2 | 8.0 / 17.9 |
+| Vaani Hindi, spontaneous (picture descriptions) | 13.9 / 22.3 | 12.2 / 23.1 | 11.8 / 22.8 | 11.8 / 22.9 | not measured |
 
 Vaani is spontaneous speech of one person, not a talk between people. The closest of three human texts counts, so do not compare with the leaderboard of its publisher.
 
@@ -100,6 +103,24 @@ Limits of the small file:
 
 See [experiment 013](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/013-four-bit-training.md).
 
+## More conversation
+
+`015-conversation-full-half` was trained with more Hindi conversation than `010-full-training-half`. It passes our rules. The maintainer has not yet said whether it becomes recommended. Forgiving WER on our own held-out clips:
+
+| Measure | `010-full-training-half` | `015-conversation-full-half` |
+|---|---|---|
+| Conversation score (two conversation groups) | 22.70% | 22.06% |
+| IndicVoices, conversation | 16.6% | 15.5% |
+| SPRING-INX, conversation | 28.8% | 28.6% |
+| IndicVoices, extempore | 11.4% | 11.9% |
+| IndicVoices, read (22 clips) | 6.3% | 9.4% |
+
+- The conversation score is 0.64 points lower (95% interval 0.1 to 1.2). The gain is in IndicVoices conversation. SPRING-INX conversation shows no clear change.
+- Extempore Hindi from IndicVoices is 0.42 points worse (95% interval 0.1 to 0.8). Read Hindi from IndicVoices is 3.14 points worse (0.9 to 5.7), on only 22 clips. These intervals are from a one-time calculation.
+- On the public sets (see [Scores](#scores)) it is better than `010-full-training-half` on MUCS, and slightly worse on Common Voice and Kathbath. No intervals were calculated there.
+
+See [experiment 015](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/015-conversation-full-training.md).
+
 ## By kind of speech
 
 Our own held-out clips from the training sources, split by the label of the publisher. Forgiving WER in percent. This was looked at after the results were known.
@@ -125,6 +146,7 @@ The gain is biggest on conversation. The public sets above hold no set labelled 
 | `013-four-bit-a` and `b` | the clips of `009-fourth-trial` | about 249 |
 | `014-conversation-trial-a` | 155,469 | about 250 |
 | `014-conversation-trial-b` | 168,262 | about 250 |
+| `015-conversation-full` | 306,650 | about 464 |
 
 Half of the clips in the short runs are joined into pieces of 10 to 28 seconds. The fourth run, the long run, the Vaani trials and the conversation trials have repaired spelling in the Hindi labels. In the long run the small sets repeat, so that the shares stay as in the short runs.
 
@@ -138,6 +160,8 @@ Half of the clips in the short runs are joined into pieces of 10 to 28 seconds. 
 The two `012` runs used the hours of the short runs, plus [Vaani, Hindi](https://huggingface.co/datasets/ARTPARK-IISc/Vaani-transcription-part) (CC BY 4.0): 62.9 h in `a` and 168.7 h in `b`.
 
 The `014` runs used 60 h of MUCS, 38 h of AMI and 152 h of IndicVoices and SPRING-INX, with more of it conversation and phone calls.
+
+The `015` run used 71.1 h of MUCS, 130.8 h of IndicVoices, 191.5 h of SPRING-INX and 71.0 h of AMI, with pauses.
 
 The punctuation in the labels was copied from the output of the published model.
 

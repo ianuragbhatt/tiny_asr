@@ -79,6 +79,8 @@ From the runs on a DGX Spark, [experiment 003](experiments/003-smoke-training.md
 
 - A falling total loss does not prove learning. Watch the main loss, and validate on held-out clips more than once.
 - Compare the trained model with the published model on the same clips.
+- Judge the average with the published weights too. A run alone can fail on read Hindi while its average passes ([experiments 009](experiments/009-fourth-trial.md), [014](experiments/014-conversation-trials.md) and [015](experiments/015-conversation-full-training.md)).
+- Read the first logged step before you say that a run started. A start can fail while files are copied.
 
 ## Dropped words
 

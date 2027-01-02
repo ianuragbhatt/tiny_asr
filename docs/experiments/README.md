@@ -18,7 +18,7 @@ Each experiment or training run has one page. Failures count as much as successe
 | [012](012-vaani-trials.md) | 2027-01-02 | Two trials with Vaani | Done. Neither passes |
 | [013](013-four-bit-training.md) | 2027-01-02 | Training for a 4-bit file | Passes. Small experimental file |
 | [014](014-conversation-trials.md) | 2027-01-02 | Two trials with more conversation | Both pass |
-| [015](015-conversation-full-training.md) | 2027-01-02 | Full training with more conversation | Planned, no result yet |
+| [015](015-conversation-full-training.md) | 2027-01-02 | Full training with more conversation | Passes. Recommendation open |
 
 ## Page template
 
