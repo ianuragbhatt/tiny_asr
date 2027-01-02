@@ -1,6 +1,6 @@
 # 014. Two trials with more conversation
 
-Date: 2027-01-02. Status: running, no result yet. This page was written before any result.
+Date: 2027-01-02. Status: done. Both trials pass. The sections up to "Result" were written before any result.
 
 ## Question
 
@@ -62,7 +62,13 @@ The maintainer approved, on 2027-01-02: the two trials, the full training right 
 
 ## Monitor
 
-Both trials run under the training monitor of pstack. In the long run, a quality check (`training/checks/quality.py`, being written) scores each checkpoint. It only raises an alarm. It never selects a checkpoint.
+Both trials run under the training monitor of pstack. In the long run, a quality check ([quality.py](../../training/checks/quality.py)) scores each checkpoint. It only raises an alarm. It never selects a checkpoint.
+
+The check makes the 8-bit file of the average of a checkpoint with the published weights, on the CPU, and transcribes the conversation clips. It gives the known conversation scores: 22.70% for the average of 010 and 24.76% for the average of 009. It takes 24 s per checkpoint on an idle computer, and 33 to 64 s beside a training.
+
+For the full run: every 1,000th step, baseline 27.24 (the published model) and tolerance 0.02. A baseline of 22.70 would give false alarms, because run 010 scored 23.68, 23.30 and 23.07 at steps 2,500, 5,000 and 7,500. The monitor normally does not score the last checkpoint, and a 4-bit run is not covered.
+
+Side effect on the trials: six scorings ran beside run `a` in its first part (4 full, 2 stopped). They used the CPU only and made the run slower, by about 14 to 25 s each (an estimate). They cannot change its weights.
 
 ## Limits
 
@@ -71,4 +77,60 @@ Both trials run under the training monitor of pstack. In the long run, a quality
 
 ## Result
 
-None yet.
+**Both trials pass all three rules.** Run `b` has the lower conversation score, so its shares go to the full training ([experiment 015](015-conversation-full-training.md)).
+
+Both runs ended with `exit 0`, run `a` after 63 minutes and run `b` after 59. Validation loss went from 0.1627 to 0.1176 (`a`) and 0.118 (`b`).
+
+### The averages (these decide)
+
+Forgiving WER against the average of 009 (`against.py`), change in points with the 95% interval:
+
+| Set | Average of 009 | Average of `a` | Average of `b` |
+|---|---|---|---|
+| MUCS | 12.0% to 12.2% | +0.70 (+0.1 to +1.4) | +0.91 (+0.3 to +1.5) |
+| IndicVoices | 13.9% | -0.50 (-0.8 to -0.2) | -0.09 (-0.5 to +0.3) |
+| IndicVoices, conversation | 18.9% | -1.30 (-2.3 to -0.5) | -1.16 (-2.2 to -0.3) |
+| SPRING-INX | 21.8% | -0.12 (-0.4 to +0.2) | -0.38 (-0.8 to -0.0) |
+| SPRING-INX, conversation | 30.6% | +0.05 (-0.5 to +0.7) | -0.90 (-1.9 to +0.0) |
+| AMI | 14.8% | +0.36 (-0.1 to +0.9) | +0.10 (-0.2 to +0.5) |
+| FLEURS | 6.7% | +0.11 (-0.2 to +0.4) | +0.47 (+0.1 to +0.9) |
+| IndicVoices, joined | 14.5% | -0.90 (-1.5 to -0.3) | -0.74 (-1.6 to -0.1) |
+| **Conversation score** | **24.76%** | **24.13%, -0.63 (-1.2 to -0.1)** | **23.72%, -1.03 (-1.8 to -0.4)** |
+
+The rate of the average of 009 on a set differs a little between the two comparisons, because each keeps its own clips.
+
+| Rule | Average of `a` | Average of `b` |
+|---|---|---|
+| 1. Rule of experiment 007 | Pass: four-set average -2.8 against published | Pass: -2.8 |
+| 2. No set more than 1.0 worse than 009 | Pass: worst +0.70 | Pass: worst +0.91 |
+| 3. Conversation score 0.5 lower | Pass, by 0.13 points | Pass, by 0.53 points |
+
+Run `a` passes rule 3 by only 0.13 points, and `b` by 0.53. Two near-equal runs differ by 0.43 points, so treat both passes with care. MUCS is worse in both.
+
+### The runs alone (for the record)
+
+Against run 009 alone, and against the published model for the rule of experiment 007:
+
+| | Run `a` | Run `b` |
+|---|---|---|
+| Conversation score (run 009 alone: 24.69%) | 23.17% | 22.95% |
+| Rule of experiment 007 | Pass | Fail: FLEURS +1.1, 1.0 allowed |
+| Four-set average against published | -3.5 | -3.5 |
+
+Sources: `heldout.py judge`, `against.py`.
+
+## What it shows
+
+A larger share of conversation lowers the conversation score of the averages. It costs some accuracy on MUCS. The trials do not separate more conversation from other speakers (see [Limits](#limits)).
+
+## Retro
+
+**Expected and happened.** We asked if more conversation helps. Both averages pass, `b` more clearly.
+
+**What cost time.** The trainings took about an hour each. The scorings of the quality check made run `a` slower.
+
+**The next run changes.** It takes the shares of `b` with all usable clips.
+
+## Next step
+
+The full training: [experiment 015](015-conversation-full-training.md).

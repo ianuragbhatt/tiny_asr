@@ -99,6 +99,16 @@ A fifth value, `CHECKPOINT`, trains for the 4-bit file. The run starts from that
 
 Compare a model with the published one from the main folder, with `training/checks/heldout.py` (`choose`, `run MODEL`, `judge NAME`).
 
+### Watch a long run
+
+[`checks/quality.py`](checks/quality.py) scores one checkpoint on conversation, and it works alone. The maintainer also runs it from the training monitor of pstack, a private tool of the maintainer. This command runs from the main folder, and `<pstack>` is the folder of the tool:
+
+```sh
+node <pstack>/skills/poteto-mode/scripts/monitor.mjs watch --quality 'uv run --no-sync python training/checks/quality.py' --baseline 27.24 --better lower --tolerance 0.02 --checkpoints '^checkpoint-\d+000\.pt$' training/work/exp/NAME/run.log
+```
+
+For a run on two computers, give only `run.log`. Otherwise each checkpoint is scored twice. The values are explained in [experiment 014](../docs/experiments/014-conversation-trials.md#monitor).
+
 ## Get the training speech
 
 Run this from the main folder. It downloads about 115 GB to `training/work/data/`, and it is safe to stop and run again.

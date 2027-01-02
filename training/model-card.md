@@ -25,11 +25,11 @@ Against the published model, forgiving WER (full table in [Scores](#scores)):
 - Weak points: exact WER on read Hindi is 2.2 to 3.2 points worse, and slightly worse on Vaani. It writes fewer numbers as digits. It has no test on private real recordings.
 - Smaller file: `013-four-bit-b` is about 32 MB, against about 56 MB. It is experimental, see [The small file](#the-small-file).
 
-These models come from nine fine-tuning runs of [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) for Hindi and mixed Hindi-English speech. Nine models pass our rule for "better than the published model", see [Files](#files). The planned model of the long run is `010-full-training-half`, the average of that run and the published weights.
+These models come from eleven fine-tuning runs of [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) for Hindi and mixed Hindi-English speech. Twelve models pass our rule for "better than the published model", see [Files](#files). The planned model of the long run is `010-full-training-half`, the average of that run and the published weights.
 
 In short: the fine-tuned runs are better on Hindi-English software tutorials and worse on read Hindi. An averaged model keeps most of the gain and loses little on read Hindi.
 
-Code, plan and experiment log: [github.com/ianuragbhatt/tiny_asr](https://github.com/ianuragbhatt/tiny_asr). The full record is in [experiment 007](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/007-first-trial.md) (runs `a`, `b`, `c`), [experiment 009](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/009-fourth-trial.md) (the fourth run), [experiment 010](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/010-full-training.md) (the long run), [experiment 012](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/012-vaani-trials.md) (the two trials with Vaani) and [experiment 013](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/013-four-bit-training.md) (the two runs for a 4-bit file).
+Code, plan and experiment log: [github.com/ianuragbhatt/tiny_asr](https://github.com/ianuragbhatt/tiny_asr). The full record is in [experiment 007](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/007-first-trial.md) (runs `a`, `b`, `c`), [experiment 009](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/009-fourth-trial.md) (the fourth run), [experiment 010](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/010-full-training.md) (the long run), [experiment 012](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/012-vaani-trials.md) (the two trials with Vaani), [experiment 014](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/014-conversation-trials.md) (the two trials with more conversation) and [experiment 013](https://github.com/ianuragbhatt/tiny_asr/blob/main/docs/experiments/013-four-bit-training.md) (the two runs for a 4-bit file).
 
 ## Files
 
@@ -48,6 +48,12 @@ Code, plan and experiment log: [github.com/ianuragbhatt/tiny_asr](https://github
 | `012-vaani-trial-b-half` | Half `012-vaani-trial-b`, half the published weights | Yes | Experimental | 8, 54.5 |
 | `013-four-bit-a` | From `010-full-training-half`, trained for 4 bits, rate 0.0005 | Yes | Experimental | 4 and 8, 31.8 |
 | `013-four-bit-b` | The same, rate 0.0015. The chosen small file | Yes | Experimental | 4 and 8, 31.8 |
+| `014-conversation-trial-a` | Run with 40% conversation | Yes | Experimental | 8, 55.7 |
+| `014-conversation-trial-a-half` | Half `014-conversation-trial-a`, half the published weights | Yes | Experimental | 8, 54.5 |
+| `014-conversation-trial-b` | Run with 60% conversation | No | Experimental | 8, 55.8 |
+| `014-conversation-trial-b-half` | Half `014-conversation-trial-b`, half the published weights | Yes | Experimental | 8, 54.5 |
+
+The two `014` averages do better on our conversation clips than `009-fourth-trial-half`, and worse on our MUCS clips. The four `014` models were not measured on the public benchmarks below.
 
 The four `012` models did not improve conversation over `009-fourth-trial-half`. They were not measured on the public benchmarks below. They trained on Vaani data, so the Vaani benchmark is less independent for them.
 
@@ -117,8 +123,10 @@ The gain is biggest on conversation. The public sets above hold no set labelled 
 | `012-vaani-trial-a` | 178,699 | about 312 |
 | `012-vaani-trial-b` | 249,298 | about 417 |
 | `013-four-bit-a` and `b` | the clips of `009-fourth-trial` | about 249 |
+| `014-conversation-trial-a` | 155,469 | about 250 |
+| `014-conversation-trial-b` | 168,262 | about 250 |
 
-Half of the clips in the short runs are joined into pieces of 10 to 28 seconds. The fourth run, the long run and the Vaani trials have repaired spelling in the Hindi labels. In the long run the small sets repeat, so that the shares stay as in the short runs.
+Half of the clips in the short runs are joined into pieces of 10 to 28 seconds. The fourth run, the long run, the Vaani trials and the conversation trials have repaired spelling in the Hindi labels. In the long run the small sets repeat, so that the shares stay as in the short runs.
 
 | Set | Hours, short runs | Hours, long run | Licence |
 |---|---|---|---|
@@ -128,6 +136,8 @@ Half of the clips in the short runs are joined into pieces of 10 to 28 seconds. 
 | [AMI, headset part](https://huggingface.co/datasets/edinburghcstr/ami) | 39.1 | 71.0 | CC BY 4.0 |
 
 The two `012` runs used the hours of the short runs, plus [Vaani, Hindi](https://huggingface.co/datasets/ARTPARK-IISc/Vaani-transcription-part) (CC BY 4.0): 62.9 h in `a` and 168.7 h in `b`.
+
+The `014` runs used 60 h of MUCS, 38 h of AMI and 152 h of IndicVoices and SPRING-INX, with more of it conversation and phone calls.
 
 The punctuation in the labels was copied from the output of the published model.
 
