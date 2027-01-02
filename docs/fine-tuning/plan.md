@@ -83,5 +83,5 @@ In this order:
 3. Done: two trials with Vaani, neither passes ([experiment 012](../experiments/012-vaani-trials.md)).
 4. No full training with Vaani, because no trial passed. Done on 2027-01-02: two trials give the conversation and phone call clips we already have (362.7 h, [data.md](data.md#prepared-clips)) a larger share, and both pass ([experiment 014](../experiments/014-conversation-trials.md)). The full training with the shares of run `b` is done. Its average passes, and on 2027-01-02 the maintainer made it the recommended model. The public benchmarks are measured ([experiment 015](../experiments/015-conversation-full-training.md)). New conversation data comes after this.
 5. Done: quantization-aware training gives a 4-bit file that passes, published as a smaller experimental file ([experiment 013](../experiments/013-four-bit-training.md)).
-6. Planned: a small 4-bit file of `015-conversation-full-half` ([experiment 016](../experiments/016-four-bit-conversation.md)).
+6. Done: a small 4-bit file of `015-conversation-full-half` passes, and replaces `013-four-bit-b` as the small file, as experimental ([experiment 016](../experiments/016-four-bit-conversation.md)).
 7. Test on private conversations, when the maintainer has recordings.

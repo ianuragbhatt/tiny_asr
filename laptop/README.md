@@ -33,9 +33,9 @@ Text goes to stdout. Progress and speed go to stderr, so `uv run stt file talk.m
 
 ## Test the fine-tuned model
 
-**There is no fine-tuned model to download yet.** See the [plan](../docs/fine-tuning/plan.md).
+The [model page](https://huggingface.co/ianuragbhatt/tiny-asr-hindi-english#how-to-use) names the recommended fine-tuned model and shows how to download it.
 
-When you have a model, put its file `hi-mr-ur.tzf.gz` in a folder. Name that folder in the environment variable `TINYASR_MODELS`:
+Put the file `hi-mr-ur.tzf.gz` of a model in a folder. Name that folder in the environment variable `TINYASR_MODELS`:
 
 ```sh
 TINYASR_MODELS=path/to/folder uv run stt file talk.mp3 -l hi

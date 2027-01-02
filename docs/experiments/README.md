@@ -16,10 +16,10 @@ Each experiment or training run has one page. Failures count as much as successe
 | [010](010-full-training.md) | 2027-01-01 | Full training | Done. The planned average was recommended for mixed Hindi-English speech until 2027-01-02 |
 | [011](011-four-bits.md) | 2027-01-01 | The recommended model at 4 bits | Failed. Not published |
 | [012](012-vaani-trials.md) | 2027-01-02 | Two trials with Vaani | Done. Neither passes |
-| [013](013-four-bit-training.md) | 2027-01-02 | Training for a 4-bit file | Passes. Small experimental file |
+| [013](013-four-bit-training.md) | 2027-01-02 | Training for a 4-bit file | Passes. The small file until experiment 016 |
 | [014](014-conversation-trials.md) | 2027-01-02 | Two trials with more conversation | Both pass |
 | [015](015-conversation-full-training.md) | 2027-01-02 | Full training with more conversation | Passes. Recommended since 2027-01-02 |
-| [016](016-four-bit-conversation.md) | 2027-01-02 | A 4-bit file of the recommended model | Running |
+| [016](016-four-bit-conversation.md) | 2027-01-02 | A 4-bit file of the recommended model | Passes. Small experimental file |
 
 ## Page template
 
