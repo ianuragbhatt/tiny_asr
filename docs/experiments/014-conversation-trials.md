@@ -1,6 +1,6 @@
 # 014. Two trials with more conversation
 
-Date: 2027-01-02. Status: planned, no result yet. This page was written before any result.
+Date: 2027-01-02. Status: running, no result yet. This page was written before any result.
 
 ## Question
 

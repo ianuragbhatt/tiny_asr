@@ -165,6 +165,7 @@ Keep the files under `training/work/`, so that the container can see them. Read 
 | `pick_kinds.py` | Makes a clip list with set hours of conversation and of other speech |
 | `checks/heldout.py` | Scores on held-out clips, and the rule for "better" |
 | `checks/against.py` | Compares a model with an earlier fine-tuned one on every held-out set and on the conversation score (rules 3 and 4 of experiment 012) |
+| `checks/quality.py` | The conversation score of one checkpoint, for `--quality` of pstack's training monitor. An alarm only |
 | `export.py` | Turns a checkpoint into a model file for the engine |
 | `average.py` | Averages a fine-tuned checkpoint with the published weights |
 | `pack_run.py` | Packs an ended run for Hugging Face, without private details |

@@ -15,9 +15,14 @@ from kinds import scenarios, spring_kind
 BETTER = 0.005  # the conversation score must fall by at least this
 
 
+def talk() -> dict:
+    """The sets that have conversation, each with the kind of one of its clips."""
+    scenario = scenarios()
+    return {"indicvoices": lambda row: scenario[row["id"]], "spring": spring_kind}
+
+
 def main(old: str, *names: str) -> None:
-    published, before, scenario = outputs("published"), outputs(old), scenarios()
-    talk = {"indicvoices": lambda row: scenario[row["id"]], "spring": spring_kind}
+    published, before, kind_of = outputs("published"), outputs(old), talk()
     for model in names:
         said, scores, worst = outputs(model), [], -1.0
         print(f"\n{model} against {old}")
@@ -25,8 +30,8 @@ def main(old: str, *names: str) -> None:
             ids = {row["id"] for other in (before, said) for row in kept(name, rows, published, other)}
             rows = [row for row in rows if row["id"] in ids]
             groups = {name: rows}
-            if name in talk:
-                groups[f"{name}, conversation"] = [row for row in rows if talk[name](row) == "conversation"]
+            if name in kind_of:
+                groups[f"{name}, conversation"] = [row for row in rows if kind_of[name](row) == "conversation"]
             for title, part in groups.items():
                 a, b = (measure(part, found, name in GAPS)["forgiving"] for found in (before, said))
                 moves = differences(part, b, a)
